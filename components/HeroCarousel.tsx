@@ -270,8 +270,15 @@ export default function HeroCarousel() {
               alt={isClone ? '' : text.alt}
               fill
               sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) 40vw, 24vw"
-              preload={slot < 4}
-              loading={n < 4 ? 'eager' : 'lazy'}
+              // Första kortet är sidans största bild (LCP), särskilt på
+              // mobil där bara ett och ett halvt kort syns. Det hämtas med
+              // hög prioritet och nästa förladdas. Övriga är lata: React
+              // förladdar annars varje bild som inte är lat, och då
+              // konkurrerar de med den första. De som syns på datorn
+              // hämtas ändå direkt när sidan har lagts ut.
+              preload={slot < 2}
+              fetchPriority={slot === 0 ? 'high' : undefined}
+              loading={n < 2 ? 'eager' : 'lazy'}
               className="hero-card-img"
             />
             <figcaption className="hero-card-caption">

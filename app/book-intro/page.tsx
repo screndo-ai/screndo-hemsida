@@ -1,6 +1,7 @@
 "use client";
 
 import Navbar from "@/components/Navbar";
+import SiteFooter from "@/components/SiteFooter";
 import { useLanguage } from "@/lib/LanguageContext";
 import { useEffect, useRef, useState, FormEvent } from "react";
 
@@ -152,28 +153,10 @@ function BookIntroForm() {
         className="bi-fade-in"
         style={{ maxWidth: "600px", width: "100%" }}
       >
-        <h1
-          className="book-intro-h1"
-          style={{
-            fontWeight: 700,
-            fontSize: "36px",
-            letterSpacing: "-0.01em",
-            marginBottom: "8px",
-            marginTop: 0,
-          }}
-        >
-          {t.confirmHeadline}
-        </h1>
-        <p
-          style={{
-            fontSize: "16px",
-            color: "#6B6B6B",
-            marginTop: 0,
-            marginBottom: 0,
-          }}
-        >
-          {t.confirmSubline}
-        </p>
+        <div className="page-hero page-hero--tight">
+          <h1 className="page-hero-title">{t.confirmHeadline}</h1>
+          <p className="page-hero-sub">{t.confirmSubline}</p>
+        </div>
       </div>
     );
   }
@@ -187,36 +170,19 @@ function BookIntroForm() {
           pointerEvents: phase === "vila" ? "auto" : "none",
         }}
       >
-        <h1
-          className="book-intro-h1"
-          style={{
-            fontWeight: 700,
-            fontSize: "36px",
-            letterSpacing: "-0.01em",
-            marginBottom: "8px",
-            marginTop: 0,
-          }}
-        >
-          {t.pageHeadline}
-        </h1>
-        <p
-          style={{
-            fontSize: "16px",
-            color: "#6B6B6B",
-            marginBottom: "48px",
-            marginTop: 0,
-          }}
-        >
-          {t.pageSubline}
-        </p>
+        <div className="page-hero page-hero--tight">
+          <h1 className="page-hero-title">{t.pageHeadline}</h1>
+          <p className="page-hero-sub">{t.pageSubline}</p>
+        </div>
 
         <form onSubmit={handleSubmit} noValidate>
           {/* Work email */}
           <div style={fieldStyle}>
-            <label style={labelStyle}>
+            <label htmlFor="bi-email" style={labelStyle}>
               {t.workEmail} <span style={{ color: "#FF6B5C" }}>*</span>
             </label>
             <input
+              id="bi-email"
               type="email"
               value={fields.email}
               onChange={(e) => set("email", e.target.value)}
@@ -236,10 +202,11 @@ function BookIntroForm() {
             }}
           >
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <label style={labelStyle}>
+              <label htmlFor="bi-firstname" style={labelStyle}>
                 {t.firstName} <span style={{ color: "#FF6B5C" }}>*</span>
               </label>
               <input
+                id="bi-firstname"
                 type="text"
                 value={fields.firstName}
                 onChange={(e) => set("firstName", e.target.value)}
@@ -250,10 +217,11 @@ function BookIntroForm() {
               )}
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <label style={labelStyle}>
+              <label htmlFor="bi-lastname" style={labelStyle}>
                 {t.lastName} <span style={{ color: "#FF6B5C" }}>*</span>
               </label>
               <input
+                id="bi-lastname"
                 type="text"
                 value={fields.lastName}
                 onChange={(e) => set("lastName", e.target.value)}
@@ -276,10 +244,11 @@ function BookIntroForm() {
             }}
           >
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <label style={labelStyle}>
+              <label htmlFor="bi-company" style={labelStyle}>
                 {t.companyName} <span style={{ color: "#FF6B5C" }}>*</span>
               </label>
               <input
+                id="bi-company"
                 type="text"
                 value={fields.company}
                 onChange={(e) => set("company", e.target.value)}
@@ -290,10 +259,11 @@ function BookIntroForm() {
               )}
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <label style={labelStyle}>
+              <label htmlFor="bi-jobtitle" style={labelStyle}>
                 {t.jobTitle} <span style={{ color: "#FF6B5C" }}>*</span>
               </label>
               <input
+                id="bi-jobtitle"
                 type="text"
                 value={fields.jobTitle}
                 onChange={(e) => set("jobTitle", e.target.value)}
@@ -307,11 +277,12 @@ function BookIntroForm() {
 
           {/* Company size */}
           <div style={fieldStyle}>
-            <label style={labelStyle}>
+            <label htmlFor="bi-size" style={labelStyle}>
               {t.companySize} <span style={{ color: "#FF6B5C" }}>*</span>
             </label>
             <div style={{ position: "relative" }}>
               <select
+                id="bi-size"
                 value={fields.companySize}
                 onChange={(e) => set("companySize", e.target.value)}
                 style={{
@@ -358,10 +329,11 @@ function BookIntroForm() {
 
           {/* Message */}
           <div style={fieldStyle}>
-            <label style={labelStyle}>
+            <label htmlFor="bi-message" style={labelStyle}>
               {t.textareaLabel}
             </label>
             <textarea
+              id="bi-message"
               rows={4}
               value={fields.message}
               onChange={(e) => set("message", e.target.value)}
@@ -369,16 +341,7 @@ function BookIntroForm() {
             />
           </div>
 
-          <p
-            style={{
-              fontSize: "14px",
-              color: "#6B6B6B",
-              textAlign: "center",
-              margin: "0 0 20px 0",
-            }}
-          >
-            {t.januaryNotice}
-          </p>
+          <div style={{ height: "12px" }} />
 
           {/* Submit: pill -> cirkel vid lyckat inskick. Knappen ligger i en
               flex-centrerad wrapper så krympningen sker symmetriskt kring
@@ -451,16 +414,18 @@ export default function BookIntro() {
   return (
     <div style={{ background: "#fff", minHeight: "100vh" }}>
       <Navbar />
-      <div
+      <main
         className="book-intro-wrap"
         style={{
           display: "flex",
           justifyContent: "center",
-          padding: "80px 24px",
+          padding: "0 24px clamp(72px, 9vw, 128px)",
         }}
       >
         <BookIntroForm />
-      </div>
+      </main>
+      {/* Ingen uppmaning att boka här: sidan är själva bokningen. */}
+      <SiteFooter cta={false} />
     </div>
   );
 }

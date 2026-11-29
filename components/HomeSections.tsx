@@ -1,14 +1,17 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import { useLanguage } from '@/lib/LanguageContext'
 import Reveal from '@/components/Reveal'
 import FeatureArt, { type FeatureArtKey } from '@/components/FeatureArt'
+import FaqLink from '@/components/FaqLink'
 
 // Startsidan under heron. Ordningen berättar vad Screndo gör: problemet,
 // en övergång, funktionerna (de nio korten), hur frågorna når alla, och
-// sist forskningen, integriteten och uppmaningen.
+// sist forskningen och integriteten. Uppmaningen att boka ligger i
+// SiteFooter, samma på alla sidor.
 // Mått, färger och avstånd ligger i globals.css (klasserna home-*). Texterna
 // ligger i LanguageContext (home*). Scrollanimationerna går via Reveal (en
 // gång per element, när det kommer in i bild).
@@ -152,22 +155,24 @@ export default function HomeSections() {
           </div>
           <div className="home-stats">
             {[
-              { value: t.homeStat1Value, text: t.homeStat1Text, source: t.homeStat1Source, href: STAT_SOURCES.recognition },
-              { value: t.homeStat2Value, text: t.homeStat2Text, source: t.homeStat2Source, href: STAT_SOURCES.engagement },
+              { value: t.homeStat1Value, text: t.homeStat1Text },
+              { value: t.homeStat2Value, text: t.homeStat2Text },
             ].map((stat, i) => (
-              <div className="home-stat" key={stat.href}>
+              <div className="home-stat" key={stat.value}>
                 <Reveal className="home-stat-n" variant="fade" duration={1000} delay={i * 120}>
                   <CountUp value={stat.value} />
                 </Reveal>
                 <Reveal as="p" delay={140 + i * 120}>{stat.text}</Reveal>
-                <Reveal variant="fade" delay={260 + i * 120}>
-                  <a className="home-source" href={stat.href} target="_blank" rel="noopener noreferrer">
-                    {stat.source}
-                  </a>
-                </Reveal>
               </div>
             ))}
           </div>
+          {/* Källorna en gång, längst ner till höger i sektionen */}
+          <p className="home-stats-source">
+            {t.homeStatsSource}{' '}
+            <a href={STAT_SOURCES.recognition} target="_blank" rel="noopener noreferrer">{t.homeStatsSourceA}</a>{' '}
+            {t.homeStatsSourceAnd}{' '}
+            <a href={STAT_SOURCES.engagement} target="_blank" rel="noopener noreferrer">{t.homeStatsSourceB}</a>
+          </p>
         </div>
       </section>
 
@@ -198,6 +203,10 @@ export default function HomeSections() {
           <Reveal as="h2" className="home-big">{t.homeFeaturesHeadline}</Reveal>
           <Reveal as="p" className="home-lede" delay={140} style={{ marginTop: '24px' }}>{t.homeFeaturesIntro}</Reveal>
           <FeatureGrid />
+          <p className="home-lede home-readmore">
+            <Link href="/sa-fungerar-screndo">{t.homeReadMore}</Link> {t.homeReadMoreOr}{' '}
+            <FaqLink>{t.homeReadMoreFaq}</FaqLink>.
+          </p>
         </div>
       </section>
 
@@ -241,7 +250,8 @@ export default function HomeSections() {
         </div>
       </section>
 
-      {/* 7. Integritet: raderna tonar in en i taget */}
+      {/* 7. Integritet: raderna tonar in en i taget. Vanliga frågor följer
+          efter (components/Faq.tsx, i app/page.tsx). */}
       <section className="home-section">
         <div className="home-wrap">
           <Reveal as="h2" className="home-big" style={{ maxWidth: '900px' }}>{t.homeTrustHeadline}</Reveal>
@@ -253,19 +263,9 @@ export default function HomeSections() {
               </Reveal>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* 8. Avslutande uppmaning */}
-      <section className="home-section home-cta" style={{ paddingTop: 0 }}>
-        <div className="home-wrap">
-          <Reveal as="h2" className="home-big">{t.homeCtaHeadline}</Reveal>
-          <Reveal as="p" className="home-lede" delay={140}>{t.homeCtaBody}</Reveal>
-          <Reveal delay={240}>
-            <a href="/book-intro" className="hero-cta">
-              {t.bookIntro}
-            </a>
-          </Reveal>
+          <p className="home-lede home-readmore">
+            <Link href="/sakerhet-och-dataskydd">{t.homeTrustMore}</Link>
+          </p>
         </div>
       </section>
     </div>

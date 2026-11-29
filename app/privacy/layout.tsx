@@ -1,12 +1,16 @@
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-// Sidans titel i HTML:en från början (sidan själv är en klientkomponent
-// och kan inte exportera metadata). På engelska byts den i webbläsaren
-// via LanguageContext (privacyMetaTitle).
-export const metadata: Metadata = {
-  title: "Screndo · Integritet",
-};
+// Sidans metadata i HTML:en från början (sidan själv är en klientkomponent
+// och kan inte exportera metadata). På engelska byts titeln i webbläsaren
+// via LanguageContext (lib/seo.ts).
+export const metadata = pageMetadata("/privacy");
 
 export default function PrivacyLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd("/privacy")} />
+      {children}
+    </>
+  );
 }

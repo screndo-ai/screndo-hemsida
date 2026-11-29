@@ -68,13 +68,79 @@ html.lenis.lenis-scrolling iframe {
   pointer-events: none;
 }
 
-/* ── Navbar ── */
+/* ── Navbar (components/Navbar.tsx) ── */
+/* Logga till vänster; SV/EN, Logga in och Boka intro till höger. Ingen
+   hamburgermeny: under 900 px krymps avstånd och text så att allt ryms
+   ner till 360 px. */
 .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 64px;
   padding: 0 32px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
-
-.nav-hamburger {
-  display: none;
+.nav-logo-link {
+  display: flex;
+  flex: none;
+}
+.navbar-logo {
+  height: 46px;
+  width: auto;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.nav-lang {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #6B6B6B;
+}
+.nav-lang button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: #6B6B6B;
+  font-weight: 400;
+  cursor: pointer;
+}
+.nav-lang button.is-active {
+  color: #0A0A0A;
+  font-weight: 500;
+  cursor: default;
+}
+.nav-login {
+  color: #6B6B6B;
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.nav-login:hover {
+  color: #0A0A0A;
+}
+.nav-book {
+  display: inline-block;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-radius: 100px;
+  padding: 9px 20px;
+  white-space: nowrap;
 }
 
 /* ── Hero ── */
@@ -337,8 +403,9 @@ html.lenis.lenis-scrolling iframe {
   margin-top: clamp(24px, 2.4vw, 32px);
 }
 .home-problem .home-lede,
-.home-problem .home-source {
-  font-size: 17px;
+.home-problem .home-source,
+.home-problem .home-stat p {
+  font-size: 16px;
   line-height: 1.6;
 }
 .home-problem-text .home-lede + .home-lede {
@@ -413,6 +480,7 @@ html.lenis.lenis-scrolling iframe {
   flex: none;
   padding: clamp(14px, 1.5vw, 22px) clamp(16px, 1.8vw, 24px) clamp(16px, 1.7vw, 24px);
 }
+.home-feat-body h2,
 .home-feat-body h3 {
   margin: 0;
   font-family: var(--home-display);
@@ -565,30 +633,9 @@ html.lenis.lenis-scrolling iframe {
   color: var(--home-muted);
 }
 
-/* 7. Avslutande uppmaning. Rubriken på en rad på dator (bredare än
-   skissens max 900px), bryts på mobil. Knappen är herons .hero-cta. */
-.home-cta {
-  text-align: center;
-}
-.home-cta .home-lede {
-  margin: 22px auto 0;
-}
-.home-cta .hero-cta {
-  margin-top: 36px;
-  line-height: 1.5; /* samma höjd som herons knapp (.home har 1.6) */
-}
-@media (min-width: 901px) {
-  .home-cta .home-big {
-    white-space: nowrap;
-  }
-}
-
-/* 8. Sidfot: loggan kant i kant inom sidmarginalen. logo2.png är
+/* Sidfotens logga (SiteFooter.tsx): kant i kant inom sidmarginalen. logo2.png är
    3000x1000 med logotypen i rutan x 126–2869, y 278–697; rutan nedan har
    just den proportionen och bilden förskjuts så att bara logotypen syns. */
-.home-footer {
-  padding: clamp(40px, 6vw, 72px) 0 28px;
-}
 .home-wordmark {
   position: relative;
   aspect-ratio: 2744 / 420;
@@ -603,24 +650,6 @@ html.lenis.lenis-scrolling iframe {
   max-width: none;
   height: auto;
 }
-.home-footer-row {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding: 28px var(--home-gutter) 0;
-  font-size: 14px;
-  color: var(--home-muted);
-}
-.home-footer-row div {
-  display: flex;
-  gap: 22px;
-}
-.home-footer-row a {
-  color: inherit;
-  text-decoration: none;
-}
-
 @media (max-width: 900px) {
   /* Övergången: text först, bild under */
   .home-transition-grid {
@@ -690,18 +719,22 @@ html.lenis.lenis-scrolling iframe {
 /* ── Responsive: 900px ── */
 @media (max-width: 900px) {
 
-  /* Navbar */
+  /* Navbar: mindre logga, avstånd och text, allt kvar på en rad */
   .navbar {
-    padding: 0 20px;
+    padding: 0 16px;
   }
   .navbar-logo {
-    height: 28px !important;
+    height: 28px;
   }
-  .nav-desktop-item {
-    display: none !important;
+  .nav-right {
+    gap: 14px;
   }
-  .nav-hamburger {
-    display: flex !important;
+  .nav-login {
+    font-size: 14px;
+  }
+  .nav-book {
+    font-size: 14px;
+    padding: 8px 14px;
   }
 
   /* Hero */
@@ -865,14 +898,6 @@ html.lenis.lenis-scrolling iframe {
 @media (max-width: 768px) {
 
 
-  /* Navbar: Boka intro-knappen i mobilmenyn, inte full bredd */
-  .nav-mobile-book {
-    display: block !important;
-    width: 80% !important;
-    max-width: 280px !important;
-    margin: 0 auto !important;
-    box-sizing: border-box !important;
-  }
 
   /* Hero: knappen, samma bredd som övriga mobilknappar */
   .hero-cta {
@@ -953,4 +978,532 @@ html.lenis.lenis-scrolling iframe {
 @keyframes bi-fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* ── Undersidorna (components/PageShell.tsx) ──
+   Samma byggstenar som startsidan: inledning som herons första vy, sedan
+   sektioner (home-section, home-wrap, home-big) med kort, steg eller
+   jämförelser. Inga nya färger: allt kommer från .home-variablerna. */
+
+/* Inledningen: centrerad rubrik i Inter Tight som heron, kort underrubrik */
+.page-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(64px, 8vw, 136px) 24px clamp(40px, 5vw, 80px);
+}
+.page-hero--tight {
+  padding: clamp(48px, 6vw, 104px) 0 clamp(32px, 3.5vw, 56px);
+}
+.page-hero-title {
+  font-family: var(--font-inter-tight), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+  font-size: clamp(42px, 6.6vw, 112px);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: #0A0A0A;
+  max-width: 15ch;
+  margin: 0;
+  text-wrap: balance;
+}
+.page-hero-sub {
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.5;
+  color: #4D4D4D;
+  max-width: 600px;
+  margin: clamp(16px, 1.6vw, 26px) 0 0;
+  text-wrap: balance;
+}
+
+/* Sektionerna på undersidorna: lite tätare än startsidans */
+.page-section {
+  padding: clamp(56px, 7vw, 120px) 0;
+}
+.page-section--mist {
+  background: var(--home-mist);
+}
+.page-section .home-lede {
+  margin-top: 20px;
+}
+.page-center {
+  text-align: center;
+}
+.page-center .home-big,
+.page-center .home-lede {
+  margin-left: auto;
+  margin-right: auto;
+}
+.page-center .home-big {
+  max-width: 18ch;
+}
+
+/* Rubriker bryts jämnt, så att inget ord blir ensamt på sista raden */
+.home-big {
+  text-wrap: balance;
+}
+
+/* Steg och funktioner: fyra i rad (startsidans kort har tre) */
+.home-feat-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.home-feat-step {
+  font-family: var(--home-display);
+  font-weight: 600;
+  font-size: clamp(64px, 7vw, 112px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* Vita kort med rubrik och en mening, lika höga i varje rad */
+.page-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
+  list-style: none;
+  margin: clamp(32px, 4vw, 56px) 0 0;
+  padding: 0;
+}
+.page-cards--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.page-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--home-line);
+  padding: clamp(24px, 2.6vw, 40px);
+}
+.page-card h3 {
+  margin: 0;
+  font-family: var(--home-display);
+  font-weight: 600;
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.page-card p {
+  margin: 10px 0 0;
+  color: var(--home-muted);
+  line-height: 1.5;
+}
+.page-card ul {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.page-card li {
+  padding: 14px 0;
+  border-top: 1px solid var(--home-line);
+  color: var(--home-muted);
+  line-height: 1.5;
+}
+.page-card .home-channel-icon {
+  margin-bottom: 22px;
+  background: var(--home-mist);
+}
+
+/* Jämförelsen: tre spalter (vad, årlig enkät, pulsmätning), en rad per
+   fråga med hårfina linjer. Pulsmätningens spalt har ljusblå ton. */
+.cmp {
+  margin: clamp(32px, 4vw, 56px) 0 0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--home-line);
+}
+.cmp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+.cmp-row + .cmp-row {
+  border-top: 1px solid var(--home-line);
+}
+.cmp-row > * {
+  padding: clamp(18px, 2vw, 28px) clamp(18px, 2.2vw, 32px);
+  margin: 0;
+  line-height: 1.5;
+}
+.cmp-row > :nth-child(3) {
+  background: var(--home-mist);
+}
+.cmp-label {
+  font-weight: 600;
+  color: var(--home-ink);
+}
+.cmp-cell {
+  color: var(--home-muted);
+}
+.cmp-head > * {
+  font-family: var(--home-display);
+  font-weight: 600;
+  font-size: clamp(20px, 1.6vw, 24px);
+  letter-spacing: -0.02em;
+  color: var(--home-ink);
+}
+.cmp-cell-name {
+  display: none;
+}
+
+/* Vanliga frågor: utfällbara rader */
+.faq {
+  max-width: 920px;
+  margin: 0 auto;
+  border-top: 1px solid var(--home-line);
+}
+.faq-item {
+  border-bottom: 1px solid var(--home-line);
+}
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(20px, 2vw, 28px) 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--home-display);
+  font-weight: 600;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item summary:focus-visible {
+  outline: 2px solid var(--home-blue);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.faq-icon {
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--home-mist);
+}
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 1.5px;
+  background: var(--home-ink);
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s ease;
+}
+.faq-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.faq-item[open] .faq-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+.faq-a {
+  padding: 0 56px clamp(22px, 2.2vw, 30px) 0;
+  color: var(--home-muted);
+  max-width: 720px;
+}
+.faq-a p {
+  margin: 0;
+}
+.faq-a a,
+.page-link {
+  color: var(--home-ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(11, 15, 25, 0.3);
+  text-underline-offset: 3px;
+}
+.faq-a a {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+/* Startsidan: siffrorna som två lika stora kort, källan en gång längst ner */
+.home-stats {
+  gap: clamp(12px, 1.4vw, 20px);
+}
+.home-stat,
+.home-stat + .home-stat {
+  padding: clamp(28px, 3.2vw, 48px);
+  background: #fff;
+  border-radius: 20px;
+}
+.home-stat p {
+  max-width: 34ch;
+}
+.home-stats-source {
+  margin: 18px 0 0;
+  text-align: right;
+  font-size: 13px;
+  color: var(--home-muted);
+}
+.home-stats-source a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(91, 100, 117, 0.35);
+  text-underline-offset: 3px;
+}
+
+/* Startsidan: korten lika höga i varje rad. Illustrationsytan har samma
+   höjd i alla kort, så rubrikerna börjar på samma höjd. */
+.home-feat {
+  aspect-ratio: auto;
+}
+.home-feat-art {
+  flex: none;
+  aspect-ratio: 10 / 7;
+}
+
+/* Diskreta länkar under funktionskorten */
+.home-readmore {
+  margin-top: 28px;
+  font-size: 15px;
+  color: var(--home-muted);
+}
+.home-readmore a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(91, 100, 117, 0.35);
+  text-underline-offset: 3px;
+}
+.home-readmore a:hover {
+  color: var(--home-ink);
+}
+
+/* Integritetssidan: rubrik till vänster, text till höger */
+.privacy-facts li {
+  padding: clamp(28px, 3vw, 40px) 0;
+}
+.privacy-facts h2 {
+  margin: 0;
+  font-family: var(--home-display);
+  font-weight: 600;
+  font-size: clamp(20px, 1.6vw, 24px);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.privacy-facts p {
+  margin: 0;
+  color: var(--home-muted);
+  max-width: 60ch;
+}
+
+/* Text bara för skärmläsare */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Sidfoten (components/SiteFooter.tsx) ── */
+.site-cta {
+  background: var(--home-mist);
+  padding: clamp(72px, 9vw, 144px) 0;
+  text-align: center;
+}
+.site-cta-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.site-cta .home-big {
+  max-width: 16ch;
+}
+.site-cta .home-lede {
+  margin: 22px auto 0;
+  font-size: clamp(16px, 1.25vw, 18px);
+}
+.site-cta .hero-cta {
+  margin-top: 36px;
+  line-height: 1.5;
+}
+.site-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding-top: clamp(48px, 5vw, 72px);
+  padding-bottom: clamp(48px, 5vw, 72px);
+}
+.site-footer-h {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--home-ink);
+}
+.site-footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-footer-col li + li {
+  margin-top: 10px;
+}
+.site-footer-col a,
+.site-footer-linkbtn {
+  /* En rektangel även när texten bryts, så att hela ytan går att trycka på */
+  display: inline-block;
+  text-align: left;
+  font-size: 15px;
+  color: var(--home-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.site-footer-linkbtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+.site-footer-col a:hover,
+.site-footer-linkbtn:hover {
+  color: var(--home-ink);
+}
+/* Loggan över hela bredden, överst i sidfoten */
+.site-wordmark-wrap {
+  padding-top: clamp(56px, 6vw, 96px);
+}
+.home-wordmark.site-wordmark {
+  margin: 0;
+}
+.site-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--home-line);
+  padding: 24px 0 32px;
+  font-size: 13px;
+  color: var(--home-muted);
+}
+
+@media (max-width: 1099px) {
+  .home-feat-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .page-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-cards--2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  /* Jämförelsen: frågan över, de två svaren sida vid sida under */
+  .cmp-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .cmp-row > .cmp-label {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+  }
+  .cmp-head {
+    display: none;
+  }
+  .cmp-head + .cmp-row {
+    border-top: 0;
+  }
+  .cmp-cell-name {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--home-ink);
+  }
+  .cmp-row > :nth-child(3) {
+    background: transparent;
+  }
+  .cmp-row > .cmp-cell:nth-child(3) {
+    background: var(--home-mist);
+    border-radius: 12px;
+    margin: 12px 12px 12px 0;
+    padding: 12px 14px;
+  }
+  .cmp-row > .cmp-cell:nth-child(2) {
+    margin: 12px 0;
+    padding: 12px 14px 12px clamp(18px, 2.2vw, 32px);
+  }
+  .faq-a {
+    padding-right: 0;
+  }
+}
+@media (max-width: 640px) {
+  .home-feat-grid--4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .site-footer-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 36px;
+  }
+  .home-stats-source {
+    text-align: left;
+  }
+}
+
+/* Cookiebannern ritas av servern. Har besökaren redan valt sätter ett
+   skript i <head> data-consent på <html>, och då syns den aldrig. */
+html[data-consent] .cookie-banner {
+  display: none !important;
+}
+
+/* Uppmaningens knapp: omslaget tar hela bredden, så att knappen på mobil
+   (80 % av bredden, se .hero-cta i 900px-regeln) inte krymper ihop. */
+.site-cta-inner > div {
+  align-self: stretch;
+}
+/* Stegen på mobil: lägre färgyta, så att fyra kort inte blir en lång rad */
+@media (max-width: 640px) {
+  .home-feat-grid--4 .home-feat-art {
+    aspect-ratio: 16 / 7;
+  }
+}
+
+/* Vanliga frågor på startsidan (components/Faq.tsx): rubriken centrerad
+   över raderna. Ankaret stannar under menyn, också när man kommer från en
+   undersida (/#vanliga-fragor). */
+#vanliga-fragor {
+  scroll-margin-top: 88px;
+}
+/* Integritetsdelen ovanför har redan full luft nertill */
+.home-faq {
+  padding-top: 0;
+}
+.home-faq .home-big {
+  text-align: center;
+  margin: 0 auto clamp(40px, 5vw, 64px);
+}
+.faq-item summary h3 {
+  font: inherit;
+  margin: 0;
+}
+
+
+/* Menyraden på de smalaste telefonerna (under 375 px) */
+@media (max-width: 374px) {
+  .navbar {
+    padding: 0 12px;
+  }
+  .navbar-logo {
+    height: 24px;
+  }
+  .nav-right {
+    gap: 10px;
+  }
+  .nav-login {
+    font-size: 13px;
+  }
+  .nav-book {
+    font-size: 13px;
+    padding: 7px 12px;
+  }
 }

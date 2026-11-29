@@ -3,6 +3,8 @@ import { Inter, Inter_Tight } from "next/font/google";
 import { LanguageProvider } from "@/lib/LanguageContext";
 import CookieConsent from "@/components/CookieConsent";
 import SmoothScroll from "@/components/SmoothScroll";
+import JsonLd from "@/components/JsonLd";
+import { OG_IMAGE, PAGES, SITE_NAME, SITE_URL, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -22,19 +24,36 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  // Bas för relativa adresser i metadata, t.ex. delningsbilden /og-image.png.
-  metadataBase: new URL("https://www.screndo.com"),
-  title: "Screndo | Intelligent medarbetarfeedback och pulsmätning",
-  description:
-    "Löpande pulsmätning grundad i organisationspsykologi. Screndo visar läget, föreslår åtgärder och följer upp att de fungerar.",
-  icons: { icon: "/nyfavicon.png" },
+  // Bas för relativa adresser i metadata, t.ex. delningsbilden /og-image.png
+  // och de kanoniska adresserna.
+  metadataBase: new URL(SITE_URL),
+  // Startsidans titel och beskrivning som standard. Varje sida sätter sina
+  // egna via pageMetadata() i lib/seo.ts.
+  title: PAGES["/"].title,
+  description: PAGES["/"].description,
+  applicationName: SITE_NAME,
+  // Nedskalade kopior av nyfavicon.png (2048x2048, 350 kB), som annars
+  // hämtades med hög prioritet på varje sida.
+  icons: {
+    icon: [{ url: "/favicon-192.png", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
   robots: { googleBot: { noimageindex: true } },
   verification: { google: "mjIBIF1f28mY21N6YttL9-o8HC1i2-qgGnmNgpQjRio" },
   openGraph: {
-    title: "Screndo | Intelligent medarbetarfeedback och pulsmätning",
-    description:
-      "Löpande pulsmätning grundad i organisationspsykologi. Screndo visar läget, föreslår åtgärder och följer upp att de fungerar.",
-    url: "https://www.screndo.com",
+    title: PAGES["/"].title,
+    description: PAGES["/"].description,
+    url: "/",
+    siteName: SITE_NAME,
+    locale: "sv_SE",
+    type: "website",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PAGES["/"].title,
+    description: PAGES["/"].description,
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -44,8 +63,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="sv" className="dark">
+    // suppressHydrationWarning: skriptet nedan sätter data-consent på <html>
+    // innan React tar över, och det ska inte räknas som en avvikelse.
+    <html lang="sv" className="dark" suppressHydrationWarning>
+      <head>
+        {/* Döljer cookiebannern före första ritningen om besökaren redan
+            har gjort ett val (CookieConsent.tsx). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(localStorage.getItem('cookie_consent'))document.documentElement.setAttribute('data-consent','')}catch(e){}",
+          }}
+        />
+      </head>
       <body className={`${inter.variable} ${interTight.variable} ${inter.className}`} style={{ background: "#fff", color: "#000", margin: 0 }}>
+        {/* Vem Screndo är, på varje sida (Organization och WebSite). */}
+        <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
         <SmoothScroll />
         <LanguageProvider>
           {children}

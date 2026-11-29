@@ -2,38 +2,42 @@
 
 import { useLanguage } from "@/lib/LanguageContext";
 import Navbar from "@/components/Navbar";
+import SiteFooter from "@/components/SiteFooter";
+import { PageHero } from "@/components/PageShell";
 
+// Integritetspolicyn: samma innehåll som förut, uppställt som startsidans
+// integritetsrader (rubrik till vänster, text till höger, hårfina linjer).
 function PrivacyContent() {
   const { t } = useLanguage()
 
   const sections = [
     { title: t.collectTitle, text: t.collectText },
     { title: t.whyTitle, text: t.whyText },
+    { title: t.vendorsTitle, text: t.vendorsText },
     { title: t.keepTitle, text: t.keepText },
     { title: t.rightsTitle, text: t.rightsText },
   ]
 
   return (
-    <>
+    <div style={{ background: "#fff", minHeight: "100vh" }}>
       <Navbar />
-      <div style={{ background: "#fff", minHeight: "100vh" }}>
-        <div className="privacy-container" style={{ maxWidth: "680px", margin: "0 auto", padding: "80px 24px" }}>
-          <h1 className="privacy-h1" style={{ fontSize: "36px", fontWeight: 700, letterSpacing: "-1px", margin: "0 0 8px 0", color: "#000" }}>
-            {t.privacyHeadline}
-          </h1>
-          <p style={{ fontSize: "13px", color: "#aaa", margin: "0 0 56px 0" }}>{t.lastUpdated}</p>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: "40px" }}>
-            {sections.map((s) => (
-              <div key={s.title}>
-                <h2 style={{ fontSize: "16px", fontWeight: 700, color: "#000", margin: "0 0 8px 0" }}>{s.title}</h2>
-                <p className="privacy-body" style={{ fontSize: "16px", color: "#6B6B6B", lineHeight: 1.8, margin: 0 }}>{s.text}</p>
-              </div>
-            ))}
+      <main className="home">
+        <PageHero title={t.privacyHeadline} sub={t.lastUpdated} />
+        <section className="page-section" style={{ paddingTop: 0 }}>
+          <div className="home-wrap">
+            <ul className="home-facts privacy-facts" style={{ marginTop: 0 }}>
+              {sections.map((s) => (
+                <li key={s.title}>
+                  <h2>{s.title}</h2>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </div>
-    </>
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
   )
 }
 

@@ -19,6 +19,10 @@ export default function SmoothScroll() {
       respectReducedMotion: true,
     })
 
+    // Länkar till ett ankare på samma sida (FaqLink) glider dit med samma
+    // rörelse som resten av sidan.
+    ;(window as Window & { __lenis?: Lenis }).__lenis = lenis
+
     let rafId: number
     function raf(time: number) {
       lenis.raf(time)
@@ -29,6 +33,7 @@ export default function SmoothScroll() {
     return () => {
       cancelAnimationFrame(rafId)
       lenis.destroy()
+      delete (window as Window & { __lenis?: Lenis }).__lenis
     }
   }, [])
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { useLanguage } from '@/lib/LanguageContext'
 
 function loadAnalytics() {
@@ -41,9 +41,42 @@ function readConsent(): string {
   }
 }
 
+// "Cookieinställningar" i sidfoten: glöm valet och visa bannern igen.
+// data-consent på <html> döljer annars bannern (skriptet i layout.tsx).
+export function openCookieSettings() {
+  try {
+    localStorage.removeItem(CONSENT_KEY)
+  } catch {}
+  document.documentElement.removeAttribute('data-consent')
+  window.dispatchEvent(new Event(CONSENT_EVENT))
+}
+
 export default function CookieConsent() {
   const { t } = useLanguage()
-  const consent = useSyncExternalStore(subscribeConsent, readConsent, () => 'pending')
+  // Servern ritar bannern ("none"), så att texten finns i HTML:en och syns
+  // direkt i stället för först när JavaScript har laddats. Den som redan
+  // har valt får den dold redan innan första ritningen av skriptet i
+  // layout.tsx (html[data-consent], se globals.css), och efter laddningen
+  // tas den bort här.
+  const consent = useSyncExternalStore(subscribeConsent, readConsent, () => 'none')
+
+  // Bannern ligger fast över sidans nederkant. Så länge den syns får sidan
+  // lika mycket luft nertill, så att sidfotens länkar inte hamnar under den.
+  const bannerRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = bannerRef.current
+    if (consent !== 'none' || !el) return
+    const update = () => {
+      document.body.style.paddingBottom = `${el.offsetHeight}px`
+    }
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      document.body.style.paddingBottom = ''
+    }
+  }, [consent])
 
   // Ladda statistiken först efter ett godkännande (även vid nästa besök).
   useEffect(() => {
@@ -69,6 +102,7 @@ export default function CookieConsent() {
 
   return (
     <div
+      ref={bannerRef}
       className="cookie-banner"
       style={{
         position: "fixed",

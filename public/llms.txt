@@ -1,0 +1,26 @@
+# Screndo
+
+> Screndo är en plattform för att löpande samla in anonym återkoppling från medarbetare, följa upp den och se till att den leder till åtgärder. Återkopplingen kommer in genom pulsmätning via sms, mejl eller QR-skylt och genom anonym problemrapportering via en QR-skylt. Screndo sammanfattar resultaten, föreslår åtgärder och visar om åtgärden hjälpte. Svaren är anonyma, och inga resultat visas för grupper med färre än fem svar. Screndo stödjer arbetsmiljöarbetet enligt AFS 2023:1 och AFS 2023:2.
+
+- Grundat och utvecklat i Halmstad av Benjamin Palm. Startade på HighFive Innovationsarena vid Högskolan i Halmstad.
+- För organisationer med ungefär 40 till 300 anställda, särskilt med personal i produktion, lager, vård och service.
+- Kunden väljer hur ofta frågorna går ut: varje vecka, varannan vecka eller var fjärde vecka. Varje utskick är kort, oftast en enda fråga, och tar under en minut att svara på.
+- Medarbetarna får en länk via sms eller mejl, eller skannar en QR-skylt. Ingen app och ingen inloggning.
+- Kunden bestämmer vilka frågor som ställs och kan ändra dem när som helst. Frågebanken bygger på forskning om arbetsmiljö. Screndo föreslår nya frågor och lägger in en uppföljningsfråga när kunden bestämt sig för att arbeta med något.
+- Med anonym problemrapportering får varje arbetsplats en egen anonym sida och en QR-skylt. Rapporterna läses bara av den som ansvarar för Screndo hos kunden, aldrig av chefer.
+- Resultat visas först när minst fem har svarat, fritext sammanfattas först när minst tio har svarat, och inga resultat visas förrän mätningen är stängd. Svaren sparas utan namn, och kopplingen mellan svar och den som svarade raderas när mätningen stänger. Chefer och HR ser bara sammanställningar, och Screndo läser aldrig enskilda svar.
+- AI sammanfattar fritext utan citat, föreslår åtgärder och svarar på frågor om resultaten. Den bedömer aldrig enskilda medarbetare, fattar inga beslut och tränas inte på svaren.
+- Svar och personuppgifter lagras i Stockholm. AI-sammanfattningar görs inom EU. Sms skickas via en svensk leverantör. Vilka underbiträden som används står i personuppgiftsbiträdesavtalet som kunden får.
+- Kunden kan ladda upp rapporten från en tidigare medarbetarundersökning. Screndo sammanfattar den och tar med den när kunden ställer frågor om sina resultat.
+- Screndo tar betalt per anställd och månad. Upplägget beror på organisationens storlek, hur medarbetarna nås och vad kunden behöver. Det gås igenom i ett intro.
+
+## Sidor
+
+- [Screndo | Från pulsmätning till åtgärd](https://www.screndo.com/): startsidan, vad Screndo är och gör, med vanliga frågor
+- [Vanliga frågor](https://www.screndo.com/#vanliga-fragor): anonymitet, frågor, AI, lagring och hur man kommer igång
+- [Så fungerar det](https://www.screndo.com/sa-fungerar-screndo): från frågan till åtgärden, anonymiteten och vad AI gör och inte gör
+- [Puls eller årlig enkät](https://www.screndo.com/pulsmatning-eller-medarbetarenkat): jämförelse av löpande pulsmätning och den årliga medarbetarenkäten
+- [Säkerhet och dataskydd](https://www.screndo.com/sakerhet-och-dataskydd): hur anonymiteten skyddas, vem som ser vad, var datan lagras och AI
+- [Om oss](https://www.screndo.com/om-screndo): vem som bygger Screndo och varför
+- [Boka ett intro](https://www.screndo.com/book-intro): boka ett första samtal
+- [Integritetspolicy](https://www.screndo.com/privacy)

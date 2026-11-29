@@ -1,0 +1,122 @@
+'use client'
+
+import Image from 'next/image'
+import Link from 'next/link'
+import { useLanguage } from '@/lib/LanguageContext'
+import Reveal from '@/components/Reveal'
+import FaqLink from '@/components/FaqLink'
+import { openCookieSettings } from '@/components/CookieConsent'
+import { LINKEDIN_URL } from '@/lib/seo'
+
+// Sidfoten på alla sidor: först en uppmaning att boka i fullbredd (utom på
+// bokningssidan), sedan Screndo-loggan över hela bredden, länkarna i tre
+// kolumner och sist copyright. Utseendet ligger i globals.css (site-*).
+//
+// logo2.png (3000x1000) har transparent marginal runt själva logotypen;
+// .home-wordmark beskär bort den så att logotypen fyller bredden kant i kant.
+
+type FooterLink =
+  | { kind: 'page'; href: string; label: string }
+  | { kind: 'faq'; label: string }
+  | { kind: 'external'; href: string; label: string }
+  | { kind: 'cookies'; label: string }
+
+export default function SiteFooter({ cta = true }: { cta?: boolean }) {
+  const { t } = useLanguage()
+
+  const columns: { title: string; links: FooterLink[] }[] = [
+    {
+      title: t.footerProduct,
+      links: [
+        { kind: 'page', href: '/sa-fungerar-screndo', label: t.footerHow },
+        { kind: 'page', href: '/pulsmatning-eller-medarbetarenkat', label: t.footerCompare },
+        { kind: 'faq', label: t.footerFaq },
+      ],
+    },
+    {
+      title: t.footerCompany,
+      links: [
+        { kind: 'page', href: '/om-screndo', label: t.footerAbout },
+        { kind: 'page', href: '/book-intro', label: t.footerContact },
+        { kind: 'page', href: '/book-intro', label: t.footerBook },
+        { kind: 'external', href: LINKEDIN_URL, label: 'LinkedIn' },
+      ],
+    },
+    {
+      title: t.footerLegal,
+      links: [
+        { kind: 'page', href: '/privacy', label: t.footerPrivacy },
+        { kind: 'cookies', label: t.footerCookies },
+        { kind: 'page', href: '/sakerhet-och-dataskydd', label: t.footerSecurity },
+      ],
+    },
+  ]
+
+  function renderLink(l: FooterLink) {
+    switch (l.kind) {
+      case 'page':
+        return <Link href={l.href}>{l.label}</Link>
+      case 'faq':
+        return <FaqLink>{l.label}</FaqLink>
+      case 'external':
+        return (
+          <a href={l.href} target="_blank" rel="noopener noreferrer">
+            {l.label}
+          </a>
+        )
+      case 'cookies':
+        return (
+          <button type="button" className="site-footer-linkbtn" onClick={openCookieSettings}>
+            {l.label}
+          </button>
+        )
+    }
+  }
+
+  return (
+    <footer className="home site-footer">
+      {cta && (
+        <section className="site-cta" aria-labelledby="site-cta-rubrik">
+          <div className="home-wrap site-cta-inner">
+            <Reveal as="h2" className="home-big" id="site-cta-rubrik">
+              {t.homeCtaHeadline}
+            </Reveal>
+            <Reveal as="p" className="home-lede" delay={140}>
+              {t.homeCtaBody}
+            </Reveal>
+            <Reveal delay={240}>
+              <a href="/book-intro" className="hero-cta">
+                {t.bookIntro}
+              </a>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      <div className="home-wrap">
+        <div className="site-wordmark-wrap">
+          <Reveal className="home-wordmark site-wordmark" variant="fade" duration={1200} threshold={0.3}>
+            <Image src="/logo2.png" alt="Screndo" width={3000} height={1000} sizes="110vw" />
+          </Reveal>
+        </div>
+
+        <div className="site-footer-cols">
+          {columns.map((col) => (
+            <nav key={col.title} aria-label={col.title} className="site-footer-col">
+              <p className="site-footer-h">{col.title}</p>
+              <ul>
+                {col.links.map((l) => (
+                  <li key={l.label}>{renderLink(l)}</li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+
+        <div className="site-footer-bottom">
+          <span>{t.footerCopyright}</span>
+        </div>
+      </div>
+    </footer>
+  )
+}

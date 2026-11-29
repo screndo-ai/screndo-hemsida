@@ -1,0 +1,30 @@
+# Screndos hemsida
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4. `npm run dev` startar på localhost:3000.
+
+## Riktning
+
+- Screndo är en plattform för att löpande samla in anonym feedback från medarbetare, följa upp den och se till att den leder till åtgärder. Det är det vi säljer.
+- Pulsmätning är det främsta sättet att samla in, och ordet får gärna finnas med när vi beskriver hur det fungerar. Skriv aldrig att Screndo "är pulsmätning" eller "pulsmätning för arbetsplatser", och beskriv aldrig Screndo som ett verktyg för att skicka ut frågor.
+- Plattformen består av pulsmätning via sms, mejl eller QR-skylt, anonym problemrapportering via QR-skylt, AI-sammanfattningar, förslag på åtgärder och uppföljning av om åtgärden hjälpte.
+- Undersidorna finns främst för att Google och AI-tjänster ska förstå Screndo. Folk landar ändå där från Google, så de ska se lika bra ut som startsidan: samma komponenter (`components/PageShell.tsx`), samma klasser (`home-*`, `page-*` i `app/globals.css`), symmetri, luft och korta texter.
+- Jämförelsen med årlig enkät får finnas, men texterna ska visa varför Screndo är bättre än andra alternativ.
+- Detaljer som främst är till för AI (långa förklaringar) hör hemma i JSON-LD (`lib/seo.ts`), `public/llms.txt` och vanliga frågor, inte som långa texter på sidorna.
+
+## Regler för alla texter
+
+- Svenska, enkel och rak ton. Inga tankstreck, inga superlativ, inga korta klämmiga rader.
+- Inga meningar av typen "inte X utan Y". Inget mönster med "Etikett: text" (till exempel "Anonymt: ingen ser vem som svarade").
+- Bara sådant som stämmer i plattformen i dag (dashboard-v2, bara läsning).
+- Om arbetsmiljöregler: Screndo "stödjer" arbetet enligt AFS 2023:1 och AFS 2023:2, aldrig "uppfyller".
+- Skriv aldrig att all data finns i Sverige.
+- Nämn inga leverantörer (databas, AI-tjänst, sms, mejl, hosting). Beskriv dem som kategorier och hänvisa till personuppgiftsbiträdesavtalet.
+- Nämn inte pris, avtal, gratismånader eller när vi tar in kunder. Nämn inte att AI bygger produkten. Visa inget organisationsnummer.
+- Utskicksfrekvensen är löpande och väljs av kunden. Skriv aldrig bara "varje vecka".
+
+## Ändringar
+
+- Pusha aldrig förrän Benjamin skriver "pusha".
+- Menyn är bara logga, SV/EN, Logga in och Boka intro. Undersidorna länkas från sidfoten.
+- Vanliga frågor ligger på startsidan (`components/Faq.tsx`, ankare `#vanliga-fragor`), och samma lista ger FAQPage i JSON-LD. `/vanliga-fragor` skickas vidare med 301, och `/product` med 301 till Så fungerar det.
+- Titlar och beskrivningar för varje sida står i `PAGES` i `lib/seo.ts`; sitemap.xml byggs därifrån.

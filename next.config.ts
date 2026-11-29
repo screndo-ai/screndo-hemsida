@@ -68,8 +68,31 @@ const nextConfig: NextConfig = {
   // Inget "x-powered-by: Next.js": det säger bara vad en angripare ska leta efter.
   poweredByHeader: false,
 
+  // AVIF först (betydligt mindre filer än WebP), WebP till webbläsare som
+  // inte kan AVIF. Bildradens foton är startsidans största bilder.
+  images: { formats: ["image/avif", "image/webp"] },
+
+  // Vanliga frågor ligger på startsidan sedan 2026-11-29. Den gamla sidan
+  // skickas vidare med 301, och webbläsaren tar med ankaret.
+  async redirects() {
+    // /product var en gammal produktsida; Så fungerar det har ersatt den.
+    return [
+      { source: "/vanliga-fragor", destination: "/#vanliga-fragor", statusCode: 301 },
+      { source: "/product", destination: "/sa-fungerar-screndo", statusCode: 301 },
+    ];
+  },
+
   async headers() {
-    return [{ source: "/:path*", headers: SAKERHETSHUVUDEN }];
+    // Demo- och inloggningssidorna ska inte synas i
+    // sökresultat. noindex i huvudet i stället för Disallow i robots.txt,
+    // så att sökmotorerna kan läsa det. De är inte heller med i sitemap.xml.
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+    return [
+      { source: "/:path*", headers: SAKERHETSHUVUDEN },
+      { source: "/dashboard", headers: noindex },
+      { source: "/dashboard/:path*", headers: noindex },
+      { source: "/login", headers: noindex },
+    ];
   },
 };
 
