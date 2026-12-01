@@ -66,7 +66,13 @@ type Fields = {
   message: string;
 };
 
-type Errors = Partial<Record<keyof Fields, string>>;
+// Felen sparas som nycklar och slås upp vid ritningen, så att de byter
+// språk om besökaren byter språk efteråt.
+type ErrorKey = "validationError" | "emailError";
+type Errors = Partial<Record<keyof Fields, ErrorKey>>;
+
+// Samma kontroll som i /api/book-intro.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const required: (keyof Fields)[] = [
   "email",
@@ -90,7 +96,7 @@ function BookIntroForm() {
   });
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState(false);
   // vila: vanligt formulär. cirkel: knappen har morphat till en grön cirkel.
   // hiding: hela blocket tonar bort. confirmed: bekräftelsetexten visas.
   const [phase, setPhase] = useState<"vila" | "cirkel" | "hiding" | "confirmed">("vila");
@@ -107,9 +113,10 @@ function BookIntroForm() {
     const e: Errors = {};
     for (const key of required) {
       if (!fields[key].trim()) {
-        e[key] = t.validationError;
+        e[key] = "validationError";
       }
     }
+    if (!e.email && !EMAIL_PATTERN.test(fields.email.trim())) e.email = "emailError";
     return e;
   }
 
@@ -122,7 +129,7 @@ function BookIntroForm() {
     }
 
     setSubmitting(true);
-    setSubmitError(null);
+    setSubmitError(false);
 
     try {
       const res = await fetch("/api/book-intro", {
@@ -132,7 +139,7 @@ function BookIntroForm() {
       });
 
       if (!res.ok) {
-        throw new Error(t.submitErrorMessage);
+        throw new Error(String(res.status));
       }
 
       setPhase("cirkel");
@@ -140,8 +147,8 @@ function BookIntroForm() {
         setTimeout(() => setPhase("hiding"), MORPH_MS + HOLD_MS),
         setTimeout(() => setPhase("confirmed"), MORPH_MS + HOLD_MS + FADE_MS)
       );
-    } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : t.submitErrorMessage);
+    } catch {
+      setSubmitError(true);
     } finally {
       setSubmitting(false);
     }
@@ -188,7 +195,7 @@ function BookIntroForm() {
               onChange={(e) => set("email", e.target.value)}
               style={inputStyle}
             />
-            {errors.email && <span style={errorStyle}>{errors.email}</span>}
+            {errors.email && <span style={errorStyle}>{t[errors.email]}</span>}
           </div>
 
           {/* First name + Last name */}
@@ -213,7 +220,7 @@ function BookIntroForm() {
                 style={inputStyle}
               />
               {errors.firstName && (
-                <span style={errorStyle}>{errors.firstName}</span>
+                <span style={errorStyle}>{t[errors.firstName]}</span>
               )}
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
@@ -228,7 +235,7 @@ function BookIntroForm() {
                 style={inputStyle}
               />
               {errors.lastName && (
-                <span style={errorStyle}>{errors.lastName}</span>
+                <span style={errorStyle}>{t[errors.lastName]}</span>
               )}
             </div>
           </div>
@@ -255,7 +262,7 @@ function BookIntroForm() {
                 style={inputStyle}
               />
               {errors.company && (
-                <span style={errorStyle}>{errors.company}</span>
+                <span style={errorStyle}>{t[errors.company]}</span>
               )}
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
@@ -270,7 +277,7 @@ function BookIntroForm() {
                 style={inputStyle}
               />
               {errors.jobTitle && (
-                <span style={errorStyle}>{errors.jobTitle}</span>
+                <span style={errorStyle}>{t[errors.jobTitle]}</span>
               )}
             </div>
           </div>
@@ -323,7 +330,7 @@ function BookIntroForm() {
               </svg>
             </div>
             {errors.companySize && (
-              <span style={errorStyle}>{errors.companySize}</span>
+              <span style={errorStyle}>{t[errors.companySize]}</span>
             )}
           </div>
 
@@ -401,7 +408,7 @@ function BookIntroForm() {
 
           {submitError && (
             <p style={{ ...errorStyle, marginTop: "16px", textAlign: "center" }}>
-              {submitError}
+              {t.submitErrorMessage}
             </p>
           )}
         </form>

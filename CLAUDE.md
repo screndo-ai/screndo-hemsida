@@ -26,5 +26,6 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4. `npm run dev` sta
 
 - Pusha aldrig förrän Benjamin skriver "pusha".
 - Menyn är bara logga, SV/EN, Logga in och Boka intro. Undersidorna länkas från sidfoten.
-- Vanliga frågor ligger på startsidan (`components/Faq.tsx`, ankare `#vanliga-fragor`), och samma lista ger FAQPage i JSON-LD. `/vanliga-fragor` skickas vidare med 301, och `/product` med 301 till Så fungerar det.
-- Titlar och beskrivningar för varje sida står i `PAGES` i `lib/seo.ts`; sitemap.xml byggs därifrån.
+- Vanliga frågor ligger på startsidan (`components/Faq.tsx`, ankare `#vanliga-fragor`). Texterna står i `lib/faq.ts` på svenska och engelska, och den svenska listan ger FAQPage i JSON-LD. `/vanliga-fragor` skickas vidare med 301, och `/product` med 301 till Så fungerar det.
+- Titlar och beskrivningar för varje sida står i `PAGES` i `lib/seo.ts` på båda språken; sitemap.xml byggs därifrån.
+- Hela sidan finns på engelska. Svenska är förval och det som servern skriver; EN byts i webbläsaren och sparas i localStorage (`lib/LanguageContext.tsx`). Undersidornas texter står i `Innehall.tsx` bredvid varje `page.tsx`, övriga i `LanguageContext.tsx`. Ändras en svensk text ska den engelska ändras likadant, med samma regler.

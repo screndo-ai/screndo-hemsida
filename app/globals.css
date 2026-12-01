@@ -97,17 +97,22 @@ html.lenis.lenis-scrolling iframe {
   align-items: center;
   gap: 24px;
 }
+/* SV, EN och Logga in är 44 px höga och knapparna minst 24 px breda, så
+   att de går att träffa med tummen; luften ligger i knapparna i stället
+   för mellan dem, så att raden ser likadan ut. */
 .nav-lang {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 0;
   font-size: 13px;
   color: #6B6B6B;
 }
 .nav-lang button {
   background: none;
   border: none;
-  padding: 0;
+  min-width: 24px;
+  min-height: 44px;
+  padding: 0 4px;
   font-family: inherit;
   font-size: 13px;
   letter-spacing: -0.01em;
@@ -121,6 +126,9 @@ html.lenis.lenis-scrolling iframe {
   cursor: default;
 }
 .nav-login {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: #6B6B6B;
   text-decoration: none;
   font-size: 15px;
@@ -141,6 +149,13 @@ html.lenis.lenis-scrolling iframe {
   border-radius: 100px;
   padding: 9px 20px;
   white-space: nowrap;
+}
+
+/* En ensam länk under en sektion (till exempel "Läs mer om säkerhet och
+   dataskydd") får lite höjd, så att den går att träffa på mobil. */
+.home-readmore > a:only-child {
+  display: inline-block;
+  padding-block: 6px;
 }
 
 /* ── Hero ── */
@@ -1454,6 +1469,19 @@ html.lenis.lenis-scrolling iframe {
    skript i <head> data-consent på <html>, och då syns den aldrig. */
 html[data-consent] .cookie-banner {
   display: none !important;
+}
+
+/* Den som har valt engelska ser sidan först när den engelska texten är på
+   plats (LanguageContext.tsx tar bort data-lang-wait). Animationen visar
+   sidan ändå efter 1,2 sekunder, om JavaScript inte hinner eller saknas. */
+html[data-lang-wait] body {
+  opacity: 0;
+  animation: lang-wait-visa 0s linear 1.2s forwards;
+}
+@keyframes lang-wait-visa {
+  to {
+    opacity: 1;
+  }
 }
 
 /* Uppmaningens knapp: omslaget tar hela bredden, så att knappen på mobil

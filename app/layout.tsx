@@ -67,11 +67,15 @@ export default function RootLayout({
     // innan React tar över, och det ska inte räknas som en avvikelse.
     <html lang="sv" className="dark" suppressHydrationWarning>
       <head>
-        {/* Döljer cookiebannern före första ritningen om besökaren redan
-            har gjort ett val (CookieConsent.tsx). */}
+        {/* Före första ritningen: döljer cookiebannern om besökaren redan
+            har gjort ett val (CookieConsent.tsx), och döljer sidan en stund
+            för den som har valt engelska, tills den engelska texten är på
+            plats (LanguageContext.tsx; globals.css visar den ändå efter
+            högst 1,2 sekunder). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "try{if(localStorage.getItem('cookie_consent'))document.documentElement.setAttribute('data-consent','')}catch(e){}",
+            __html:
+              "try{var d=document.documentElement;if(localStorage.getItem('cookie_consent'))d.setAttribute('data-consent','');if(localStorage.getItem('screndo-lang')==='en'){d.lang='en';d.setAttribute('data-lang-wait','')}}catch(e){}",
           }}
         />
       </head>

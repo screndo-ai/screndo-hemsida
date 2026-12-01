@@ -1,7 +1,8 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import HomeSections from "@/components/HomeSections";
-import Faq, { FAQ } from "@/components/Faq";
+import Faq from "@/components/Faq";
+import { FAQ } from "@/lib/faq";
 import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
 import { faqJsonLd, pageMetadata, softwareJsonLd } from "@/lib/seo";

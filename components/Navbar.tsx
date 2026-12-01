@@ -13,7 +13,7 @@ export default function Navbar() {
 
   return (
     <nav className="navbar">
-      <Link href="/" aria-label="Screndo, till startsidan" className="nav-logo-link">
+      <Link href="/" aria-label={t.homeLink} className="nav-logo-link">
         {/* logo2.png är 3000x1000; next/image skickar en liten version i
             stället för hela filen, och måtten gör att inget hoppar. */}
         <Image src="/logo2.png" alt="Screndo" width={138} height={46} priority sizes="138px" className="navbar-logo" />

@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 //
 // Titlarna och beskrivningarna används både av servern (metadata i varje
 // sida) och av LanguageContext, som byter till engelska i webbläsaren när
-// besökaren har valt EN. Sidor utan engelsk text behåller den svenska.
+// besökaren har valt EN. Alla sidor har båda språken.
 
 export const SITE_URL = "https://www.screndo.com";
 export const SITE_NAME = "Screndo";
@@ -26,8 +26,8 @@ type PageMeta = {
   description: string;
   // Namnet i brödsmulorna (BreadcrumbList), samma som i menyn och sidfoten.
   name: string;
-  titleEn?: string;
-  descriptionEn?: string;
+  titleEn: string;
+  descriptionEn: string;
   // Hur ofta sidan brukar ändras och hur viktig den är, för sitemap.xml.
   changeFrequency: "weekly" | "monthly" | "yearly";
   priority: number;
@@ -52,6 +52,9 @@ export const PAGES: Record<PagePath, PageMeta> = {
     title: "Så fungerar det | Screndo",
     description:
       "Screndo samlar in anonym återkoppling, följer upp den och hjälper er att åtgärda. Så hänger pulsmätning, anonyma rapporter och förslag på åtgärder ihop.",
+    titleEn: "How it works | Screndo",
+    descriptionEn:
+      "Screndo collects anonymous feedback, follows it up and helps you act on it. How pulse surveys, anonymous reports and suggested actions fit together.",
     changeFrequency: "monthly",
     priority: 0.9,
   },
@@ -60,6 +63,9 @@ export const PAGES: Record<PagePath, PageMeta> = {
     title: "Puls eller årlig enkät | Screndo",
     description:
       "Så skiljer sig löpande pulsmätning från den årliga medarbetarenkäten, vad var och en fångar och vad Screndo lägger till. Många använder båda.",
+    titleEn: "Pulse or annual survey | Screndo",
+    descriptionEn:
+      "How continuous pulse surveys differ from the annual employee survey, what each one captures and what Screndo adds. Many organisations use both.",
     changeFrequency: "yearly",
     priority: 0.8,
   },
@@ -68,6 +74,9 @@ export const PAGES: Record<PagePath, PageMeta> = {
     title: "Säkerhet och dataskydd | Screndo",
     description:
       "Så skyddar Screndo anonymiteten och era uppgifter: inga resultat för små grupper, var datan lagras, vem som ser vad och att AI inte tränas på svaren.",
+    titleEn: "Security and data protection | Screndo",
+    descriptionEn:
+      "How Screndo protects anonymity and your data: no results for small groups, where data is stored, who sees what and that AI is not trained on answers.",
     changeFrequency: "monthly",
     priority: 0.8,
   },
@@ -76,6 +85,9 @@ export const PAGES: Record<PagePath, PageMeta> = {
     title: "Om oss | Screndo",
     description:
       "Screndo grundades i Halmstad av Benjamin Palm och startade på HighFive Innovationsarena vid Högskolan i Halmstad. Läs varför Screndo finns.",
+    titleEn: "About us | Screndo",
+    descriptionEn:
+      "Screndo was founded in Halmstad by Benjamin Palm and started at HighFive Innovation Arena at Halmstad University. Read why Screndo exists.",
     changeFrequency: "yearly",
     priority: 0.6,
   },

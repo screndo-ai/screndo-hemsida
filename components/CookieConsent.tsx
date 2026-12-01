@@ -61,13 +61,21 @@ export default function CookieConsent() {
   const consent = useSyncExternalStore(subscribeConsent, readConsent, () => 'none')
 
   // Bannern ligger fast över sidans nederkant. Så länge den syns får sidan
-  // lika mycket luft nertill, så att sidfotens länkar inte hamnar under den.
+  // lika mycket luft nertill, så att sidfotens länkar inte hamnar under den,
+  // och scroll-padding gör att en länk man tabbar till (eller som scrollas
+  // fram) hamnar ovanför bannern.
   const bannerRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = bannerRef.current
     if (consent !== 'none' || !el) return
+    // Den mjuka scrollningen (SmoothScroll.tsx) mäter sidans höjd på nytt
+    // först när innehållet ändrar storlek, och luften räknas inte dit. Utan
+    // resize() kommer man då inte ner till sidfotens sista länkar.
+    const lenis = () => (window as Window & { __lenis?: { resize: () => void } }).__lenis
     const update = () => {
       document.body.style.paddingBottom = `${el.offsetHeight}px`
+      document.documentElement.style.scrollPaddingBottom = `${el.offsetHeight}px`
+      lenis()?.resize()
     }
     update()
     const ro = new ResizeObserver(update)
@@ -75,6 +83,8 @@ export default function CookieConsent() {
     return () => {
       ro.disconnect()
       document.body.style.paddingBottom = ''
+      document.documentElement.style.scrollPaddingBottom = ''
+      lenis()?.resize()
     }
   }, [consent])
 
