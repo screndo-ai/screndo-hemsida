@@ -13,6 +13,15 @@
   /* Samma hörn på alla stora bilder och kort. Med squircle blir radien
      större längre ner, så att hörnen ser lika runda ut. */
   --radius-lg: 20px;
+  /* Sidans bakgrund är plattformens innehållsyta. Kort, formulär och
+     andra ytor som ska synas är vita med en hårfin kant. */
+  --page-bg: #FBFCFD;
+  --surface: #FFFFFF;
+  --surface-line: rgba(0, 0, 0, 0.07);
+}
+
+html {
+  background: var(--page-bg);
 }
 
 html.dark {
@@ -81,7 +90,7 @@ html.lenis.lenis-scrolling iframe {
   z-index: 50;
   height: 64px;
   padding: 0 32px;
-  background: #fff;
+  background: var(--page-bg);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -168,7 +177,7 @@ html.lenis.lenis-scrolling iframe {
    inklusive textrutan längst ner, ryms ovanför vecket vid 1440x900 och
    1920x1080. */
 .hero-section {
-  background: #fff;
+  background: var(--page-bg);
   padding: clamp(48px, 5vw, 96px) 0 0;
   overflow: hidden;
 }
@@ -473,8 +482,8 @@ html.lenis.lenis-scrolling iframe {
   aspect-ratio: 1 / 1;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px rgba(11, 15, 25, 0.08);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--surface-line);
 }
 .home-feat--blue { --feat-bg: #2563EB; --feat-ink: #fff; --feat-dots: rgba(255, 255, 255, 0.12); }
 .home-feat--light { --feat-bg: #EEF2F8; --feat-ink: #2563EB; --feat-dots: rgba(37, 99, 235, 0.1); }
@@ -1089,9 +1098,9 @@ html.lenis.lenis-scrolling iframe {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .page-card {
-  background: #fff;
+  background: var(--surface);
   border-radius: var(--radius-lg);
-  box-shadow: inset 0 0 0 1px var(--home-line);
+  box-shadow: inset 0 0 0 1px var(--surface-line);
   padding: clamp(24px, 2.6vw, 40px);
 }
 .page-card h3 {
@@ -1129,7 +1138,8 @@ html.lenis.lenis-scrolling iframe {
   margin: clamp(32px, 4vw, 56px) 0 0;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: inset 0 0 0 1px var(--home-line);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--surface-line);
 }
 .cmp-row {
   display: grid;
@@ -1249,8 +1259,9 @@ html.lenis.lenis-scrolling iframe {
 .home-stat,
 .home-stat + .home-stat {
   padding: clamp(28px, 3.2vw, 48px);
-  background: #fff;
+  background: var(--surface);
   border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--surface-line);
 }
 .home-stat p {
   max-width: 34ch;

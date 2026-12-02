@@ -19,7 +19,7 @@ function PrivacyContent() {
   ]
 
   return (
-    <div style={{ background: "#fff", minHeight: "100vh" }}>
+    <div style={{ background: "var(--page-bg)", minHeight: "100vh" }}>
       <Navbar />
       <main className="home">
         <PageHero title={t.privacyHeadline} sub={t.lastUpdated} />

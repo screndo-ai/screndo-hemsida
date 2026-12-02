@@ -20,10 +20,10 @@ const FADE_MS = 400;
 
 const inputStyle: React.CSSProperties = {
   borderRadius: "100px",
-  border: "1px solid #ECECEC",
+  border: "1px solid var(--surface-line)",
   padding: "14px 20px",
   fontSize: "15px",
-  background: "#F8F7F4",
+  background: "var(--surface)",
   width: "100%",
   boxSizing: "border-box",
   outline: "none",
@@ -419,7 +419,7 @@ function BookIntroForm() {
 
 export default function BookIntro() {
   return (
-    <div style={{ background: "#fff", minHeight: "100vh" }}>
+    <div style={{ background: "var(--page-bg)", minHeight: "100vh" }}>
       <Navbar />
       <main
         className="book-intro-wrap"

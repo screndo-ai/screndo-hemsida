@@ -6,10 +6,10 @@ import Navbar from "@/components/Navbar";
 const inputStyle: React.CSSProperties = {
   width: "100%",
   borderRadius: "100px",
-  border: "1px solid #ECECEC",
+  border: "1px solid var(--surface-line)",
   padding: "14px 20px",
   fontSize: "15px",
-  background: "#F8F7F4",
+  background: "var(--surface)",
   boxSizing: "border-box",
   outline: "none",
   fontFamily: "inherit",
@@ -96,7 +96,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div style={{ background: "#fff", minHeight: "100vh" }}>
+    <div style={{ background: "var(--page-bg)", minHeight: "100vh" }}>
       <Navbar />
       <LoginForm />
     </div>

@@ -13,7 +13,7 @@ export const metadata = pageMetadata("/");
 
 export default function Home() {
   return (
-    <div style={{ background: "#fff", minHeight: "100vh" }}>
+    <div style={{ background: "var(--page-bg)", minHeight: "100vh" }}>
       <JsonLd data={[softwareJsonLd, faqJsonLd(FAQ)]} />
       <Navbar />
       <main>

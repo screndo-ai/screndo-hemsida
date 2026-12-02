@@ -7,7 +7,7 @@ import { breadcrumbJsonLd, type PagePath } from "@/lib/seo";
 // klasser (home-*), sidfoten och brödsmulor i JSON-LD.
 export default function PageShell({ path, children }: { path: PagePath; children: React.ReactNode }) {
   return (
-    <div style={{ background: "#fff", minHeight: "100vh" }}>
+    <div style={{ background: "var(--page-bg)", minHeight: "100vh" }}>
       <JsonLd data={breadcrumbJsonLd(path)} />
       <Navbar />
       <main className="home">{children}</main>
