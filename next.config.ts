@@ -30,6 +30,9 @@ import type { NextConfig } from "next";
  *
  * HSTS med includeSubDomains, men utan preload: preload är svårt att ta
  * tillbaka och ska beslutas för screndo.com i stort, inte här.
+ *
+ * DRIFT: projektet ligger i teamet Screndo AI. Funktionsregionen (arn1)
+ * och miljövariablerna för formuläret är inställda i projektet, inte här.
  */
 const UTVECKLING = process.env.NODE_ENV !== "production";
 
