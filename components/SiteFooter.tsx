@@ -12,7 +12,7 @@ import { LINKEDIN_URL } from '@/lib/seo'
 // bokningssidan), sedan Screndo-loggan över hela bredden, länkarna i tre
 // kolumner och sist copyright. Utseendet ligger i globals.css (site-*).
 //
-// logo2.png (3000x1000) har transparent marginal runt själva logotypen;
+// logo-marin.png (logo2.png i marinblått, 3000x1000) har transparent marginal runt själva logotypen;
 // .home-wordmark beskär bort den så att logotypen fyller bredden kant i kant.
 
 type FooterLink =
@@ -96,7 +96,7 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
       <div className="home-wrap">
         <div className="site-wordmark-wrap">
           <Reveal className="home-wordmark site-wordmark" variant="fade" duration={1200} threshold={0.3}>
-            <Image src="/logo2.png" alt="Screndo" width={3000} height={1000} sizes="110vw" />
+            <Image src="/logo-marin.png" alt="Screndo" width={3000} height={1000} sizes="110vw" />
           </Reveal>
         </div>
 

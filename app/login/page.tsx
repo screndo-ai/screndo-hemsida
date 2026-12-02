@@ -18,7 +18,7 @@ const inputStyle: React.CSSProperties = {
 const labelStyle: React.CSSProperties = {
   fontSize: "14px",
   fontWeight: 500,
-  color: "#0A0A0A",
+  color: "var(--ink)",
   marginBottom: "6px",
   display: "block",
 };
@@ -70,7 +70,7 @@ function LoginForm() {
             type="submit"
             style={{
               width: "100%",
-              background: "#000",
+              background: "var(--ink)",
               color: "#fff",
               fontWeight: 600,
               fontSize: "16px",

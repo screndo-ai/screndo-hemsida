@@ -79,7 +79,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.variable} ${interTight.variable} ${inter.className}`} style={{ background: "var(--page-bg)", color: "#000", margin: 0 }}>
+      <body className={`${inter.variable} ${interTight.variable} ${inter.className}`} style={{ background: "var(--page-bg)", color: "var(--ink)", margin: 0 }}>
         {/* Vem Screndo är, på varje sida (Organization och WebSite). */}
         <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
         <SmoothScroll />

@@ -135,7 +135,7 @@ export default function CookieConsent() {
         <button
           onClick={accept}
           style={{
-            background: "#000",
+            background: "var(--ink)",
             color: "#fff",
             fontWeight: 600,
             borderRadius: "100px",
@@ -153,7 +153,7 @@ export default function CookieConsent() {
           style={{
             background: "transparent",
             border: "1.5px solid #ECECEC",
-            color: "#0A0A0A",
+            color: "var(--ink)",
             borderRadius: "100px",
             padding: "10px 24px",
             fontSize: "14px",
