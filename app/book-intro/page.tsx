@@ -46,7 +46,7 @@ const labelStyle: React.CSSProperties = {
 
 const errorStyle: React.CSSProperties = {
   fontSize: "13px",
-  color: "#FF6B5C",
+  color: "var(--danger)",
   marginTop: "6px",
 };
 
@@ -186,7 +186,7 @@ function BookIntroForm() {
           {/* Work email */}
           <div style={fieldStyle}>
             <label htmlFor="bi-email" style={labelStyle}>
-              {t.workEmail} <span style={{ color: "#FF6B5C" }}>*</span>
+              {t.workEmail} <span style={{ color: "var(--danger)" }}>*</span>
             </label>
             <input
               id="bi-email"
@@ -210,7 +210,7 @@ function BookIntroForm() {
           >
             <div style={{ display: "flex", flexDirection: "column" }}>
               <label htmlFor="bi-firstname" style={labelStyle}>
-                {t.firstName} <span style={{ color: "#FF6B5C" }}>*</span>
+                {t.firstName} <span style={{ color: "var(--danger)" }}>*</span>
               </label>
               <input
                 id="bi-firstname"
@@ -225,7 +225,7 @@ function BookIntroForm() {
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <label htmlFor="bi-lastname" style={labelStyle}>
-                {t.lastName} <span style={{ color: "#FF6B5C" }}>*</span>
+                {t.lastName} <span style={{ color: "var(--danger)" }}>*</span>
               </label>
               <input
                 id="bi-lastname"
@@ -252,7 +252,7 @@ function BookIntroForm() {
           >
             <div style={{ display: "flex", flexDirection: "column" }}>
               <label htmlFor="bi-company" style={labelStyle}>
-                {t.companyName} <span style={{ color: "#FF6B5C" }}>*</span>
+                {t.companyName} <span style={{ color: "var(--danger)" }}>*</span>
               </label>
               <input
                 id="bi-company"
@@ -267,7 +267,7 @@ function BookIntroForm() {
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <label htmlFor="bi-jobtitle" style={labelStyle}>
-                {t.jobTitle} <span style={{ color: "#FF6B5C" }}>*</span>
+                {t.jobTitle} <span style={{ color: "var(--danger)" }}>*</span>
               </label>
               <input
                 id="bi-jobtitle"
@@ -285,7 +285,7 @@ function BookIntroForm() {
           {/* Company size */}
           <div style={fieldStyle}>
             <label htmlFor="bi-size" style={labelStyle}>
-              {t.companySize} <span style={{ color: "#FF6B5C" }}>*</span>
+              {t.companySize} <span style={{ color: "var(--danger)" }}>*</span>
             </label>
             <div style={{ position: "relative" }}>
               <select

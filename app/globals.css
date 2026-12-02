@@ -22,6 +22,9 @@
      (.v2-pl-pri i dashboard-v2). Grå text behåller sin ton. */
   --ink: #111827;
   --ink-hover: #1F2937;
+  /* Stjärnan vid obligatoriska fält och alla felmeddelanden: plattformens
+     röda (Radera i dashboard-v2). 6,4:1 mot --page-bg, 6,57:1 mot vitt. */
+  --danger: #B42318;
 }
 
 html {
