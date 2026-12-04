@@ -3,11 +3,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useLanguage } from '@/lib/LanguageContext'
+import { EN_ROUTES, useLanguage } from '@/lib/LanguageContext'
 import { AnchorLink } from '@/components/FaqLink'
 
 // Svävande toppmeny i samma stil som menyn i inloggningsförslaget: en rundad
-// vit rad med logga till vänster, Produkt och Pris i en pill i mitten och
+// vit rad med logga till vänster, Produkt och Pris (egen sida) i en pill i mitten och
 // SV/EN, Logga in och Boka intro till höger. Produkt fäller ned en panel med
 // kort till undersidorna. Under 900 px blir mitten och höger en meny som
 // fäller ut under raden; Boka intro ligger kvar i raden.
@@ -19,7 +19,7 @@ type Item = { key: 'How' | 'Anon' | 'Ai' | 'Faq'; href: string; anchor?: string 
 const PRODUCT: Item[] = [
   { key: 'How', href: '/sa-fungerar-screndo' },
   { key: 'Anon', href: '/sakerhet-och-dataskydd#anonymitet' },
-  { key: 'Ai', href: '/sakerhet-och-dataskydd#lagring' },
+  { key: 'Ai', href: '/sakerhet-och-dataskydd' },
   { key: 'Faq', href: '/#vanliga-fragor', anchor: 'vanliga-fragor' },
 ]
 
@@ -29,6 +29,8 @@ const CLOSE_DELAY_MS = 160
 
 export default function Navbar() {
   const { t, lang, setLanguage } = useLanguage()
+  // Pris har en egen sida, med en egen adress på engelska.
+  const priceHref = lang === 'en' ? EN_ROUTES['/pris'] : '/pris'
   const [productOpen, setProductOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
@@ -149,9 +151,9 @@ export default function Navbar() {
               <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
-          <AnchorLink id="pris" className="nav-pill-item" onNavigate={closeAll}>
+          <Link href={priceHref} className="nav-pill-item" onClick={closeAll}>
             {t.navPrice}
-          </AnchorLink>
+          </Link>
         </div>
 
         <div className="nav-right">
@@ -193,9 +195,9 @@ export default function Navbar() {
       <div id="nav-mobile" className={`nav-mobile${mobileOpen ? ' is-open' : ''}`} inert={!mobileOpen}>
         <p className="nav-mobile-label">{t.navProduct}</p>
         {PRODUCT.map((item) => productLink(item, 'nav-mobile-link', false))}
-        <AnchorLink id="pris" className="nav-mobile-link" onNavigate={closeAll}>
+        <Link href={priceHref} className="nav-mobile-link" onClick={closeAll}>
           <span className="nav-card-head">{t.navPrice}</span>
-        </AnchorLink>
+        </Link>
         <div className="nav-mobile-foot">
           <a className="nav-mobile-login" href="/login">
             {t.login}

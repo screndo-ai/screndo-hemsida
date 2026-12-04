@@ -8,28 +8,25 @@ import Reveal from '@/components/Reveal'
 import FeatureArt, { type FeatureArtKey } from '@/components/FeatureArt'
 import FaqLink from '@/components/FaqLink'
 
-// Startsidan under heron. Ordningen: hur medarbetarna svarar (ingen app,
-// ingen inloggning), kärnbudskapet (från svar till åtgärd), Gallups siffror
-// om engagemang, funktionerna (de nio korten), pris, forskningen och sist
-// integriteten. Uppmaningen att boka ligger i
-// SiteFooter, samma på alla sidor.
+// Startsidan under heron, i den ordning en besökare behöver den:
+//   1. Värdet och Gallup: vad som står på spel och vad det ger.
+//   2. Situationen: det mesta händer mellan undersökningarna.
+//   3. Flödet: hur Screndo är med från frågan till uppföljningen.
+//   4. Det här gör Screndo: de nio korten.
+//   5. Forskningen.
+// Vanliga frågor (app/page.tsx) och uppmaningen att boka (SiteFooter)
+// kommer efter. Pris har en egen sida (/pris) och integriteten står på
+// /sakerhet-och-dataskydd.
 // Mått, färger och avstånd ligger i globals.css (klasserna home-*). Texterna
 // ligger i LanguageContext (home*). Scrollanimationerna går via Reveal (en
-// gång per element, när det kommer in i bild).
+// gång per element, när det kommer in i bild) och stängs av med
+// prefers-reduced-motion.
 
-// Gallups egna sidor för siffrorna i "Engagerade medarbetare" (kontrollerade
-// december 2026). 12 %: Europa, data från 2025 i rapporten från 2026.
-// 23 %: median för skillnaden mellan översta och nedersta kvartilen i
-// Q12-metaanalysen 2024. 70 %: chefens andel av variationen i teamens
-// engagemang.
-const GALLUP = {
-  europe: 'https://www.gallup.com/workplace/697850/state-of-the-global-workplace-regional-data.aspx',
-  meta: 'https://www.gallup.com/workplace/321725/employee-engagement-meta-analysis-brief.aspx',
-  manager: 'https://www.gallup.com/workplace/285674/improve-employee-engagement-workplace.aspx',
-}
-
-// Det som ingår i priset, kontrollerat mot plattformen (dashboard-v2).
-const PRICE_ITEMS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const
+// Gallups Q12-metaanalys 2024 (11:e upplagan), kontrollerad december 2026:
+// medianskillnaden mellan arbetsgrupper i översta och nedersta kvartilen
+// för engagemang. 23 % lönsamhet, 18 % produktivitet (försäljning), 78 %
+// frånvaro.
+const GALLUP_META = 'https://www.gallup.com/workplace/321725/employee-engagement-meta-analysis-brief.aspx'
 
 // Funktionskorten i visningsordning, efter flödet: samla in, se, förstå,
 // agera, bli bättre, lita på. Ytornas färg följer ett mönster som upprepas
@@ -39,29 +36,41 @@ const PRICE_ITEMS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const
 const FEATURES: FeatureArtKey[] = ['A', 'I', 'B', 'C', 'D', 'F', 'G', 'E', 'H']
 const FEATURE_TONES = ['blue', 'light', 'navy', 'teal'] as const
 
-// Enkla linjeikoner för frågekanalerna (24x24, 1.5 px linje).
-const CHANNEL_ICONS = {
-  sms: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="6.5" y="2.75" width="11" height="18.5" rx="2.5" />
-      <path d="M10.5 18h3" />
-    </svg>
-  ),
-  mail: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="5.25" width="18" height="13.5" rx="2" />
-      <path d="M3.5 6.5l8.5 6.25 8.5-6.25" />
-    </svg>
-  ),
-  qr: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1" />
-      <rect x="14" y="3.5" width="6.5" height="6.5" rx="1" />
-      <rect x="3.5" y="14" width="6.5" height="6.5" rx="1" />
-      <path d="M14 14h2.5v2.5H14zM18.5 14h2M14 18.5h2M18 18v2.5h2.5" />
-    </svg>
-  ),
+// Enkla linjeikoner för flödets fem steg (24x24, 1.5 px linje).
+const ICON = {
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.5,
+  strokeLinecap: 'round' as const,
+  strokeLinejoin: 'round' as const,
 }
+const FLOW_ICONS = [
+  // Frågan går ut
+  <svg key="1" viewBox="0 0 24 24" aria-hidden="true" {...ICON}>
+    <path d="M21 3L10 14" />
+    <path d="M21 3l-6.5 18-4.5-7-7-4.5L21 3z" />
+  </svg>,
+  // Medarbetarna svarar
+  <svg key="2" viewBox="0 0 24 24" aria-hidden="true" {...ICON}>
+    <rect x="6.5" y="2.75" width="11" height="18.5" rx="2.5" />
+    <path d="M10.5 18h3" />
+  </svg>,
+  // Ni ser läget
+  <svg key="3" viewBox="0 0 24 24" aria-hidden="true" {...ICON}>
+    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+  </svg>,
+  // Ni får förslag
+  <svg key="4" viewBox="0 0 24 24" aria-hidden="true" {...ICON}>
+    <path d="M9 18h6M10 21h4" />
+    <path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z" />
+  </svg>,
+  // Ni följer upp
+  <svg key="5" viewBox="0 0 24 24" aria-hidden="true" {...ICON}>
+    <path d="M20 12a8 8 0 1 1-2.34-5.66" />
+    <path d="M20 4v4.5h-4.5" />
+    <path d="M8.5 12.5l2.5 2.5 4.5-5" />
+  </svg>,
+]
 
 // Räknar lugnt upp från 0 till värdet när siffran kommer in i bild.
 // "45 %" blir 0 % → 45 %; allt efter siffran (mellanslag, %) står kvar.
@@ -103,14 +112,26 @@ function CountUp({ value }: { value: string }) {
   return <span ref={ref} key={value}>{value}</span>
 }
 
-// Kvadratiska funktionskort utan animation: färgad yta med illustration
-// överst, rubrik och en kort undertext under, alltid synliga.
+// Funktionskorten: färgad yta med illustration överst, rubrik och en kort
+// undertext under. Korten glider in nedifrån, lite förskjutet efter
+// varandra i varje rad, och illustrationen gör en liten rörelse när kortet
+// kommer in (.home-feat.is-in i globals.css). En gång per sidvisning, och
+// ingen rörelse med prefers-reduced-motion.
 function FeatureGrid() {
   const { t } = useLanguage()
   return (
     <ul className="home-feat-grid">
       {FEATURES.map((key, i) => (
-        <li key={key} className={`home-feat home-feat--${FEATURE_TONES[i % FEATURE_TONES.length]}`}>
+        <Reveal
+          as="li"
+          key={key}
+          className={`home-feat home-feat--${FEATURE_TONES[i % FEATURE_TONES.length]}`}
+          distance={24}
+          duration={550}
+          delay={(i % 3) * 90}
+          easing="cubic-bezier(0.16, 1, 0.3, 1)"
+          threshold={0.15}
+        >
           <div className="home-feat-art">
             <FeatureArt k={key} />
           </div>
@@ -118,7 +139,7 @@ function FeatureGrid() {
             <h3>{t[`homeFeat${key}Head`]}</h3>
             <p>{t[`homeFeat${key}Text`]}</p>
           </div>
-        </li>
+        </Reveal>
       ))}
     </ul>
   )
@@ -127,18 +148,9 @@ function FeatureGrid() {
 export default function HomeSections() {
   const { t } = useLanguage()
 
-  const facts = [
-    [t.homeTrust1Title, t.homeTrust1Text],
-    [t.homeTrust2Title, t.homeTrust2Text],
-    [t.homeTrust3Title, t.homeTrust3Text],
-    [t.homeTrust4Title, t.homeTrust4Text],
-    [t.homeTrust5Title, t.homeTrust5Text],
-  ]
-  const channels = [
-    { key: 'sms', head: t.homeChannelSmsHead, text: t.homeChannelSmsText },
-    { key: 'mail', head: t.homeChannelMailHead, text: t.homeChannelMailText },
-    { key: 'qr', head: t.homeChannelQrHead, text: t.homeChannelQrText },
-  ] as const
+  const gallup = [1, 2, 3] as const
+  const situation = [1, 2, 3] as const
+  const flow = [1, 2, 3, 4, 5] as const
 
   return (
     <div className="home">
@@ -151,83 +163,86 @@ export default function HomeSections() {
         />
       </noscript>
 
-      {/* 2. Ingen app, ingen inloggning: högt upp, tre kanaler i rad med
-          enkla linjeikoner, ljusblå. Luft ovanför så att bildraden inte går
-          rakt in i den ljusblå ytan. */}
-      <section className="home-section home-channels-section home-after-hero" style={{ background: 'var(--home-mist)' }}>
+      {/* 1. Värdet och Gallup. Överst rubrik, text och meningen om kulturen
+          till vänster, bilden till höger. Under det tre stora, lätta
+          siffror från Gallup med tunna linjer emellan, som räknas upp när
+          de kommer in i bild. */}
+      <section className="home-section home-value">
         <div className="home-wrap">
-          <Reveal as="h2" className="home-big" style={{ maxWidth: '900px' }}>{t.homeChannelsHeadline}</Reveal>
-          <Reveal as="p" className="home-lede" delay={140} style={{ marginTop: '24px' }}>{t.homeChannelsBody}</Reveal>
-          <ul className="home-channels">
-            {channels.map(({ key, head, text }, i) => (
-              <Reveal as="li" key={key} delay={i * 110} duration={800}>
-                <span className="home-channel-icon">{CHANNEL_ICONS[key]}</span>
-                <h3>{head}</h3>
-                <p>{text}</p>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
+          <div className="home-transition-grid">
+            <div>
+              <Reveal as="h2" className="home-big">{t.homeValueHeadline}</Reveal>
+              <Reveal as="p" className="home-lede home-value-body" delay={140}>{t.homeValueBody}</Reveal>
+              <Reveal as="p" className="home-value-culture" delay={240}>{t.homeValueCulture}</Reveal>
+            </div>
+            <Reveal className="home-transition-photo" variant="fade" duration={1100} delay={120}>
+              <Image
+                src="/wallpaperblur.jpg"
+                alt={t.homeValueImageAlt}
+                fill
+                sizes="(max-width: 900px) calc(100vw - 2 * clamp(16px, 5vw, 72px)), 46vw"
+                style={{ objectFit: 'cover', objectPosition: '50% 40%' }}
+              />
+            </Reveal>
+          </div>
 
-      {/* 3. Kärnbudskapet: återkopplingen leder till handling. Rubrik, text
-          och tre steg till vänster, bilden till höger (på mobil under). */}
-      <section className="home-section home-transition">
-        <div className="home-wrap home-transition-grid">
-          <div>
-            <Reveal as="h2" className="home-big">{t.homeActionHeadline}</Reveal>
-            <Reveal as="p" className="home-lede" delay={140}>{t.homeActionBody}</Reveal>
-            <ol className="home-steps">
-              {([1, 2, 3] as const).map((n, i) => (
-                <Reveal as="li" key={n} delay={220 + i * 110} duration={800}>
-                  <span className="home-step-n" aria-hidden="true">{n}</span>
-                  <div>
-                    <h3>{t[`homeAction${n}Head`]}</h3>
-                    <p>{t[`homeAction${n}Text`]}</p>
-                  </div>
+          <div className="home-gallup">
+            <Reveal as="h3" className="home-gallup-head">{t.homeGallupHeadline}</Reveal>
+            <ul className="home-gallup-stats">
+              {gallup.map((n, i) => (
+                <Reveal as="li" key={n} variant="fade" duration={900} delay={i * 120}>
+                  <span className="home-gallup-n">
+                    <CountUp value={t[`homeGallup${n}Value`]} />
+                  </span>
+                  <p>{t[`homeGallup${n}Text`]}</p>
                 </Reveal>
               ))}
-            </ol>
+            </ul>
+            <p className="home-gallup-note">
+              {t.homeGallupNote}{' '}
+              <a href={GALLUP_META} target="_blank" rel="noopener noreferrer">{t.homeGallupSource}</a>
+            </p>
           </div>
-          <Reveal className="home-transition-photo" variant="fade" duration={1100} delay={120}>
-            <Image
-              src="/wallpaperblur.jpg"
-              alt={t.homeTransitionImageAlt}
-              fill
-              sizes="(max-width: 900px) calc(100vw - 2 * clamp(16px, 5vw, 72px)), 46vw"
-              style={{ objectFit: 'cover', objectPosition: '50% 40%' }}
-            />
-          </Reveal>
         </div>
       </section>
 
-      {/* 4. Engagerade medarbetare: tre marinblå kort med Gallups siffror,
-          källorna en gång under korten. */}
-      <section className="home-section home-eng" style={{ paddingTop: 0 }}>
+      {/* 2. Situationen: kort och igenkännbart, tre vita kort på ljusblått
+          (samma kort som på undersidorna, .page-card) */}
+      <section className="home-section home-situation" style={{ background: 'var(--home-mist)' }}>
         <div className="home-wrap">
-          <Reveal as="h2" className="home-big">{t.homeEngHeadline}</Reveal>
-          <Reveal as="p" className="home-lede" delay={140} style={{ marginTop: '24px' }}>{t.homeEngBody}</Reveal>
-          <ul className="home-eng-grid">
-            {([1, 2, 3] as const).map((n, i) => (
-              <Reveal as="li" className="home-eng-card" key={n} delay={i * 110} duration={800}>
-                <span className="home-eng-n">
-                  <CountUp value={t[`homeEng${n}Value`]} />
-                </span>
-                <p>{t[`homeEng${n}Text`]}</p>
+          <Reveal as="h2" className="home-big" style={{ maxWidth: '900px' }}>{t.homeSituationHeadline}</Reveal>
+          <Reveal as="p" className="home-lede" delay={140} style={{ marginTop: '24px' }}>{t.homeSituationBody}</Reveal>
+          <ul className="page-cards">
+            {situation.map((n, i) => (
+              <Reveal as="li" key={n} className="page-card" delay={i * 110} duration={800}>
+                <h3>{t[`homeSituation${n}Head`]}</h3>
+                <p>{t[`homeSituation${n}Text`]}</p>
               </Reveal>
             ))}
           </ul>
-          <p className="home-eng-source">
-            {t.homeEngSource}{' '}
-            <a href={GALLUP.europe} target="_blank" rel="noopener noreferrer">{t.homeEngSourceA}</a>,{' '}
-            <a href={GALLUP.meta} target="_blank" rel="noopener noreferrer">{t.homeEngSourceB}</a>,{' '}
-            <a href={GALLUP.manager} target="_blank" rel="noopener noreferrer">{t.homeEngSourceC}</a>.
-          </p>
         </div>
       </section>
 
-      {/* 5. Vad Screndo gör: nio kvadratiska kort med illustration, rubrik
-          och undertext. Ingen animation på korten. */}
+      {/* 3. Flödet: fem steg på en linje (på mobil uppifrån och ned). Steg
+          två bär "Ingen app, ingen inloggning". */}
+      <section className="home-section home-flow">
+        <div className="home-wrap">
+          <Reveal as="h2" className="home-big">{t.homeFlowHeadline}</Reveal>
+          <Reveal as="p" className="home-lede" delay={140} style={{ marginTop: '24px' }}>{t.homeFlowBody}</Reveal>
+          <ol className="home-flow-steps">
+            {flow.map((n, i) => (
+              <Reveal as="li" key={n} delay={i * 100} duration={700}>
+                <span className="home-flow-icon">{FLOW_ICONS[i]}</span>
+                <h3>{t[`homeFlow${n}Head`]}</h3>
+                {n === 2 && <span className="home-flow-badge">{t.homeFlow2Badge}</span>}
+                <p>{t[`homeFlow${n}Text`]}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 4. Vad Screndo gör: nio kort med illustration, rubrik och undertext */}
       <section className="home-section home-features" style={{ paddingTop: 0 }}>
         <div className="home-wrap">
           <Reveal as="h2" className="home-big">{t.homeFeaturesHeadline}</Reveal>
@@ -240,35 +255,9 @@ export default function HomeSections() {
         </div>
       </section>
 
-      {/* 6. Pris: rubrik och underrubrik centrerade, det som ingår i ett
-          stort vitt kort med bockar, och Boka intro under. Inget belopp. */}
-      <section id="pris" className="home-section home-price" style={{ background: 'var(--home-mist)' }}>
-        <div className="home-wrap">
-          <Reveal as="h2" className="home-big">{t.homePriceHeadline}</Reveal>
-          <Reveal as="p" className="home-lede" delay={140}>{t.homePriceSub}</Reveal>
-          <Reveal className="home-price-card" delay={200} duration={900}>
-            <h3 className="home-price-label">{t.homePriceListLabel}</h3>
-            <ul className="home-price-list">
-              {PRICE_ITEMS.map((n) => (
-                <li key={n}>
-                  <svg viewBox="0 0 20 20" aria-hidden="true">
-                    <circle cx="10" cy="10" r="10" />
-                    <path d="M6 10.4l2.6 2.6L14 7.6" />
-                  </svg>
-                  {t[`homePrice${n}`]}
-                </li>
-              ))}
-            </ul>
-            <a href="/book-intro" className="hero-cta home-price-cta">
-              {t.bookIntro}
-            </a>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 7. Forskning: bilden glider in från vänster, texten tonar in. Full
-          marginal ovanför, eftersom den följer den ljusblå prissektionen. */}
-      <section className="home-section">
+      {/* 6. Forskning, oförändrad: bilden glider in från vänster, texten
+          tonar in. Ingen luft ovanför, den finns redan under korten. */}
+      <section className="home-section" style={{ paddingTop: 0 }}>
         <div className="home-wrap home-research">
           {/* Lugn rörelse: kort sträcka, mjuk utgång (ease-out cubic) */}
           <Reveal className="home-photo" variant="left" distance={16} duration={1100} easing="cubic-bezier(0.33, 1, 0.68, 1)">
@@ -289,24 +278,6 @@ export default function HomeSections() {
         </div>
       </section>
 
-      {/* 8. Integritet: raderna tonar in en i taget. Vanliga frågor följer
-          efter (components/Faq.tsx, i app/page.tsx). */}
-      <section className="home-section">
-        <div className="home-wrap">
-          <Reveal as="h2" className="home-big" style={{ maxWidth: '900px' }}>{t.homeTrustHeadline}</Reveal>
-          <ul className="home-facts">
-            {facts.map(([title, text], i) => (
-              <Reveal as="li" key={title} variant="fade" duration={700} delay={i * 110}>
-                <b>{title}</b>
-                <span>{text}</span>
-              </Reveal>
-            ))}
-          </ul>
-          <p className="home-lede home-readmore">
-            <Link href="/sakerhet-och-dataskydd">{t.homeTrustMore}</Link>
-          </p>
-        </div>
-      </section>
     </div>
   )
 }

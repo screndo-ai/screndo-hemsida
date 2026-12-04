@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useLanguage } from '@/lib/LanguageContext'
+import { EN_ROUTES, useLanguage } from '@/lib/LanguageContext'
 import Reveal from '@/components/Reveal'
 import FaqLink from '@/components/FaqLink'
 import { openCookieSettings } from '@/components/CookieConsent'
@@ -22,7 +22,7 @@ type FooterLink =
   | { kind: 'cookies'; label: string }
 
 export default function SiteFooter({ cta = true }: { cta?: boolean }) {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
 
   const columns: { title: string; links: FooterLink[] }[] = [
     {
@@ -30,6 +30,7 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
       links: [
         { kind: 'page', href: '/sa-fungerar-screndo', label: t.footerHow },
         { kind: 'page', href: '/pulsmatning-eller-medarbetarenkat', label: t.footerCompare },
+        { kind: 'page', href: lang === 'en' ? EN_ROUTES['/pris'] : '/pris', label: t.footerPrice },
         { kind: 'faq', label: t.footerFaq },
       ],
     },

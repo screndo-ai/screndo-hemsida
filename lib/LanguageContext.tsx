@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, useEffect, useSyncExternalStore } from 'react'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { PAGES, type PagePath } from '@/lib/seo'
 
 type Lang = 'sv' | 'en'
@@ -58,48 +58,49 @@ const translations = {
     navHowText: 'Från fråga till åtgärd, steg för steg.',
     navAnonHead: 'Anonymitet',
     navAnonText: 'Så skyddas den som svarar.',
-    navAiHead: 'AI och data',
-    navAiText: 'Var svaren lagras och hur AI används.',
+    navAiHead: 'Säkerhet och dataskydd',
+    navAiText: 'Lagring, AI, anonymitet och vem som ser vad.',
     navFaqHead: 'Vanliga frågor',
     navFaqText: 'Svar på det som kunder ofta undrar.',
-    homeActionHeadline: 'Återkoppling som leder till handling.',
-    homeActionBody: 'Det många saknar i dagens verktyg är att det händer något efter mätningen. Screndo följer med hela vägen, från svaren till uppföljningen.',
-    homeAction1Head: 'Se läget',
-    homeAction1Text: 'Resultat per avdelning och för hela organisationen, löpande.',
-    homeAction2Head: 'Få förslag',
-    homeAction2Text: 'Screndo föreslår vad som är värt att göra utifrån svaren.',
-    homeAction3Head: 'Följ upp',
-    homeAction3Text: 'En uppföljningsfråga i nästa utskick visar om åtgärden hjälpte.',
-    homeEngHeadline: 'Engagerade medarbetare.',
-    homeEngBody: 'Engagemang syns i resultatet, och chefen gör stor skillnad. Därför behöver varje chef veta hur gruppen har det.',
-    homeEng1Value: '12 %',
-    homeEng1Text: 'av medarbetarna i Europa är engagerade i sitt arbete.',
-    homeEng2Value: '23 %',
-    homeEng2Text: 'högre lönsamhet i team med högt engagemang jämfört med team med lågt engagemang.',
-    homeEng3Value: '70 %',
-    homeEng3Text: 'av skillnaden i engagemang mellan olika team beror på chefen.',
-    homeEngSource: 'Källa: Gallup.',
-    homeEngSourceA: 'State of the Global Workplace 2026',
-    homeEngSourceB: 'Q12-metaanalysen 2024',
-    homeEngSourceC: 'om chefens betydelse, 2026',
-    homePriceHeadline: 'Pris',
-    homePriceSub: 'Ett pris per anställd och månad. Allt ingår.',
-    homePrice1: 'Anonyma pulsmätningar',
-    homePrice2: 'Utskick via sms, mejl och QR',
-    homePrice3: 'Anonym rapportering via QR-skylt',
-    homePrice4: 'Alla användare för HR och chefer',
-    homePrice5: 'AI-stöd med förslag på åtgärder',
-    homePrice6: 'Uppföljning av åtgärder',
-    homePrice7: 'eNPS',
-    homePrice8: 'Uppladdning av tidigare undersökningar',
-    homePrice9: 'Support via mejl',
-    homePrice10: 'Personuppgiftsbiträdesavtal',
-    homePriceListLabel: 'Det här ingår',
     // Hero
-    headline1: 'Från insikt till handling',
-    subline: 'Screndo gör det enkelt för alla medarbetare att säga vad de tycker, löpande och anonymt. Ni får en aktuell bild av läget, förslag på vad ni kan göra och ser om det hjälpte.',
+    headline1: 'Från pulsmätning till åtgärd',
+    subline: 'Medarbetarna säger enkelt och anonymt vad de tycker. Ni får en aktuell bild av läget, förslag på vad ni kan göra och ser om det hjälpte.',
     // Startsidan under heron
-    homeTransitionImageAlt: 'Två kollegor som skrattar tillsammans',
+    homeValueHeadline: 'Insikter som gör det lättare att fatta rätt beslut.',
+    homeValueBody: 'Screndo visar hur varje team och hela organisationen har det just nu. Då ser ni var en insats gör skillnad och kan prioritera rätt.',
+    homeValueCulture: 'Små förbättringar som görs löpande växer med tiden till en starkare kultur och bättre resultat.',
+    homeValueImageAlt: 'Två kollegor som skrattar tillsammans',
+    homeGallupHeadline: 'Engagerade team presterar bättre.',
+    homeGallup1Value: '23 %',
+    homeGallup1Text: 'högre lönsamhet',
+    homeGallup2Value: '18 %',
+    homeGallup2Text: 'högre produktivitet i försäljningen',
+    homeGallup3Value: '78 %',
+    homeGallup3Text: 'lägre frånvaro',
+    homeGallupNote: 'Team med högt engagemang jämfört med team med lågt engagemang.',
+    homeGallupSource: 'Källa: Gallup, Q12-metaanalysen 2024.',
+    homeSituationHeadline: 'Det mesta händer mellan undersökningarna.',
+    homeSituationBody: 'När det syns i sjukfrånvaron eller i en uppsägning har det redan kostat tid och pengar.',
+    homeSituation1Head: 'Stressen ökar i en grupp',
+    homeSituation1Text: 'Arbetsbelastningen växer under några veckor, och ingen hinner säga något.',
+    homeSituation2Head: 'Någon funderar på att sluta',
+    homeSituation2Text: 'Det märks sällan utåt förrän beslutet redan är fattat.',
+    homeSituation3Head: 'Ett problem i vardagen växer',
+    homeSituation3Text: 'Något som skaver lite i början blir större när ingen tar tag i det.',
+    homeFlowHeadline: 'Återkoppling som leder till handling.',
+    homeFlowBody: 'Screndo är med hela vägen, från frågan till uppföljningen.',
+    homeFlow1Head: 'Frågan går ut',
+    homeFlow1Text: 'Så ofta ni har valt, kort och enkel att svara på.',
+    homeFlow2Head: 'Medarbetarna svarar',
+    homeFlow2Badge: 'Ingen app, ingen inloggning',
+    homeFlow2Text: 'Via sms, mejl, länk eller QR-skylt, på några sekunder.',
+    homeFlow3Head: 'Ni ser läget',
+    homeFlow3Text: 'För varje team och för hela organisationen.',
+    homeFlow4Head: 'Ni får förslag',
+    homeFlow4Text: 'Screndo föreslår vad som är värt att göra.',
+    homeFlow5Head: 'Ni följer upp',
+    homeFlow5Text: 'Kommande mätningar visar om det hjälpte.',
+    footerPrice: 'Pris',
     homeFeaturesHeadline: 'Det här gör Screndo.',
     homeFeaturesIntro: 'Från medarbetarnas återkoppling till det ni gör med den.',
     homeFeatAHead: 'Återkoppling som kommer in löpande',
@@ -120,28 +121,9 @@ const translations = {
     homeFeatHText: 'Ingen ser vem som svarade, och fritexten sammanfattas utan citat.',
     homeFeatIHead: 'Anonym rapportering',
     homeFeatIText: 'Bara den som ansvarar för Screndo hos er läser, inte chefer.',
-    homeChannelsHeadline: 'Ingen app, ingen inloggning.',
-    homeChannelsBody: 'Medarbetarna svarar via sms, mejl eller QR‑skylt, och det tar några sekunder. Alla kan svara, även den som saknar jobbmejl.',
-    homeChannelSmsHead: 'Sms',
-    homeChannelSmsText: 'Frågan kommer direkt i mobilen och fungerar på vilken telefon som helst.',
-    homeChannelMailHead: 'Mejl',
-    homeChannelMailText: 'Frågan kommer via e\u2011post, och man kan svara både på telefon och dator.',
-    homeChannelQrHead: 'QR-skylt',
-    homeChannelQrText: 'En skylt som är enkel att sätta upp och skanna, så att även den som saknar jobbmejl och jobbtelefon kan svara.',
     homeResearchHeadline: 'Byggt på forskning om hur feedback blir drivkraft.',
     homeResearchBody: 'Frågorna bygger på etablerad forskning om arbetsmiljö. Screndo startade på HighFive Innovationsarena vid Högskolan i Halmstad och har nära band till forskningen där.',
     homeResearchImageAlt: 'Högskolan i Halmstad',
-    homeTrustHeadline: 'Ett litet bolag från Halmstad. Höga krav på integritet.',
-    homeTrust1Title: 'Ingen ser vem som svarade',
-    homeTrust1Text: 'Kopplingen mellan svar och den som svarade raderas när mätningen stänger.',
-    homeTrust2Title: 'Inga resultat för små grupper',
-    homeTrust2Text: 'Resultat visas först när minst fem har svarat, och fritext först när minst tio har svarat.',
-    homeTrust3Title: 'Lagring inom EU',
-    homeTrust3Text: 'Svar och personuppgifter lagras i Stockholm, och AI-sammanfattningar görs inom EU.',
-    homeTrust4Title: 'Ingen bedömning av individer',
-    homeTrust4Text: 'Screndo visar läget för grupper och fattar inga beslut om enskilda.',
-    homeTrust5Title: 'AI tränas inte på era svar',
-    homeTrust5Text: 'Svaren används aldrig för att träna AI-modeller.',
     homeCtaHeadline: 'Vill ni se hur det skulle fungera hos er?',
     homeCtaBody: 'Boka en kort introduktion, så visar vi hur det fungerar.',
     footerContact: 'Kontakt',
@@ -152,7 +134,6 @@ const translations = {
     footerSecurity: 'Säkerhet och dataskydd',
     footerCookies: 'Cookieinställningar',
     footerPrivacy: 'Integritetspolicy',
-    homeTrustMore: 'Läs mer om säkerhet och dataskydd',
     footerHow: 'Så fungerar det',
     footerCompare: 'Puls eller årlig enkät',
     footerFaq: 'Vanliga frågor',
@@ -223,48 +204,49 @@ const translations = {
     navHowText: 'From question to action, step by step.',
     navAnonHead: 'Anonymity',
     navAnonText: 'How the people who answer are protected.',
-    navAiHead: 'AI and data',
-    navAiText: 'Where answers are stored and how AI is used.',
+    navAiHead: 'Security and data protection',
+    navAiText: 'Storage, AI, anonymity and who sees what.',
     navFaqHead: 'FAQ',
     navFaqText: 'Answers to what customers often ask.',
-    homeActionHeadline: 'Feedback that leads to action.',
-    homeActionBody: 'What many of today’s tools lack is that something happens after the survey. Screndo stays with you all the way, from the answers to the follow-up.',
-    homeAction1Head: 'See where things stand',
-    homeAction1Text: 'Results by department and for the whole organisation, continuously.',
-    homeAction2Head: 'Get suggestions',
-    homeAction2Text: 'Screndo suggests what is worth doing based on the answers.',
-    homeAction3Head: 'Follow up',
-    homeAction3Text: 'A follow-up question in the next send-out shows whether the action helped.',
-    homeEngHeadline: 'Engaged employees.',
-    homeEngBody: 'Engagement shows in the results, and the manager makes a big difference. That is why every manager needs to know how their team is doing.',
-    homeEng1Value: '12%',
-    homeEng1Text: 'of employees in Europe are engaged in their work.',
-    homeEng2Value: '23%',
-    homeEng2Text: 'higher profitability in teams with high engagement compared with teams with low engagement.',
-    homeEng3Value: '70%',
-    homeEng3Text: 'of the difference in engagement between teams comes down to the manager.',
-    homeEngSource: 'Source: Gallup.',
-    homeEngSourceA: 'State of the Global Workplace 2026',
-    homeEngSourceB: 'Q12 meta-analysis 2024',
-    homeEngSourceC: 'on the role of the manager, 2026',
-    homePriceHeadline: 'Pricing',
-    homePriceSub: 'One price per employee and month. Everything is included.',
-    homePrice1: 'Anonymous pulse surveys',
-    homePrice2: 'Send-outs by text message, email and QR',
-    homePrice3: 'Anonymous reporting via QR sign',
-    homePrice4: 'All users for HR and managers',
-    homePrice5: 'AI support with suggested actions',
-    homePrice6: 'Follow-up of actions',
-    homePrice7: 'eNPS',
-    homePrice8: 'Upload of previous surveys',
-    homePrice9: 'Support by email',
-    homePrice10: 'Data processing agreement',
-    homePriceListLabel: 'What is included',
     // Hero
-    headline1: 'From insight to action',
-    subline: 'Screndo makes it easy for every employee to say what they think, continuously and anonymously. You get a current picture of where things stand, suggestions on what you can do, and can see whether it helped.',
+    headline1: 'From pulse survey to action',
+    subline: 'Employees say what they think, simply and anonymously. You get a current picture of where things stand, suggestions on what you can do, and can see whether it helped.',
     // Home page below the hero
-    homeTransitionImageAlt: 'Two colleagues laughing together',
+    homeValueHeadline: 'Insights that make it easier to make the right decisions.',
+    homeValueBody: 'Screndo shows how every team and the whole organisation is doing right now. You see where an effort makes a difference and can set the right priorities.',
+    homeValueCulture: 'Small improvements made continuously grow over time into a stronger culture and better results.',
+    homeValueImageAlt: 'Two colleagues laughing together',
+    homeGallupHeadline: 'Engaged teams perform better.',
+    homeGallup1Value: '23%',
+    homeGallup1Text: 'higher profitability',
+    homeGallup2Value: '18%',
+    homeGallup2Text: 'higher productivity in sales',
+    homeGallup3Value: '78%',
+    homeGallup3Text: 'lower absenteeism',
+    homeGallupNote: 'Teams with high engagement compared with teams with low engagement.',
+    homeGallupSource: 'Source: Gallup, Q12 meta-analysis 2024.',
+    homeSituationHeadline: 'Most things happen between surveys.',
+    homeSituationBody: 'By the time it shows in sick leave or a resignation, it has already cost time and money.',
+    homeSituation1Head: 'Stress builds up in a team',
+    homeSituation1Text: 'The workload grows over a few weeks, and no one has time to say anything.',
+    homeSituation2Head: 'Someone is thinking about leaving',
+    homeSituation2Text: 'It rarely shows until the decision has already been made.',
+    homeSituation3Head: 'An everyday problem grows',
+    homeSituation3Text: 'Something that chafes a little at first gets bigger when no one deals with it.',
+    homeFlowHeadline: 'Feedback that leads to action.',
+    homeFlowBody: 'Screndo is with you all the way, from the question to the follow-up.',
+    homeFlow1Head: 'The question goes out',
+    homeFlow1Text: 'As often as you have chosen, short and easy to answer.',
+    homeFlow2Head: 'Employees answer',
+    homeFlow2Badge: 'No app, no login',
+    homeFlow2Text: 'By text message, email, link or QR sign, in a few seconds.',
+    homeFlow3Head: 'You see where things stand',
+    homeFlow3Text: 'For every team and for the whole organisation.',
+    homeFlow4Head: 'You get suggestions',
+    homeFlow4Text: 'Screndo suggests what is worth doing.',
+    homeFlow5Head: 'You follow up',
+    homeFlow5Text: 'Coming surveys show whether it helped.',
+    footerPrice: 'Pricing',
     homeFeaturesHeadline: 'What Screndo does.',
     homeFeaturesIntro: 'From your employees’ feedback to what you do with it.',
     homeFeatAHead: 'Feedback that keeps coming in',
@@ -285,28 +267,9 @@ const translations = {
     homeFeatHText: 'No one sees who answered, and free text is summarised without quotes.',
     homeFeatIHead: 'Anonymous reporting',
     homeFeatIText: 'Only the person responsible for Screndo at your organisation reads it, not managers.',
-    homeChannelsHeadline: 'No app, no login.',
-    homeChannelsBody: 'Employees answer by text message, email or QR sign, and it takes a few seconds. Everyone can answer, even people without a work email.',
-    homeChannelSmsHead: 'Text message',
-    homeChannelSmsText: 'The question arrives straight on the phone and works on any phone.',
-    homeChannelMailHead: 'Email',
-    homeChannelMailText: 'The question arrives by email, and you can answer on both phone and computer.',
-    homeChannelQrHead: 'QR sign',
-    homeChannelQrText: 'A sign that is easy to put up and scan, so that even people without a work email or work phone can answer.',
     homeResearchHeadline: 'Built on research into how feedback becomes a driving force.',
     homeResearchBody: 'The questions are based on established research on the work environment. Screndo started at HighFive Innovation Arena at Halmstad University and has close ties to the research there.',
     homeResearchImageAlt: 'Halmstad University',
-    homeTrustHeadline: 'A small company from Halmstad. High standards for privacy.',
-    homeTrust1Title: 'No one sees who answered',
-    homeTrust1Text: 'The link between an answer and the person who gave it is deleted when the survey closes.',
-    homeTrust2Title: 'No results from small groups',
-    homeTrust2Text: 'Results are shown only once at least five people have answered, and free text only once at least ten have.',
-    homeTrust3Title: 'Storage within the EU',
-    homeTrust3Text: 'Answers and personal data are stored in Stockholm, and AI summaries are made within the EU.',
-    homeTrust4Title: 'No assessment of individuals',
-    homeTrust4Text: 'Screndo shows how groups are doing and makes no decisions about individuals.',
-    homeTrust5Title: 'AI is not trained on your answers',
-    homeTrust5Text: 'Answers are never used to train AI models.',
     homeCtaHeadline: 'Want to see how it would work for you?',
     homeCtaBody: 'Book a short introduction and we will show you how it works.',
     footerContact: 'Contact',
@@ -317,7 +280,6 @@ const translations = {
     footerSecurity: 'Security and data protection',
     footerCookies: 'Cookie settings',
     footerPrivacy: 'Privacy policy',
-    homeTrustMore: 'Read more about security and data protection',
     footerHow: 'How it works',
     footerCompare: 'Pulse or annual survey',
     footerFaq: 'FAQ',
@@ -374,9 +336,19 @@ function readLang(): Lang {
   }
 }
 
+// Sidor som har en egen engelsk adress. Där bestämmer adressen språket
+// (även på servern), och språkvalet byter till den andra adressen.
+export const EN_ROUTES: Record<string, string> = { '/pris': '/en/pricing' }
+const SV_ROUTES: Record<string, string> = Object.fromEntries(
+  Object.entries(EN_ROUTES).map(([sv, en]) => [en, sv]),
+)
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const lang = useSyncExternalStore(subscribeLang, readLang, (): Lang => 'sv')
+  const stored = useSyncExternalStore(subscribeLang, readLang, (): Lang => 'sv')
   const pathname = usePathname()
+  const router = useRouter()
+  const forced: Lang | null = pathname in SV_ROUTES ? 'en' : null
+  const lang = forced ?? stored
 
   useEffect(() => {
     document.documentElement.lang = lang
@@ -384,7 +356,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     // den engelska texten är på plats, så att svenskan inte blinkar förbi.
     // Den första renderingen efter laddningen är svensk (som servern), så
     // sidan visas först när språket stämmer med valet.
-    if (lang === readLang()) document.documentElement.removeAttribute('data-lang-wait')
+    if (lang === readLang() || forced) document.documentElement.removeAttribute('data-lang-wait')
     // Titel och description följer språkvalet. Servern skriver varje sidas
     // svenska titel och beskrivning (lib/seo.ts, det som sökmotorer och
     // delningskort ser). På engelska byts de här mot sidans engelska. Next
@@ -403,13 +375,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     const observer = new MutationObserver(apply)
     observer.observe(document.head, { childList: true, subtree: true, characterData: true, attributes: true })
     return () => observer.disconnect()
-  }, [lang, pathname])
+  }, [lang, pathname, forced])
 
   function setLanguage(l: Lang) {
     try {
       localStorage.setItem(LANG_KEY, l)
     } catch {}
     window.dispatchEvent(new Event(LANG_EVENT))
+    const target = l === 'en' ? EN_ROUTES[pathname] : SV_ROUTES[pathname]
+    if (target) router.push(target)
   }
 
   return (

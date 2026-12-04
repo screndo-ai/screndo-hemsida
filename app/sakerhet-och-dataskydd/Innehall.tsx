@@ -3,8 +3,9 @@
 import { PageHero } from "@/components/PageShell";
 import { useLanguage } from "@/lib/LanguageContext";
 
-// Det enda en VD eller HR-chef ska ta med sig: ingen ser vem som svarade,
-// datan lagras i Stockholm och inom EU, och AI tränas inte på svaren.
+// Samlar lagring, AI, anonymitet, integritet och roller. Det som stod i
+// startsidans "Ett litet bolag från Halmstad. Höga krav på integritet." står
+// nu i inledningen och i korten under Lagring, AI och integritet.
 //
 // Varje påstående är kontrollerat mot plattformen (dashboard-v2) 2026-11-29:
 // referens/v2/ANONYMITET-EN-MENING.md, ANONYMITET-SIDOKANALER.md,
@@ -14,8 +15,11 @@ import { useLanguage } from "@/lib/LanguageContext";
 // Rollerna i plattformen (dashboard-v2, 2026-11-29): ansvarig och chef,
 // inget annat (supabase/schema.sql:30). Den ansvarige är oftast HR, det får
 // finnas fler än en (0111), och den bjuder själv in chefer och ansvariga med
-// engångskod (bjud_in_chef, bjud_in_ansvarig). Chefen ser bara sina
-// avdelningar (mina_avdelningar) och från åtta svar (min_anonymitetsgrans).
+// engångskod (bjud_in_chef, bjud_in_ansvarig). Avdelningarna väljs vid
+// inbjudan (chefsavdelningar: en, flera eller alla). Chefen ser bara sina
+// avdelningar (mina_avdelningar) och från åtta svar (min_anonymitetsgrans),
+// och chatten får bara det chefen får läsa (chattunderlag, SECURITY
+// INVOKER). Kontrollerat igen 2026-12-04.
 type Kort = { head: string; text: string };
 
 const TEXT: Record<"sv" | "en", {
@@ -30,7 +34,7 @@ const TEXT: Record<"sv" | "en", {
 }> = {
   sv: {
     title: "Säkerhet och dataskydd",
-    sub: "Så skyddar Screndo anonymiteten och era uppgifter, och så ser ni vem som ser vad.",
+    sub: "Screndo är ett litet bolag från Halmstad med höga krav på integritet. Här ser ni hur vi skyddar anonymiteten och era uppgifter, och vem som ser vad.",
     anonHead: "Så skyddas anonymiteten.",
     anon: [
       {
@@ -46,22 +50,22 @@ const TEXT: Record<"sv" | "en", {
         text: "Kopplingen mellan svar och den som svarade raderas när mätningen stänger.",
       },
     ],
-    vemHead: "Vem som ser vad.",
+    vemHead: "Roller och behörighet.",
     vem: [
       {
         head: "Den som ansvarar för Screndo hos er",
-        text: "Oftast HR. Ser resultaten för hela organisationen, läser de anonyma rapporterna och bjuder in chefer. Personuppgifter och rapporter kräver en engångskod.",
+        text: "Oftast HR, och det kan finnas fler än en. Ser resultaten för hela organisationen, läser de anonyma rapporterna, sköter frågorna och bjuder in chefer. Ändringar, personuppgifter och rapporter kräver en engångskod.",
       },
       {
         head: "Chefer",
-        text: "Ser resultat för de avdelningar de har tillgång till, och först när minst åtta har svarat. De läser aldrig de anonyma rapporterna.",
+        text: "Bjuds in av den ansvarige, som väljer vilka avdelningar chefen får se: en, flera eller alla. Chefen ser resultat för de avdelningarna, först när minst åtta har svarat, och kan fråga Screndo om dem. Chefer läser aldrig de anonyma rapporterna.",
       },
       {
         head: "Vi på Screndo",
         text: "Läser aldrig enskilda svar. Ingen hos er eller hos oss ser vad en enskild person har svarat.",
       },
     ],
-    dataHead: "Lagring och AI.",
+    dataHead: "Lagring, AI och integritet.",
     data: [
       {
         head: "Var datan lagras",
@@ -71,11 +75,15 @@ const TEXT: Record<"sv" | "en", {
         head: "AI och era svar",
         text: "AI sammanfattar fritext utan citat och bedömer aldrig enskilda medarbetare. Svaren används aldrig för att träna AI-modeller.",
       },
+      {
+        head: "Ingen bedömning av individer",
+        text: "Screndo visar läget för grupper och fattar inga beslut om enskilda.",
+      },
     ],
   },
   en: {
     title: "Security and data protection",
-    sub: "How Screndo protects anonymity and your data, and how you can see who sees what.",
+    sub: "Screndo is a small company from Halmstad with high standards for privacy. Here you can see how we protect anonymity and your data, and who sees what.",
     anonHead: "How anonymity is protected.",
     anon: [
       {
@@ -91,22 +99,22 @@ const TEXT: Record<"sv" | "en", {
         text: "The link between an answer and the person who gave it is deleted when the survey closes.",
       },
     ],
-    vemHead: "Who sees what.",
+    vemHead: "Roles and access.",
     vem: [
       {
         head: "The person responsible for Screndo at your organisation",
-        text: "Usually HR. Sees results for the whole organisation, reads the anonymous reports and invites managers. Personal data and reports require a one-time code.",
+        text: "Usually HR, and there can be more than one. Sees results for the whole organisation, reads the anonymous reports, manages the questions and invites managers. Changes, personal data and reports require a one-time code.",
       },
       {
         head: "Managers",
-        text: "See results for the departments they have access to, and only once at least eight people have answered. They never read the anonymous reports.",
+        text: "Invited by the person responsible, who chooses which departments the manager can see: one, several or all. The manager sees results for those departments, only once at least eight people have answered, and can ask Screndo about them. Managers never read the anonymous reports.",
       },
       {
         head: "We at Screndo",
         text: "Never read individual answers. No one at your organisation or at Screndo sees what an individual person has answered.",
       },
     ],
-    dataHead: "Storage and AI.",
+    dataHead: "Storage, AI and privacy.",
     data: [
       {
         head: "Where the data is stored",
@@ -115,6 +123,10 @@ const TEXT: Record<"sv" | "en", {
       {
         head: "AI and your answers",
         text: "AI summarises free text without quotes and never assesses individual employees. Answers are never used to train AI models.",
+      },
+      {
+        head: "No assessment of individuals",
+        text: "Screndo shows how groups are doing and makes no decisions about individuals.",
       },
     ],
   },
@@ -157,7 +169,7 @@ export default function Innehall() {
       <section className="page-section" id="lagring">
         <div className="home-wrap">
           <h2 className="home-big">{t.dataHead}</h2>
-          <Kortrad items={t.data} two />
+          <Kortrad items={t.data} />
         </div>
       </section>
     </>

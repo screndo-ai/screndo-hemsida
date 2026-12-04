@@ -75,7 +75,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var d=document.documentElement;if(localStorage.getItem('cookie_consent'))d.setAttribute('data-consent','');if(localStorage.getItem('screndo-lang')==='en'){d.lang='en';d.setAttribute('data-lang-wait','')}}catch(e){}",
+              "try{var d=document.documentElement;if(localStorage.getItem('cookie_consent'))d.setAttribute('data-consent','');if(location.pathname.indexOf('/en/')===0){d.lang='en'}else if(localStorage.getItem('screndo-lang')==='en'){d.lang='en';d.setAttribute('data-lang-wait','')}}catch(e){}",
           }}
         />
       </head>

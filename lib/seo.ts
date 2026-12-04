@@ -19,7 +19,9 @@ export type PagePath =
   | "/sakerhet-och-dataskydd"
   | "/om-screndo"
   | "/book-intro"
-  | "/privacy";
+  | "/privacy"
+  | "/pris"
+  | "/en/pricing";
 
 type PageMeta = {
   title: string;
@@ -80,6 +82,30 @@ export const PAGES: Record<PagePath, PageMeta> = {
     changeFrequency: "monthly",
     priority: 0.8,
   },
+  "/pris": {
+    name: "Pris",
+    title: "Pris | Screndo",
+    description:
+      "Screndo har ett pris per anställd och månad, och allt ingår: pulsmätningar, anonym rapportering, AI-stöd, uppföljning av åtgärder och support.",
+    titleEn: "Pricing | Screndo",
+    descriptionEn:
+      "Screndo has one price per employee and month, and everything is included: pulse surveys, anonymous reporting, AI support, follow-up of actions and support.",
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
+  // Den engelska prissidan har en egen adress. Titeln och beskrivningen är
+  // engelska oavsett språkval.
+  "/en/pricing": {
+    name: "Pricing",
+    title: "Pricing | Screndo",
+    description:
+      "Screndo has one price per employee and month, and everything is included: pulse surveys, anonymous reporting, AI support, follow-up of actions and support.",
+    titleEn: "Pricing | Screndo",
+    descriptionEn:
+      "Screndo has one price per employee and month, and everything is included: pulse surveys, anonymous reporting, AI support, follow-up of actions and support.",
+    changeFrequency: "monthly",
+    priority: 0.7,
+  },
   "/om-screndo": {
     name: "Om oss",
     title: "Om oss | Screndo",
@@ -118,18 +144,29 @@ export const PAGES: Record<PagePath, PageMeta> = {
 // Metadata för en sida: titel, beskrivning, kanonisk adress, Open Graph
 // och Twitter. Next slår inte ihop openGraph med layoutens, så varje sida
 // får hela uppsättningen, bilden inräknad.
+// Sidor med en svensk och en engelsk adress pekar på varandra (hreflang).
+const LANGUAGE_PAIRS: Partial<Record<PagePath, { sv: PagePath; en: PagePath }>> = {
+  "/pris": { sv: "/pris", en: "/en/pricing" },
+  "/en/pricing": { sv: "/pris", en: "/en/pricing" },
+};
+
 export function pageMetadata(path: PagePath): Metadata {
   const p = PAGES[path];
+  const pair = LANGUAGE_PAIRS[path];
+  const english = path.startsWith("/en/");
   return {
     title: p.title,
     description: p.description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      ...(pair && { languages: { "sv-SE": pair.sv, en: pair.en, "x-default": pair.sv } }),
+    },
     openGraph: {
       title: p.title,
       description: p.description,
       url: path,
       siteName: SITE_NAME,
-      locale: "sv_SE",
+      locale: english ? "en_GB" : "sv_SE",
       type: "website",
       images: [OG_IMAGE],
     },

@@ -3,7 +3,9 @@
 // så att frågorna och svaren som syns och de som sökmotorerna läser alltid
 // är exakt desamma. Länken under ett svar är inte en del av svaret.
 //
-// Fakta är kontrollerade mot plattformen (dashboard-v2) 2026-11-29: en
+// Fakta är kontrollerade mot plattformen (dashboard-v2) 2026-11-29 och
+// 2026-12-04 (roller: bjud_in_chef, chefsavdelningar, min_anonymitetsgrans;
+// frågeförslag: fragebatteriets_forslag). En
 // fråga per utskick (0036), frekvenserna varje vecka, varannan vecka och
 // var fjärde vecka (data/v2/puls.ts), inget godkännande av varje fråga
 // (0048), uppladdade rapporter används i chatten (lib/ai/underlag.ts).
@@ -37,11 +39,11 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: "Hur ofta skickas frågor, och hur många?",
-    a: "Ni väljer hur ofta frågorna går ut: varje vecka, varannan vecka eller var fjärde vecka. Varje utskick är kort, oftast en enda fråga, och tar under en minut att svara på.",
+    a: "Ni väljer hur ofta frågorna går ut: varje vecka, varannan vecka eller var fjärde vecka. Varje utskick har en fråga, ibland tillsammans med eNPS-frågan, och tar under en minut att svara på.",
   },
   {
     q: "Vem bestämmer frågorna?",
-    a: "Ni bestämmer vilka frågor som ställs och kan ändra dem när som helst. Frågebanken bygger på forskning om arbetsmiljö. Screndo föreslår också nya frågor, och när ni bestämmer er för att arbeta med något lägger Screndo in en uppföljningsfråga i nästa utskick. De kommande frågorna syns i förväg, och ni kan byta ut dem.",
+    a: "Ni bestämmer vilka frågor som ställs och kan ändra dem när som helst. Frågebanken bygger på forskning om arbetsmiljö. Screndo föreslår nya frågor där ni behöver förstå mer och frågor som följer upp era mål. De kommande frågorna syns i förväg, och ni kan byta ut dem.",
   },
   {
     q: "Vad är anonym problemrapportering?",
@@ -49,8 +51,8 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: "Vad ser chefer och HR?",
-    a: "Det finns två roller. Den som ansvarar för Screndo hos er, oftast HR, ser resultaten för hela organisationen, läser de anonyma rapporterna och bjuder själv in chefer. Chefer ser resultat för de avdelningar de har tillgång till, och först när minst åtta har svarat. Ingen av dem ser vad en enskild person har svarat.",
-    mer: { href: "/sakerhet-och-dataskydd#vem-ser-vad", text: "Vem som ser vad" },
+    a: "Det finns två roller. Den som ansvarar för Screndo hos er, oftast HR, ser resultaten för hela organisationen, läser de anonyma rapporterna, sköter frågorna och bjuder in chefer. Vid inbjudan väljer den ansvarige vilka avdelningar chefen får se: en, flera eller alla. Chefen ser resultat för de avdelningarna, först när minst åtta har svarat, och läser aldrig de anonyma rapporterna. Ingen ser vad en enskild person har svarat.",
+    mer: { href: "/sakerhet-och-dataskydd#vem-ser-vad", text: "Roller och behörighet" },
   },
   {
     q: "Vad gör AI i Screndo?",
@@ -68,8 +70,8 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: "Vad kostar Screndo?",
-    a: "Vi tar betalt per anställd och månad. Upplägget beror på hur stor er organisation är, hur ni vill nå medarbetarna (sms, mejl eller QR-skylt) och vad ni behöver. Boka ett intro så går vi igenom det.",
-    mer: { href: "/book-intro", text: "Boka ett intro" },
+    a: "Screndo har ett pris per anställd och månad, och allt ingår. Boka ett intro så går vi igenom vad det blir för er.",
+    mer: { href: "/pris", text: "Det här ingår" },
   },
   {
     q: "Hur kommer vi igång?",
@@ -104,11 +106,11 @@ export const FAQ_EN: FaqItem[] = [
   },
   {
     q: "How often are questions sent, and how many?",
-    a: "You choose how often the questions go out: every week, every other week or every four weeks. Each send-out is short, usually a single question, and takes less than a minute to answer.",
+    a: "You choose how often the questions go out: every week, every other week or every four weeks. Each send-out has one question, sometimes together with the eNPS question, and takes less than a minute to answer.",
   },
   {
     q: "Who decides the questions?",
-    a: "You decide which questions are asked and can change them at any time. The question bank is based on research on the work environment. Screndo also suggests new questions, and when you decide to work on something, Screndo adds a follow-up question to the next send-out. The upcoming questions are shown in advance, and you can swap them.",
+    a: "You decide which questions are asked and can change them at any time. The question bank is based on research on the work environment. Screndo suggests new questions where you need to understand more, and questions that follow up your goals. The upcoming questions are shown in advance, and you can swap them.",
   },
   {
     q: "What is anonymous problem reporting?",
@@ -116,8 +118,8 @@ export const FAQ_EN: FaqItem[] = [
   },
   {
     q: "What do managers and HR see?",
-    a: "There are two roles. The person responsible for Screndo at your organisation, usually HR, sees results for the whole organisation, reads the anonymous reports and invites managers. Managers see results for the departments they have access to, and only once at least eight people have answered. Neither of them sees what an individual person has answered.",
-    mer: { href: "/sakerhet-och-dataskydd#vem-ser-vad", text: "Who sees what" },
+    a: "There are two roles. The person responsible for Screndo at your organisation, usually HR, sees results for the whole organisation, reads the anonymous reports, manages the questions and invites managers. When inviting a manager, the person responsible chooses which departments the manager can see: one, several or all. The manager sees results for those departments, only once at least eight people have answered, and never reads the anonymous reports. No one sees what an individual person has answered.",
+    mer: { href: "/sakerhet-och-dataskydd#vem-ser-vad", text: "Roles and access" },
   },
   {
     q: "What does AI do in Screndo?",
@@ -135,8 +137,8 @@ export const FAQ_EN: FaqItem[] = [
   },
   {
     q: "What does Screndo cost?",
-    a: "We charge per employee and month. The setup depends on the size of your organisation, how you want to reach employees (text message, email or QR sign) and what you need. Book an intro and we will go through it.",
-    mer: { href: "/book-intro", text: "Book an intro" },
+    a: "Screndo has one price per employee and month, and everything is included. Book an intro and we will go through what it means for you.",
+    mer: { href: "/en/pricing", text: "What is included" },
   },
   {
     q: "How do we get started?",
