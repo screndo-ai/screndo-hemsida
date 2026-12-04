@@ -19,7 +19,7 @@ export default function Home() {
       <main>
         <Hero />
         <HomeSections />
-        {/* Vanliga frågor sist, mellan Halmstad-delen och uppmaningen i sidfoten */}
+        {/* 11. Vanliga frågor, mellan forskningen och avslutningen i sidfoten (12) */}
         <div className="home">
           <Faq />
         </div>

@@ -2,16 +2,18 @@
 
 > Screndo är en plattform för att löpande samla in anonym återkoppling från medarbetare, följa upp den och se till att den leder till åtgärder. Återkopplingen kommer in genom pulsmätning via sms, mejl eller QR-skylt och genom anonym problemrapportering via en QR-skylt. Screndo sammanfattar resultaten, föreslår åtgärder och visar om åtgärden hjälpte. Svaren är anonyma, och inga resultat visas för grupper med färre än fem svar. Screndo stödjer arbetsmiljöarbetet enligt AFS 2023:1 och AFS 2023:2.
 
+- Screndos slogan är "Engagemang som varar" (på engelska "Engagement that lasts").
 - Grundat och utvecklat i Halmstad av Benjamin Palm. Startade på HighFive Innovationsarena vid Högskolan i Halmstad.
 - För organisationer med ungefär 40 till 300 anställda.
 - Screndo har ett pris per anställd och månad, och allt ingår. Det som ingår står på https://www.screndo.com/pris.
 - Kunden väljer hur ofta frågorna går ut: varje vecka, varannan vecka eller var fjärde vecka. Varje utskick har en fråga, ibland tillsammans med eNPS-frågan, och tar under en minut att svara på.
 - Medarbetarna får en länk via sms eller mejl, eller skannar en QR-skylt. Ingen app och ingen inloggning.
-- Kunden bestämmer vilka frågor som ställs och kan ändra dem när som helst. Frågebanken bygger på forskning om arbetsmiljö. Screndo föreslår nya frågor där kunden behöver förstå mer och frågor som följer upp kundens mål.
+- Kunden ser utvecklingen över tid för hela organisationen och kan jämföra med en avdelning. Startsidan i plattformen visar när ett område sjunker i en avdelning.
+- Kunden bestämmer vilka frågor som ställs och kan ändra dem när som helst. Frågebanken bygger på forskning om arbetsmiljö. När resultatet i ett område är lågt eller har sjunkit föreslår Screndo fler frågor ur frågebanken inom samma område, och frågor som följer upp kundens mål. Den ansvarige väljer om en föreslagen fråga ska gälla nästa mätning eller läggas till löpande.
 - Med anonym problemrapportering får varje arbetsplats en egen anonym sida och en QR-skylt. Rapporterna läses bara av den som ansvarar för Screndo hos kunden, aldrig av chefer.
 - Resultat visas först när minst fem har svarat, fritext sammanfattas först när minst tio har svarat, och inga resultat visas förrän mätningen är stängd. Svaren sparas utan namn, och kopplingen mellan svar och den som svarade raderas när mätningen stänger. Chefer och HR ser bara sammanställningar, och Screndo läser aldrig enskilda svar.
 - Det finns två roller. Den som ansvarar för Screndo hos kunden, oftast HR (det kan finnas fler än en), ser hela organisationen, läser de anonyma rapporterna, sköter frågorna och bjuder in chefer. Vid inbjudan väljer den ansvarige vilka avdelningar chefen får se: en, flera eller alla. Chefen ser resultat för de avdelningarna först när minst åtta har svarat och läser aldrig de anonyma rapporterna. Antalet användare är inte begränsat.
-- AI sammanfattar fritext utan citat, föreslår åtgärder och svarar på frågor om resultaten. Den bedömer aldrig enskilda medarbetare, fattar inga beslut och tränas inte på svaren.
+- AI sammanfattar fritext utan citat, föreslår åtgärder och svarar på frågor om resultaten i AI-assistenten Fråga Screndo (på engelska Ask Screndo). Svaren bygger på de senaste mätningarna och slutar med ett konkret förslag. Chefer får bara svar om sina egna avdelningar. Den bedömer aldrig enskilda medarbetare, fattar inga beslut och tränas inte på svaren.
 - Svar och personuppgifter lagras i Stockholm. AI-sammanfattningar görs inom EU. Sms skickas via en svensk leverantör. Vilka underbiträden som används står i personuppgiftsbiträdesavtalet som kunden får.
 - Kunden kan ladda upp rapporten från en tidigare medarbetarundersökning. Screndo sammanfattar den och tar med den när kunden ställer frågor om sina resultat.
 - Screndo tar betalt per anställd och månad. Upplägget beror på organisationens storlek, hur medarbetarna nås och vad kunden behöver. Det gås igenom i ett intro.

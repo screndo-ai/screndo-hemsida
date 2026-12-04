@@ -6,6 +6,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4. `npm run dev` sta
 
 - Screndo är en plattform för att löpande samla in anonym feedback från medarbetare, följa upp den och se till att den leder till åtgärder. Det är det vi säljer.
 - Pulsmätning är det främsta sättet att samla in, och ordet får gärna finnas med när vi beskriver hur det fungerar. Skriv aldrig att Screndo "är pulsmätning" eller "pulsmätning för arbetsplatser", och beskriv aldrig Screndo som ett verktyg för att skicka ut frågor.
+- Sloganen är "Engagemang som varar" (engelska "Engagement that lasts") och är huvudrubrik i heron. Sidtiteln är "Screndo | Från pulsmätning till åtgärd". AI-assistenten heter "Fråga Screndo" ("Ask Screndo"), aldrig Copilot. Säg "avdelning" som i plattformen.
 - Plattformen består av pulsmätning via sms, mejl eller QR-skylt, anonym problemrapportering via QR-skylt, AI-sammanfattningar, förslag på åtgärder och uppföljning av om åtgärden hjälpte.
 - Undersidorna finns främst för att Google och AI-tjänster ska förstå Screndo. Folk landar ändå där från Google, så de ska se lika bra ut som startsidan: samma komponenter (`components/PageShell.tsx`), samma klasser (`home-*`, `page-*` i `app/globals.css`), symmetri, luft och korta texter.
 - Jämförelsen med årlig enkät får finnas, men texterna ska visa varför Screndo är bättre än andra alternativ.

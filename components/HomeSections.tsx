@@ -2,25 +2,46 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type ComponentProps } from 'react'
 import { useLanguage } from '@/lib/LanguageContext'
 import Reveal from '@/components/Reveal'
 import FeatureArt, { type FeatureArtKey } from '@/components/FeatureArt'
 import FaqLink from '@/components/FaqLink'
 
 // Startsidan under heron, i den ordning en besökare behöver den:
-//   1. Värdet och Gallup: vad som står på spel och vad det ger.
-//   2. Situationen: det mesta händer mellan undersökningarna.
-//   3. Flödet: hur Screndo är med från frågan till uppföljningen.
-//   4. Det här gör Screndo: de nio korten.
-//   5. Forskningen.
-// Vanliga frågor (app/page.tsx) och uppmaningen att boka (SiteFooter)
-// kommer efter. Pris har en egen sida (/pris) och integriteten står på
-// /sakerhet-och-dataskydd.
+//   2. Insikter: vad Screndo ger, för varje avdelning och hela organisationen.
+//   3. Driv skapar resultat: Gallups siffror och slutsatsen att följa löpande.
+//   4. Det mesta händer mellan undersökningarna: en tidslinje över ett år.
+//   5. Ta pulsen: trender per avdelning, stiliserad kurva.
+//   6. Återkoppling som leder till handling: flödet i fem steg.
+//   7. Frågor som blir bättre och 8. Fråga Screndo, bredvid varandra.
+//   9. Sluta gissa: de nio korten.
+//  10. Forskningen.
+// Heron (1) ligger i Hero.tsx, vanliga frågor (11) i app/page.tsx och
+// avslutningen med Boka intro (12) i SiteFooter.
+//
+// Varje påstående är kontrollerat mot plattformen (dashboard-v2) 2026-12-04:
+// frågeförslagen är en fast regel (fragebatteriets_forslag) som föreslår fler
+// frågor ur frågebanken i ett område med lågt eller sjunkande resultat, och
+// HR-ansvarig väljer "Bara nästa mätning" eller "Lägg till löpande". Fråga
+// Screndo (lib/ai/chattsvar.ts) svarar utifrån de senaste mätningarna per
+// avdelning och avslutar med ett konkret förslag; chefer får bara sina
+// avdelningar. Utvecklingen över tid visas för hela organisationen och en
+// avdelning i taget, och Hem visar när ett område sjunker i en avdelning.
+//
 // Mått, färger och avstånd ligger i globals.css (klasserna home-*). Texterna
-// ligger i LanguageContext (home*). Scrollanimationerna går via Reveal (en
-// gång per element, när det kommer in i bild) och stängs av med
-// prefers-reduced-motion.
+// ligger i LanguageContext (home*).
+
+// Samma rörelse överallt på startsidan: kort sträcka, 600 ms, mjuk utgång,
+// och 90 ms mellan element som kommer efter varandra. En gång per
+// sidvisning, och ingen rörelse med prefers-reduced-motion (globals.css).
+const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
+const DURATION = 600
+const STAGGER = 90
+
+function R(props: ComponentProps<typeof Reveal>) {
+  return <Reveal duration={DURATION} easing={EASE} distance={16} {...props} />
+}
 
 // Gallups Q12-metaanalys 2024 (11:e upplagan), kontrollerad december 2026:
 // medianskillnaden mellan arbetsgrupper i översta och nedersta kvartilen
@@ -36,7 +57,7 @@ const GALLUP_META = 'https://www.gallup.com/workplace/321725/employee-engagement
 const FEATURES: FeatureArtKey[] = ['A', 'I', 'B', 'C', 'D', 'F', 'G', 'E', 'H']
 const FEATURE_TONES = ['blue', 'light', 'navy', 'teal'] as const
 
-// Enkla linjeikoner för flödets fem steg (24x24, 1.5 px linje).
+// Enkla linjeikoner (24x24, 1.5 px linje).
 const ICON = {
   fill: 'none',
   stroke: 'currentColor',
@@ -72,6 +93,14 @@ const FLOW_ICONS = [
   </svg>,
 ]
 
+// En liten gnista: Screndos förslag i frågeexemplet och avsändaren i chatten.
+const SPARK = (
+  <svg viewBox="0 0 24 24" aria-hidden="true" {...ICON}>
+    <path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5z" />
+    <path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z" />
+  </svg>
+)
+
 // Räknar lugnt upp från 0 till värdet när siffran kommer in i bild.
 // "45 %" blir 0 % → 45 %; allt efter siffran (mellanslag, %) står kvar.
 // Servern renderar slutvärdet; uppräkningen skriver bara om texten.
@@ -91,9 +120,9 @@ function CountUp({ value }: { value: string }) {
         if (!entry.isIntersecting) return
         observer.disconnect()
         const start = performance.now()
-        const DURATION = 1400
+        const COUNT_MS = 1400
         const frame = (now: number) => {
-          const t = Math.min(1, (now - start) / DURATION)
+          const t = Math.min(1, (now - start) / COUNT_MS)
           el.textContent = `${Math.round(target * (1 - Math.pow(1 - t, 3)))}${suffix}`
           if (t < 1) raf = requestAnimationFrame(frame)
         }
@@ -112,6 +141,75 @@ function CountUp({ value }: { value: string }) {
   return <span ref={ref} key={value}>{value}</span>
 }
 
+// Den stiliserade trendkurvan i sektion 5. Påhittade värden utan skala: en
+// kurva för hela organisationen och en för en avdelning som sjunker en tid
+// och sedan vänder uppåt. Punkterna ligger i en ruta på 520x220.
+const CHART_W = 520
+const CHART_H = 220
+const ORG = [150, 144, 146, 137, 132, 126, 118, 111, 102]
+const DEPT = [112, 122, 144, 170, 186, 172, 138, 102, 70]
+const DROP_AT = 3
+
+function chartX(i: number) {
+  return 16 + (i * (CHART_W - 32)) / (ORG.length - 1)
+}
+
+// Mjuk linje genom punkterna (kvadratiska kurvor mellan mittpunkterna).
+function smoothPath(ys: number[]) {
+  const pts = ys.map((y, i) => [chartX(i), y] as const)
+  let d = `M${pts[0][0]},${pts[0][1]}`
+  for (let i = 1; i < pts.length - 1; i++) {
+    const mx = (pts[i][0] + pts[i + 1][0]) / 2
+    const my = (pts[i][1] + pts[i + 1][1]) / 2
+    d += ` Q${pts[i][0]},${pts[i][1]} ${mx},${my}`
+  }
+  const last = pts[pts.length - 1]
+  return `${d} T${last[0]},${last[1]}`
+}
+
+function TrendChart() {
+  const { t } = useLanguage()
+  return (
+    <R className="home-pulse-chart" role="img" aria-label={t.homePulseChartAlt} delay={STAGGER}>
+      <div className="home-pulse-chart-head" aria-hidden="true">
+        <span className="home-pulse-chart-title">{t.homePulseChartTitle}</span>
+        <ul className="home-pulse-legend">
+          <li className="is-org">{t.homePulseChartOrg}</li>
+          <li className="is-dept">{t.homePulseChartDept}</li>
+        </ul>
+      </div>
+      {/* Kurvorna och punkten där avdelningen sjunker. SVG:n behåller sina
+          proportioner, så punkten kan placeras i procent av rutan. */}
+      <div className="home-pulse-plot" aria-hidden="true">
+        <svg className="home-pulse-svg" viewBox={`0 0 ${CHART_W} ${CHART_H}`}>
+          {[40, 100, 160].map((y) => (
+            <line key={y} x1="0" x2={CHART_W} y1={y} y2={y} className="home-pulse-grid" />
+          ))}
+          <line x1="0" x2={CHART_W} y1={CHART_H - 0.5} y2={CHART_H - 0.5} className="home-pulse-base" />
+          <path d={smoothPath(ORG)} className="home-pulse-line is-org" pathLength={1} />
+          <path d={smoothPath(DEPT)} className="home-pulse-line is-dept" pathLength={1} />
+        </svg>
+        <span
+          className="home-pulse-marker"
+          style={{
+            left: `${(chartX(DROP_AT) / CHART_W) * 100}%`,
+            top: `${(DEPT[DROP_AT] / CHART_H) * 100}%`,
+          }}
+        />
+      </div>
+      <p className="home-pulse-notice" aria-hidden="true">
+        <span className="home-pulse-notice-icon">
+          <svg viewBox="0 0 24 24" {...ICON}>
+            <path d="M4 7l6 6 4-4 6 6" />
+            <path d="M20 10v5h-5" />
+          </svg>
+        </span>
+        {t.homePulseChartNotice}
+      </p>
+    </R>
+  )
+}
+
 // Funktionskorten: färgad yta med illustration överst, rubrik och en kort
 // undertext under. Korten glider in nedifrån, lite förskjutet efter
 // varandra i varje rad, och illustrationen gör en liten rörelse när kortet
@@ -122,14 +220,12 @@ function FeatureGrid() {
   return (
     <ul className="home-feat-grid">
       {FEATURES.map((key, i) => (
-        <Reveal
+        <R
           as="li"
           key={key}
           className={`home-feat home-feat--${FEATURE_TONES[i % FEATURE_TONES.length]}`}
           distance={24}
-          duration={550}
-          delay={(i % 3) * 90}
-          easing="cubic-bezier(0.16, 1, 0.3, 1)"
+          delay={(i % 3) * STAGGER}
           threshold={0.15}
         >
           <div className="home-feat-art">
@@ -139,7 +235,7 @@ function FeatureGrid() {
             <h3>{t[`homeFeat${key}Head`]}</h3>
             <p>{t[`homeFeat${key}Text`]}</p>
           </div>
-        </Reveal>
+        </R>
       ))}
     </ul>
   )
@@ -148,8 +244,9 @@ function FeatureGrid() {
 export default function HomeSections() {
   const { t } = useLanguage()
 
-  const gallup = [1, 2, 3] as const
-  const situation = [1, 2, 3] as const
+  const drive = [1, 2, 3] as const
+  const between = [1, 2, 3, 4] as const
+  const pulse = [1, 2, 3, 4] as const
   const flow = [1, 2, 3, 4, 5] as const
 
   return (
@@ -158,95 +255,211 @@ export default function HomeSections() {
       <noscript>
         <style
           dangerouslySetInnerHTML={{
-            __html: '[data-reveal]{opacity:1!important;transform:none!important}',
+            __html:
+              '[data-reveal],.home-timeline li,.home-feat-art svg{opacity:1!important;transform:none!important}' +
+              '.home-timeline::before,.home-insight-bars span,.home-q-bar span{transform:none!important}' +
+              '.home-pulse-line{stroke-dashoffset:0!important}.home-pulse-marker,.home-pulse-notice{opacity:1!important}',
           }}
         />
       </noscript>
 
-      {/* 1. Värdet och Gallup. Överst rubrik, text och meningen om kulturen
-          till vänster, bilden till höger. Under det tre stora, lätta
-          siffror från Gallup med tunna linjer emellan, som räknas upp när
-          de kommer in i bild. */}
-      <section className="home-section home-value">
-        <div className="home-wrap">
-          <div className="home-transition-grid">
-            <div>
-              <Reveal as="h2" className="home-big">{t.homeValueHeadline}</Reveal>
-              <Reveal as="p" className="home-lede home-value-body" delay={140}>{t.homeValueBody}</Reveal>
-              <Reveal as="p" className="home-value-culture" delay={240}>{t.homeValueCulture}</Reveal>
-            </div>
-            <Reveal className="home-transition-photo" variant="fade" duration={1100} delay={120}>
+      {/* 2. Insikter: rubrik och text till vänster, bilden till höger.
+          Meningen om kulturen ligger i ett vitt kort som svävar över
+          bildens nedre hörn, med små staplar som växer. */}
+      <section className="home-section home-insight">
+        <div className="home-wrap home-insight-grid">
+          <div>
+            <R as="h2" className="home-big">{t.homeInsightHeadline}</R>
+            <R as="p" className="home-lede home-insight-body" delay={STAGGER}>{t.homeInsightBody}</R>
+          </div>
+          <div className="home-insight-media">
+            <R className="home-insight-photo" variant="fade">
               <Image
                 src="/wallpaperblur.jpg"
-                alt={t.homeValueImageAlt}
+                alt={t.homeInsightImageAlt}
                 fill
                 sizes="(max-width: 900px) calc(100vw - 2 * clamp(16px, 5vw, 72px)), 46vw"
                 style={{ objectFit: 'cover', objectPosition: '50% 40%' }}
               />
-            </Reveal>
-          </div>
-
-          <div className="home-gallup">
-            <Reveal as="h3" className="home-gallup-head">{t.homeGallupHeadline}</Reveal>
-            <ul className="home-gallup-stats">
-              {gallup.map((n, i) => (
-                <Reveal as="li" key={n} variant="fade" duration={900} delay={i * 120}>
-                  <span className="home-gallup-n">
-                    <CountUp value={t[`homeGallup${n}Value`]} />
-                  </span>
-                  <p>{t[`homeGallup${n}Text`]}</p>
-                </Reveal>
-              ))}
-            </ul>
-            <p className="home-gallup-note">
-              {t.homeGallupNote}{' '}
-              <a href={GALLUP_META} target="_blank" rel="noopener noreferrer">{t.homeGallupSource}</a>
-            </p>
+            </R>
+            <R className="home-insight-card" delay={STAGGER * 3}>
+              <span className="home-insight-bars" aria-hidden="true">
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <span key={i} style={{ height: `${30 + i * 14}%` }} />
+                ))}
+              </span>
+              <p>{t.homeInsightCulture}</p>
+            </R>
           </div>
         </div>
       </section>
 
-      {/* 2. Situationen: kort och igenkännbart, tre vita kort på ljusblått
-          (samma kort som på undersidorna, .page-card) */}
-      <section className="home-section home-situation" style={{ background: 'var(--home-mist)' }}>
+      {/* 3. Driv skapar resultat: ett marinblått band. Rubrik och en mening,
+          tre stora lätta siffror som räknas upp, var och en med förklaring och
+          källa, och sist slutsatsen. */}
+      <section className="home-section home-drive">
         <div className="home-wrap">
-          <Reveal as="h2" className="home-big" style={{ maxWidth: '900px' }}>{t.homeSituationHeadline}</Reveal>
-          <Reveal as="p" className="home-lede" delay={140} style={{ marginTop: '24px' }}>{t.homeSituationBody}</Reveal>
-          <ul className="page-cards">
-            {situation.map((n, i) => (
-              <Reveal as="li" key={n} className="page-card" delay={i * 110} duration={800}>
-                <h3>{t[`homeSituation${n}Head`]}</h3>
-                <p>{t[`homeSituation${n}Text`]}</p>
-              </Reveal>
+          <div className="home-drive-head">
+            <R as="h2" className="home-big">{t.homeDriveHeadline}</R>
+            <R as="p" className="home-lede" delay={STAGGER}>{t.homeDriveBody}</R>
+          </div>
+          <ul className="home-drive-stats">
+            {drive.map((n, i) => (
+              <R as="li" key={n} variant="fade" delay={i * STAGGER}>
+                <span className="home-drive-n">
+                  <CountUp value={t[`homeDrive${n}Value`]} />
+                </span>
+                <h3>{t[`homeDrive${n}Head`]}</h3>
+                <p>{t[`homeDrive${n}Text`]}</p>
+                <a className="home-drive-src" href={GALLUP_META} target="_blank" rel="noopener noreferrer">
+                  {t.homeDriveSource}
+                </a>
+              </R>
             ))}
           </ul>
+          <R className="home-drive-conclusion">
+            <p>{t.homeDriveConclusion}</p>
+          </R>
+          <p className="home-drive-note">{t.homeDriveNote}</p>
         </div>
       </section>
 
-      {/* 3. Flödet: fem steg på en linje (på mobil uppifrån och ned). Steg
+      {/* 4. Det mesta händer mellan undersökningarna: ett år som en linje
+          mellan två årliga enkäter, med det som hinner hända däremellan. Linjen
+          ritas från vänster när den kommer in i bild (.is-in). */}
+      <section className="home-section home-between">
+        <div className="home-wrap">
+          <R as="h2" className="home-big">{t.homeBetweenHeadline}</R>
+          <R as="p" className="home-lede" delay={STAGGER} style={{ marginTop: '24px' }}>{t.homeBetweenBody}</R>
+          <R as="ol" className="home-timeline" variant="none" threshold={0.3} aria-label={t.homeBetweenLabel}>
+            <li className="is-survey">
+              <span className="home-tl-dot" aria-hidden="true" />
+              <h3>{t.homeBetweenStartHead}</h3>
+              <p>{t.homeBetweenStartText}</p>
+            </li>
+            {between.map((n) => (
+              <li key={n} className={n === 4 ? 'is-cost' : undefined}>
+                <span className="home-tl-dot" aria-hidden="true" />
+                <h3>{t[`homeBetween${n}Head`]}</h3>
+                <p>{t[`homeBetween${n}Text`]}</p>
+              </li>
+            ))}
+            <li className="is-survey">
+              <span className="home-tl-dot" aria-hidden="true" />
+              <h3>{t.homeBetweenEndHead}</h3>
+              <p>{t.homeBetweenEndText}</p>
+            </li>
+          </R>
+        </div>
+      </section>
+
+      {/* 5. Ta pulsen: text och fyra korta rader till vänster, en stiliserad
+          trendkurva i ett vitt kort till höger. Ingen riktig data. */}
+      <section className="home-section home-pulse">
+        <div className="home-wrap home-pulse-grid">
+          <div>
+            <R as="h2" className="home-big">{t.homePulseHeadline}</R>
+            <R as="p" className="home-lede" delay={STAGGER} style={{ marginTop: '24px' }}>{t.homePulseBody}</R>
+            <ul className="home-pulse-list">
+              {pulse.map((n, i) => (
+                <R as="li" key={n} delay={STAGGER * (i + 2)}>
+                  {t[`homePulse${n}`]}
+                </R>
+              ))}
+            </ul>
+          </div>
+          <TrendChart />
+        </div>
+      </section>
+
+      {/* 6. Flödet: fem steg på en linje (på mobil uppifrån och ned). Steg
           två bär "Ingen app, ingen inloggning". */}
       <section className="home-section home-flow">
         <div className="home-wrap">
-          <Reveal as="h2" className="home-big">{t.homeFlowHeadline}</Reveal>
-          <Reveal as="p" className="home-lede" delay={140} style={{ marginTop: '24px' }}>{t.homeFlowBody}</Reveal>
+          <R as="h2" className="home-big">{t.homeFlowHeadline}</R>
+          <R as="p" className="home-lede" delay={STAGGER} style={{ marginTop: '24px' }}>{t.homeFlowBody}</R>
           <ol className="home-flow-steps">
             {flow.map((n, i) => (
-              <Reveal as="li" key={n} delay={i * 100} duration={700}>
+              <R as="li" key={n} delay={i * STAGGER}>
                 <span className="home-flow-icon">{FLOW_ICONS[i]}</span>
                 <h3>{t[`homeFlow${n}Head`]}</h3>
                 {n === 2 && <span className="home-flow-badge">{t.homeFlow2Badge}</span>}
                 <p>{t[`homeFlow${n}Text`]}</p>
-              </Reveal>
+              </R>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* 4. Vad Screndo gör: nio kort med illustration, rubrik och undertext */}
-      <section className="home-section home-features" style={{ paddingTop: 0 }}>
+      {/* 7 och 8: två egna sektioner i vita kort, bredvid varandra på dator
+          och under varandra på mobil. Exemplen är bilder (aria-hidden);
+          texten ovanför säger samma sak. */}
+      <div className="home-section home-smart">
+        <div className="home-wrap home-smart-grid">
+          <R as="section" className="home-smart-card" aria-labelledby="fragor-som-blir-battre">
+            <h2 className="home-mid" id="fragor-som-blir-battre">{t.homeQuestionsHeadline}</h2>
+            <p className="home-smart-text">{t.homeQuestionsBody}</p>
+            <div className="home-q-mock" aria-hidden="true">
+              <div className="home-q-asked">
+                <div className="home-q-meta">
+                  <span>{t.homeQuestionsArea}</span>
+                  <span className="home-q-trend">
+                    <svg viewBox="0 0 24 24" {...ICON}>
+                      <path d="M12 5v14M6 13l6 6 6-6" />
+                    </svg>
+                    {t.homeQuestionsTrend}
+                  </span>
+                </div>
+                <p>{t.homeQuestionsAsked}</p>
+                <span className="home-q-bar">
+                  <span />
+                </span>
+              </div>
+              <div className="home-q-suggest">
+                <span className="home-q-label">
+                  <span className="home-q-spark">{SPARK}</span>
+                  {t.homeQuestionsSuggestLabel}
+                </span>
+                <p>{t.homeQuestionsSuggest}</p>
+                <span className="home-q-actions">
+                  <span className="home-q-btn">{t.homeQuestionsOnce}</span>
+                  <span className="home-q-btn is-primary">{t.homeQuestionsAdd}</span>
+                </span>
+              </div>
+            </div>
+          </R>
+
+          <R as="section" className="home-smart-card" delay={STAGGER} aria-labelledby="fraga-screndo">
+            <h2 className="home-mid" id="fraga-screndo">{t.homeAskHeadline}</h2>
+            <p className="home-smart-text">{t.homeAskBody}</p>
+            <div className="home-chat" aria-hidden="true">
+              {([1, 2] as const).map((n) => (
+                <div key={n} className="home-chat-pair">
+                  <R as="p" className="home-chat-q" delay={STAGGER * (n * 2 - 1)}>{t[`homeAskQ${n}`]}</R>
+                  <R className="home-chat-a" delay={STAGGER * n * 2}>
+                    <span className="home-chat-avatar">{SPARK}</span>
+                    <p>{t[`homeAskA${n}`]}</p>
+                  </R>
+                </div>
+              ))}
+              <div className="home-chat-input">
+                <span>{t.homeAskInput}</span>
+                <span className="home-chat-send">
+                  <svg viewBox="0 0 24 24" {...ICON}>
+                    <path d="M12 19V5M6 11l6-6 6 6" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </R>
+        </div>
+      </div>
+
+      {/* 9. Sluta gissa: nio kort med illustration, rubrik och undertext */}
+      <section className="home-section home-features">
         <div className="home-wrap">
-          <Reveal as="h2" className="home-big">{t.homeFeaturesHeadline}</Reveal>
-          <Reveal as="p" className="home-lede" delay={140} style={{ marginTop: '24px' }}>{t.homeFeaturesIntro}</Reveal>
+          <R as="h2" className="home-big">{t.homeFeaturesHeadline}</R>
+          <R as="p" className="home-lede" delay={STAGGER} style={{ marginTop: '24px' }}>{t.homeFeaturesIntro}</R>
           <FeatureGrid />
           <p className="home-lede home-readmore">
             <Link href="/sa-fungerar-screndo">{t.homeReadMore}</Link> {t.homeReadMoreOr}{' '}
@@ -255,12 +468,11 @@ export default function HomeSections() {
         </div>
       </section>
 
-      {/* 6. Forskning, oförändrad: bilden glider in från vänster, texten
+      {/* 10. Forskning, oförändrad: bilden glider in från vänster, texten
           tonar in. Ingen luft ovanför, den finns redan under korten. */}
       <section className="home-section" style={{ paddingTop: 0 }}>
         <div className="home-wrap home-research">
-          {/* Lugn rörelse: kort sträcka, mjuk utgång (ease-out cubic) */}
-          <Reveal className="home-photo" variant="left" distance={16} duration={1100} easing="cubic-bezier(0.33, 1, 0.68, 1)">
+          <R className="home-photo" variant="left">
             <Image
               src="/hskolan.jpg"
               alt={t.homeResearchImageAlt}
@@ -268,16 +480,15 @@ export default function HomeSections() {
               sizes="(max-width: 900px) calc(100vw - 2 * clamp(16px, 5vw, 72px)), min(665px, 46vw)"
               style={{ objectFit: 'cover', objectPosition: '50% 50%' }}
             />
-          </Reveal>
+          </R>
           <div>
-            <Reveal as="h2" className="home-big" variant="fade" duration={900} delay={120}>{t.homeResearchHeadline}</Reveal>
-            <Reveal as="p" className="home-lede" variant="fade" duration={900} delay={260} style={{ marginTop: '24px' }}>
+            <R as="h2" className="home-big" variant="fade" delay={STAGGER}>{t.homeResearchHeadline}</R>
+            <R as="p" className="home-lede" variant="fade" delay={STAGGER * 2} style={{ marginTop: '24px' }}>
               {t.homeResearchBody}
-            </Reveal>
+            </R>
           </div>
         </div>
       </section>
-
     </div>
   )
 }

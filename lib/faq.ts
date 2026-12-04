@@ -43,7 +43,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: "Vem bestämmer frågorna?",
-    a: "Ni bestämmer vilka frågor som ställs och kan ändra dem när som helst. Frågebanken bygger på forskning om arbetsmiljö. Screndo föreslår nya frågor där ni behöver förstå mer och frågor som följer upp era mål. De kommande frågorna syns i förväg, och ni kan byta ut dem.",
+    a: "Ni bestämmer vilka frågor som ställs och kan ändra dem när som helst. Frågebanken bygger på forskning om arbetsmiljö. När resultatet i ett område är lågt eller har sjunkit föreslår Screndo fler frågor inom samma område, och frågor som följer upp era mål. Ni väljer om en föreslagen fråga ska gälla nästa mätning eller läggas till löpande. De kommande frågorna syns i förväg, och ni kan byta ut dem.",
   },
   {
     q: "Vad är anonym problemrapportering?",
@@ -56,7 +56,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: "Vad gör AI i Screndo?",
-    a: "AI sammanfattar fritext utan citat, föreslår åtgärder och svarar på frågor om era resultat. Den bedömer aldrig enskilda medarbetare, fattar inga beslut och tränas inte på era svar.",
+    a: "AI sammanfattar fritext utan citat, föreslår åtgärder och svarar på frågor om era resultat i Fråga Screndo. Chefer får bara svar om sina egna avdelningar. AI:n bedömer aldrig enskilda medarbetare, fattar inga beslut och tränas inte på era svar.",
     mer: { href: "/sa-fungerar-screndo#ai", text: "Vad AI gör och inte gör" },
   },
   {
@@ -110,7 +110,7 @@ export const FAQ_EN: FaqItem[] = [
   },
   {
     q: "Who decides the questions?",
-    a: "You decide which questions are asked and can change them at any time. The question bank is based on research on the work environment. Screndo suggests new questions where you need to understand more, and questions that follow up your goals. The upcoming questions are shown in advance, and you can swap them.",
+    a: "You decide which questions are asked and can change them at any time. The question bank is based on research on the work environment. When the result in an area is low or has dropped, Screndo suggests more questions in the same area, and questions that follow up your goals. You choose whether a suggested question applies to the next survey only or is added to the rotation. The upcoming questions are shown in advance, and you can swap them.",
   },
   {
     q: "What is anonymous problem reporting?",
@@ -123,7 +123,7 @@ export const FAQ_EN: FaqItem[] = [
   },
   {
     q: "What does AI do in Screndo?",
-    a: "AI summarises free text without quotes, suggests actions and answers questions about your results. It never assesses individual employees, makes no decisions and is not trained on your answers.",
+    a: "AI summarises free text without quotes, suggests actions and answers questions about your results in Ask Screndo. Managers only get answers about their own departments. It never assesses individual employees, makes no decisions and is not trained on your answers.",
     mer: { href: "/sa-fungerar-screndo#ai", text: "What AI does and does not do" },
   },
   {

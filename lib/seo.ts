@@ -43,7 +43,7 @@ export const PAGES: Record<PagePath, PageMeta> = {
     title: "Screndo | Från pulsmätning till åtgärd",
     description:
       "Screndo samlar anonym återkoppling från alla medarbetare, även dem utan dator, och visar var ni behöver agera och om åtgärden hjälper.",
-    titleEn: "Screndo | From pulse surveys to action",
+    titleEn: "Screndo | From pulse survey to action",
     descriptionEn:
       "Screndo collects anonymous feedback from every employee, including those without a computer, and shows where you need to act and whether the action helps.",
     changeFrequency: "monthly",
@@ -205,6 +205,7 @@ export const organizationJsonLd = {
     address: { "@type": "PostalAddress", addressLocality: "Halmstad", addressCountry: "SE" },
   },
   address: { "@type": "PostalAddress", addressLocality: "Halmstad", addressCountry: "SE" },
+  slogan: "Engagemang som varar",
   founder: { "@type": "Person", name: "Benjamin Palm" },
   areaServed: { "@type": "Country", name: "Sverige" },
   sameAs: [LINKEDIN_URL],
@@ -238,7 +239,9 @@ export const softwareJsonLd = {
     "Anonyma svar, inga resultat för grupper med färre än fem svar och fritext först vid tio svar",
     "Anonym problemrapportering via en egen sida och QR-skylt, som bara den som ansvarar för Screndo hos kunden läser",
     "AI-sammanfattningar av fritext utan citat",
-    "Förslag på åtgärder och uppföljningsfrågor som visar om åtgärden hjälpte",
+    "Förslag på åtgärder och mål som följs upp i kommande mätningar",
+    "Förslag på fler frågor när resultatet i ett område är lågt eller sjunker",
+    "Fråga Screndo, en AI-assistent som svarar på frågor om resultaten",
     "Utveckling över tid per avdelning och för hela organisationen",
     "eNPS",
   ],

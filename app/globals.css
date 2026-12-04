@@ -498,6 +498,17 @@ html.lenis.lenis-scrolling iframe {
   margin: clamp(14px, 1.3vw, 22px) 0 clamp(28px, 2.4vw, 40px);
 }
 
+/* Underrubriken direkt under sloganen, i samma typsnitt men mindre */
+.hero-tagline {
+  font-family: var(--font-inter-tight), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+  font-size: clamp(20px, 2.2vw, 34px);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: clamp(10px, 1vw, 18px) 0 0;
+}
+
 .hero-cta {
   display: inline-block;
   box-sizing: border-box;
@@ -626,6 +637,9 @@ html.lenis.lenis-scrolling iframe {
   --home-mist: #EEF3F9;
   --home-gutter: clamp(16px, 5vw, 72px);
   --home-display: var(--font-inter-tight), -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Samma rörelse överallt på startsidan (även HomeSections.tsx) */
+  --home-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --home-dur: 600ms;
   color: var(--home-ink);
   font-size: 17px;
   line-height: 1.6;
@@ -659,26 +673,6 @@ html.lenis.lenis-scrolling iframe {
   margin: 0;
 }
 
-
-/* 3. Övergång: rubrik och text till vänster, bild till höger */
-.home-transition-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 96px);
-  align-items: center;
-}
-.home-transition .home-lede {
-  margin-top: 24px;
-  font-size: clamp(16px, 1.3vw, 18px);
-}
-.home-transition-photo {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--home-mist);
-}
 
 /* 4. Vad Screndo gör: nio lika stora, kvadratiska kort utan animation
    (3 per rad på dator, 2 på surfplatta, 1 på mobil). Överst en färgad yta
@@ -761,15 +755,7 @@ html.lenis.lenis-scrolling iframe {
   }
 }
 
-/* 6. Frågekanaler: tre kanaler i rad, enkla linjeikoner */
-.home-channels {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 4vw, 56px);
-  list-style: none;
-  margin: clamp(40px, 5vw, 64px) 0 0;
-  padding: 0;
-}
+/* Ikon i en rund platta (används på Så fungerar det) */
 .home-channel-icon {
   display: inline-flex;
   align-items: center;
@@ -784,100 +770,751 @@ html.lenis.lenis-scrolling iframe {
   width: 22px;
   height: 22px;
 }
-.home-channels h3 {
-  margin: 18px 0 0;
-  font-family: var(--home-display);
-  font-weight: 600;
-  font-size: clamp(20px, 1.6vw, 24px);
-  letter-spacing: -0.02em;
-}
-.home-channels p {
-  margin: 6px 0 0;
-  max-width: 34ch;
-  color: var(--home-muted);
-}
-
-
-/* 1. Värdet: texten om kulturen under brödtexten, lite mörkare */
-.home-value .home-transition-grid {
+/* 2. Insikter: rubrik och text till vänster, bilden till höger. Meningen
+   om kulturen ligger i ett vitt kort som svävar över bildens nedre vänstra
+   hörn, med sex staplar som växer. */
+.home-insight-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
   align-items: center;
 }
-.home-value-body {
+.home-insight-body {
   margin-top: 24px;
 }
-.home-value-culture {
-  margin: 20px 0 0;
-  padding-left: 18px;
-  border-left: 2px solid var(--home-blue);
-  max-width: 560px;
-  font-size: clamp(17px, 1.4vw, 19px);
-  line-height: 1.55;
+.home-insight-media {
+  position: relative;
+  padding-bottom: clamp(28px, 3vw, 44px);
+}
+.home-insight-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--home-mist);
+}
+.home-insight-card {
+  position: absolute;
+  left: calc(-1 * clamp(24px, 4vw, 64px));
+  bottom: 0;
+  box-sizing: border-box;
+  width: min(380px, 80%);
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  padding: 22px 24px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--surface-line), 0 24px 48px -24px rgba(17, 24, 39, 0.22);
+}
+.home-insight-card p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 500;
   color: var(--home-ink);
 }
+.home-insight-bars {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  width: 46px;
+  height: 44px;
+}
+.home-insight-bars span {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--home-blue);
+  transform-origin: bottom;
+}
+.home-insight-bars span:nth-child(1) { opacity: 0.25; }
+.home-insight-bars span:nth-child(2) { opacity: 0.4; }
+.home-insight-bars span:nth-child(3) { opacity: 0.55; }
+.home-insight-bars span:nth-child(4) { opacity: 0.7; }
+.home-insight-bars span:nth-child(5) { opacity: 0.85; }
 
-/* Gallup: tre stora, lätta siffror med tunna linjer emellan */
-.home-gallup {
-  margin-top: clamp(72px, 9vw, 128px);
-  padding-top: clamp(40px, 4vw, 56px);
-  border-top: 1px solid var(--home-line);
+/* 3. Driv skapar resultat: ett band i marinblått (--ink) med vit text.
+   Siffrorna i Inter Tight vikt 300, stora och luftiga, med tunna linjer
+   emellan. Slutsatsen under en linje, i rubrikfonten. */
+.home-drive {
+  background: var(--ink);
+  color: #fff;
 }
-.home-gallup-head {
-  margin: 0;
-  font-family: var(--home-display);
-  font-weight: 600;
-  font-size: clamp(26px, 2.6vw, 38px);
-  letter-spacing: -0.025em;
-  line-height: 1.15;
+.home-drive-head {
+  max-width: 820px;
 }
-.home-gallup-stats {
+.home-drive .home-lede {
+  margin-top: 24px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.home-drive-stats {
   list-style: none;
-  margin: clamp(32px, 4vw, 56px) 0 0;
+  margin: clamp(56px, 7vw, 104px) 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.home-gallup-stats li {
+.home-drive-stats li {
   padding: 4px clamp(20px, 3vw, 48px);
-  border-left: 1px solid var(--home-line);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
 }
-.home-gallup-stats li:first-child {
+.home-drive-stats li:first-child {
   padding-left: 0;
   border-left: none;
 }
-.home-gallup-n {
+.home-drive-n {
   display: block;
   font-family: var(--home-display);
   font-weight: 300;
   font-size: clamp(64px, 8.4vw, 132px);
   letter-spacing: -0.045em;
   line-height: 1;
-  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-.home-gallup-stats p {
-  margin: 14px 0 0;
-  max-width: 26ch;
-  font-size: 17px;
-  line-height: 1.45;
-  color: var(--home-muted);
+.home-drive-stats h3 {
+  margin: 22px 0 0;
+  font-family: var(--home-display);
+  font-weight: 600;
+  font-size: clamp(19px, 1.6vw, 23px);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
-.home-gallup-note {
-  margin: clamp(28px, 3vw, 40px) 0 0;
+.home-drive-stats p {
+  margin: 8px 0 0;
+  max-width: 32ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+.home-drive-src {
+  display: inline-block;
+  margin-top: 12px;
+  padding-block: 4px;
   font-size: 13px;
+  color: rgba(255, 255, 255, 0.62);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+.home-drive-src:hover {
+  color: #fff;
+}
+.home-drive-src:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.home-drive-conclusion {
+  margin-top: clamp(56px, 7vw, 104px);
+  padding-top: clamp(32px, 4vw, 52px);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.home-drive-conclusion p {
+  margin: 0;
+  max-width: 900px;
+  font-family: var(--home-display);
+  font-weight: 500;
+  font-size: clamp(24px, 2.6vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.home-drive-note {
+  margin: 20px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* 4. Mellan undersökningarna: ett vitt kort med en tidslinje över ett år.
+   Två fyllda punkter för de årliga enkäterna, tomma ringar för det som
+   händer däremellan och en röd ring där det syns i sjukfrånvaron. Linjen
+   går från första till sista punktens mitt. */
+.home-between {
+  background: var(--home-mist);
+}
+.home-timeline {
+  --tl-pad-y: clamp(28px, 3.4vw, 52px);
+  --tl-pad-x: clamp(24px, 3vw, 48px);
+  --tl-gap: clamp(16px, 2vw, 28px);
+  --tl-dot: 18px;
+  position: relative;
+  list-style: none;
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  padding: var(--tl-pad-y) var(--tl-pad-x);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--tl-gap);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--surface-line);
+}
+.home-timeline::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--tl-pad-y) + var(--tl-dot) / 2 - 1px);
+  left: calc(var(--tl-pad-x) + var(--tl-dot) / 2);
+  right: calc(var(--tl-pad-x) + (100% - 2 * var(--tl-pad-x) - 5 * var(--tl-gap)) / 6 - var(--tl-dot) / 2);
+  height: 2px;
+  background: rgba(17, 24, 39, 0.1);
+  transform-origin: left center;
+}
+.home-timeline li {
+  position: relative;
+}
+.home-tl-dot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: var(--tl-dot);
+  height: var(--tl-dot);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--home-blue);
+}
+.home-timeline .is-survey .home-tl-dot {
+  background: var(--ink);
+  box-shadow: none;
+}
+.home-timeline .is-cost .home-tl-dot {
+  box-shadow: inset 0 0 0 2px var(--danger);
+}
+.home-timeline h3 {
+  margin: 22px 0 0;
+  font-family: var(--home-display);
+  font-weight: 600;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.home-timeline p {
+  margin: 6px 0 0;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--home-muted);
 }
-.home-gallup-note a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: rgba(91, 100, 117, 0.35);
-  text-underline-offset: 3px;
+
+/* 5. Ta pulsen: text och fyra rader till vänster, kurvan till höger */
+.home-pulse-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
 }
-.home-gallup-note a:hover {
-  text-decoration-color: var(--home-muted);
+.home-pulse-list {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  max-width: 540px;
+  border-top: 1px solid var(--home-line);
+}
+.home-pulse-list li {
+  position: relative;
+  padding: 14px 0 14px 32px;
+  border-bottom: 1px solid var(--home-line);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.home-pulse-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%232563EB'/%3E%3Cpath d='M6 10.4l2.6 2.6L14 7.6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.home-pulse-chart {
+  position: relative;
+  box-sizing: border-box;
+  padding: clamp(20px, 2.4vw, 32px);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--surface-line), 0 24px 48px -28px rgba(17, 24, 39, 0.18);
+}
+.home-pulse-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+.home-pulse-chart-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.home-pulse-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--home-muted);
+}
+.home-pulse-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.home-pulse-legend li::before {
+  content: "";
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.home-pulse-legend .is-dept::before {
+  background: var(--home-blue);
+}
+.home-pulse-plot {
+  position: relative;
+  margin-top: 24px;
+}
+.home-pulse-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.home-pulse-grid {
+  stroke: rgba(17, 24, 39, 0.06);
+  stroke-width: 1;
+}
+.home-pulse-base {
+  stroke: rgba(17, 24, 39, 0.14);
+  stroke-width: 1;
+}
+.home-pulse-line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.home-pulse-line.is-org {
+  stroke: var(--ink);
+}
+.home-pulse-line.is-dept {
+  stroke: var(--home-blue);
+}
+.home-pulse-marker {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 3px var(--home-blue), 0 0 0 6px rgba(37, 99, 235, 0.14);
+}
+.home-pulse-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 10px 14px 10px 10px;
+  border-radius: 14px;
+  background: var(--home-mist);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.home-pulse-notice-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--home-blue);
+}
+.home-pulse-notice-icon svg {
+  width: 16px;
+  height: 16px;
+}
+/* Flödet kommer direkt efter på samma bakgrund: luften finns redan */
+.home-pulse + .home-flow {
+  padding-top: 0;
 }
 
-/* 3. Flödet: fem steg på en tunn linje genom ikonerna */
+/* 7 och 8: två vita kort på ljusblått, med ett exempel längst ned i
+   varje. Exemplen ligger på en ljusblå yta i kortet. */
+.home-smart {
+  background: var(--home-mist);
+}
+.home-smart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
+}
+.home-smart-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: clamp(28px, 3.4vw, 52px);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--surface-line);
+}
+.home-mid {
+  margin: 0;
+  font-family: var(--home-display);
+  font-weight: 600;
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.home-smart-text {
+  margin: 18px 0 clamp(28px, 3vw, 40px);
+  max-width: 54ch;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.55;
+  color: var(--home-muted);
+}
+.home-q-mock,
+.home-chat {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(12px, 1.4vw, 18px);
+  border-radius: 20px;
+  background: var(--home-mist);
+}
+.home-q-asked,
+.home-q-suggest {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--surface-line);
+}
+.home-q-suggest {
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.35);
+}
+.home-q-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--home-muted);
+}
+.home-q-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--danger);
+}
+.home-q-trend svg {
+  width: 14px;
+  height: 14px;
+}
+.home-q-asked p,
+.home-q-suggest p {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.home-q-bar {
+  display: block;
+  height: 6px;
+  margin-top: 14px;
+  border-radius: 3px;
+  background: rgba(17, 24, 39, 0.07);
+  overflow: hidden;
+}
+.home-q-bar span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ink);
+  transform-origin: left center;
+}
+.home-q-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--home-blue);
+}
+.home-q-spark svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.home-q-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.home-q-btn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px rgba(17, 24, 39, 0.14);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.home-q-btn.is-primary {
+  background: var(--ink);
+  box-shadow: none;
+  color: #fff;
+}
+.home-chat-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.home-chat-q {
+  align-self: flex-end;
+  max-width: 85%;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.home-chat-a {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 94%;
+}
+.home-chat-avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--surface-line);
+  color: var(--home-blue);
+}
+.home-chat-avatar svg {
+  width: 16px;
+  height: 16px;
+}
+.home-chat-a p {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--surface-line);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.home-chat-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  padding: 7px 7px 7px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--surface-line);
+  font-size: 14px;
+  color: var(--home-muted);
+}
+.home-chat-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--home-blue);
+  color: #fff;
+}
+.home-chat-send svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Rörelsen i de nya sektionerna: staplarna växer, tidslinjen ritas från
+   vänster och punkterna tonar in efter varandra, kurvorna ritas och
+   frågans stapel fylls. Samma tid och easing som Reveal (--home-dur,
+   --home-ease). Bara när rörelse är tillåten; utan JavaScript syns allt
+   (noscript i HomeSections.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  .home-insight-card[data-reveal] .home-insight-bars span {
+    transform: scaleY(0);
+    transition: transform var(--home-dur) var(--home-ease);
+  }
+  .home-insight-card.is-in .home-insight-bars span {
+    transform: none;
+  }
+  .home-insight-bars span:nth-child(2) { transition-delay: 330ms; }
+  .home-insight-bars span:nth-child(3) { transition-delay: 420ms; }
+  .home-insight-bars span:nth-child(4) { transition-delay: 510ms; }
+  .home-insight-bars span:nth-child(5) { transition-delay: 600ms; }
+  .home-insight-bars span:nth-child(6) { transition-delay: 690ms; }
+  .home-insight-bars span:nth-child(1) { transition-delay: 240ms; }
+
+  .home-timeline::before {
+    transform: scaleX(0);
+    transition: transform calc(var(--home-dur) * 2) var(--home-ease);
+  }
+  .home-timeline.is-in::before {
+    transform: none;
+  }
+  .home-timeline li {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity var(--home-dur) var(--home-ease), transform var(--home-dur) var(--home-ease);
+  }
+  .home-timeline.is-in li {
+    opacity: 1;
+    transform: none;
+  }
+  .home-timeline li:nth-child(2) { transition-delay: 180ms; }
+  .home-timeline li:nth-child(3) { transition-delay: 360ms; }
+  .home-timeline li:nth-child(4) { transition-delay: 540ms; }
+  .home-timeline li:nth-child(5) { transition-delay: 720ms; }
+  .home-timeline li:nth-child(6) { transition-delay: 900ms; }
+
+  .home-pulse-chart[data-reveal] .home-pulse-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset calc(var(--home-dur) * 2) var(--home-ease) 200ms;
+  }
+  .home-pulse-chart.is-in .home-pulse-line {
+    stroke-dashoffset: 0;
+  }
+  .home-pulse-chart[data-reveal] .home-pulse-marker,
+  .home-pulse-chart[data-reveal] .home-pulse-notice {
+    opacity: 0;
+    transition: opacity var(--home-dur) var(--home-ease) 900ms;
+  }
+  .home-pulse-chart.is-in .home-pulse-marker,
+  .home-pulse-chart.is-in .home-pulse-notice {
+    opacity: 1;
+  }
+
+  .home-smart-card[data-reveal] .home-q-bar span {
+    transform: scaleX(0);
+    transition: transform calc(var(--home-dur) * 1.5) var(--home-ease) 300ms;
+  }
+  .home-smart-card.is-in .home-q-bar span {
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .home-insight-grid,
+  .home-pulse-grid,
+  .home-smart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-insight-media {
+    padding-bottom: 0;
+  }
+  .home-insight-card {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    margin: -56px 16px 0;
+  }
+  .home-drive-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-drive-stats li,
+  .home-drive-stats li:first-child {
+    padding: 32px 0;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .home-drive-stats li:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+  .home-drive-conclusion {
+    margin-top: 24px;
+  }
+}
+
+/* Telefoner: exemplen i korten 7 och 8 får mer bredd */
+@media (max-width: 640px) {
+  .home-insight-card {
+    align-items: center;
+    padding: 18px 20px;
+  }
+  .home-smart-card {
+    padding: 28px 20px 20px;
+  }
+  .home-q-mock,
+  .home-chat {
+    padding: 10px;
+    border-radius: 16px;
+  }
+  .home-q-asked,
+  .home-q-suggest {
+    padding: 14px 16px;
+  }
+  .home-chat-q {
+    max-width: 92%;
+  }
+  .home-chat-a {
+    max-width: 100%;
+    gap: 8px;
+  }
+  .home-chat-avatar {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* Tidslinjen på smalare skärmar: uppifrån och ned, en stump mellan varje
+   punkt i stället för en linje genom hela listan */
+@media (max-width: 1099px) {
+  .home-timeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .home-timeline::before {
+    display: none;
+  }
+  .home-timeline li {
+    display: grid;
+    grid-template-columns: var(--tl-dot) minmax(0, 1fr);
+    column-gap: 18px;
+  }
+  .home-timeline li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--tl-dot) / 2 - 1px);
+    top: var(--tl-dot);
+    bottom: -28px;
+    width: 2px;
+    background: rgba(17, 24, 39, 0.1);
+  }
+  .home-tl-dot {
+    grid-row: span 2;
+  }
+  .home-timeline h3 {
+    margin-top: -2px;
+  }
+}
+
+/* 6. Flödet: fem steg på en tunn linje genom ikonerna */
 .home-flow-steps {
   --flow-gap: clamp(16px, 2vw, 32px);
   list-style: none;
@@ -956,7 +1593,7 @@ html.lenis.lenis-scrolling iframe {
     transform: translateY(10px) scale(0.94);
   }
   .home-feat[data-reveal].is-in .home-feat-art svg {
-    animation: feat-art-in 600ms cubic-bezier(0.16, 1, 0.3, 1) 180ms forwards;
+    animation: feat-art-in var(--home-dur) var(--home-ease) 180ms forwards;
   }
 }
 @keyframes feat-art-in {
@@ -1003,22 +1640,6 @@ html.lenis.lenis-scrolling iframe {
     max-width: 40ch;
   }
 }
-@media (max-width: 900px) {
-  .home-gallup-stats {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .home-gallup-stats li,
-  .home-gallup-stats li:first-child {
-    padding: 28px 0;
-    border-left: none;
-    border-top: 1px solid var(--home-line);
-  }
-  .home-gallup-stats li:first-child {
-    border-top: none;
-    padding-top: 0;
-  }
-}
-
 /* 6. Pris: centrerat, det som ingår i ett stort vitt kort med bockar */
 .home-price .home-big,
 .home-price .home-lede {
@@ -1151,14 +1772,6 @@ html.lenis.lenis-scrolling iframe {
   height: auto;
 }
 @media (max-width: 900px) {
-  /* Övergången: text först, bild under */
-  .home-transition-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .home-channels {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
   .home-research {
     grid-template-columns: 1fr;
   }
@@ -1223,6 +1836,10 @@ html.lenis.lenis-scrolling iframe {
     font-size: clamp(42px, 12.6vw, 68px);
     line-height: 1.04;
     white-space: normal;
+    text-wrap: balance;
+  }
+  .hero-tagline {
+    font-size: 20px;
   }
   .hero-subline {
     font-size: 14px;
@@ -1954,9 +2571,13 @@ html[data-lang-wait] body {
     --radius-lg: 32px;
   }
   .hero-card,
-  .home-transition-photo,
   .home-feat,
   .home-photo,
+  .home-insight-photo,
+  .home-insight-card,
+  .home-timeline,
+  .home-pulse-chart,
+  .home-smart-card,
   .page-card,
   .cmp,
   .home-price-card,
