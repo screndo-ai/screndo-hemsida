@@ -5,9 +5,11 @@ import { usePathname } from 'next/navigation'
 import type Lenis from 'lenis'
 
 // Länkar till ankare på startsidan: vanliga frågor (#vanliga-fragor) och
-// pris (#pris). På startsidan glider sidan dit med Lenis och stannar under
-// den svävande menyn; från en undersida går länken till /#ankare, och
-// scroll-margin-top i globals.css håller avståndet under menyn.
+// sektionerna i Produkt-menyn (Navbar.tsx). På startsidan glider sidan dit
+// med Lenis och stannar under den svävande menyn; från en undersida går
+// länken till /#ankare, scroll-margin-top i globals.css håller avståndet
+// under menyn och startsidan rättar läget en gång efter laddningen
+// (useAnchorOnArrival i HomeSections.tsx).
 export const FAQ_HREF = '/#vanliga-fragor'
 // Menyn svävar 12 px under fönstrets överkant och är 64 px hög.
 const MENYNS_UNDERKANT = 76
@@ -20,7 +22,10 @@ export function scrollToAnchor(id: string): boolean {
   const offset = -(MENYNS_UNDERKANT + LUFT)
   // Med prefers-reduced-motion hoppar sidan direkt i stället för att glida.
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (lenis) lenis.scrollTo(el, { offset, immediate: reduce })
+  // Lenis räknar själv med elementets scroll-margin-top (globals.css), så
+  // den får bara det som fattas upp till avståndet under menyn.
+  const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+  if (lenis) lenis.scrollTo(el, { offset: offset + margin, immediate: reduce })
   else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: reduce ? 'auto' : 'smooth' })
   history.replaceState(null, '', `/#${id}`)
   return true

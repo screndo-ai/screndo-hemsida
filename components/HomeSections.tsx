@@ -6,7 +6,7 @@ import { useEffect, useRef, type ComponentProps } from 'react'
 import { useLanguage } from '@/lib/LanguageContext'
 import Reveal from '@/components/Reveal'
 import FeatureArt, { type FeatureArtKey } from '@/components/FeatureArt'
-import FaqLink from '@/components/FaqLink'
+import FaqLink, { scrollToAnchor } from '@/components/FaqLink'
 
 // Startsidan under heron, i den ordning en besökare behöver den:
 //   2. Insikter: vad Screndo ger, för varje avdelning och hela organisationen.
@@ -31,6 +31,12 @@ import FaqLink from '@/components/FaqLink'
 //
 // Mått, färger och avstånd ligger i globals.css (klasserna home-*). Texterna
 // ligger i LanguageContext (home*).
+//
+// Ankarna som Produkt-menyn (Navbar.tsx) leder till: #ta-pulsen (spalten
+// med rubriken), #aterkoppling (sektionen, som börjar vid rubriken),
+// #fragor-som-blir-battre och #fraga-screndo (korten). Ankarna sitter på
+// element som inte flyttas av inrörelsen, så att läget blir rätt direkt.
+// scroll-margin-top i globals.css håller dem under menyn.
 
 // Samma rörelse överallt på startsidan: kort sträcka, 600 ms, mjuk utgång,
 // och 90 ms mellan element som kommer efter varandra. En gång per
@@ -241,8 +247,34 @@ function FeatureGrid() {
   )
 }
 
+// Den som kommer till startsidan med ett ankare (från menyn på en annan
+// sida, eller en delad länk) ska hamna på rätt sektion även om något ovanför
+// hinner ändra höjd medan sidan laddar. Läget rättas en gång om det inte
+// stämmer, men inte om besökaren redan har börjat skrolla själv.
+function useAnchorOnArrival() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (!id || !document.getElementById(id)) return
+    let touched = false
+    const stop = () => { touched = true }
+    const events = ['wheel', 'touchstart', 'keydown'] as const
+    events.forEach((e) => window.addEventListener(e, stop, { passive: true }))
+    const fix = () => {
+      const el = document.getElementById(id)
+      if (touched || !el) return
+      if (Math.abs(el.getBoundingClientRect().top - 100) > 6) scrollToAnchor(id)
+    }
+    const timers = [setTimeout(fix, 450), setTimeout(fix, 1300)]
+    return () => {
+      timers.forEach(clearTimeout)
+      events.forEach((e) => window.removeEventListener(e, stop))
+    }
+  }, [])
+}
+
 export default function HomeSections() {
   const { t } = useLanguage()
+  useAnchorOnArrival()
 
   const drive = [1, 2, 3] as const
   const between = [1, 2, 3, 4] as const
@@ -357,7 +389,7 @@ export default function HomeSections() {
           trendkurva i ett vitt kort till höger. Ingen riktig data. */}
       <section className="home-section home-pulse">
         <div className="home-wrap home-pulse-grid">
-          <div>
+          <div id="ta-pulsen">
             <R as="h2" className="home-big">{t.homePulseHeadline}</R>
             <R as="p" className="home-lede" delay={STAGGER} style={{ marginTop: '24px' }}>{t.homePulseBody}</R>
             <ul className="home-pulse-list">
@@ -374,7 +406,7 @@ export default function HomeSections() {
 
       {/* 6. Flödet: fem steg på en linje (på mobil uppifrån och ned). Steg
           två bär "Ingen app, ingen inloggning". */}
-      <section className="home-section home-flow">
+      <section className="home-section home-flow" id="aterkoppling">
         <div className="home-wrap">
           <R as="h2" className="home-big">{t.homeFlowHeadline}</R>
           <R as="p" className="home-lede" delay={STAGGER} style={{ marginTop: '24px' }}>{t.homeFlowBody}</R>
@@ -396,8 +428,8 @@ export default function HomeSections() {
           texten ovanför säger samma sak. */}
       <div className="home-section home-smart">
         <div className="home-wrap home-smart-grid">
-          <R as="section" className="home-smart-card" aria-labelledby="fragor-som-blir-battre">
-            <h2 className="home-mid" id="fragor-som-blir-battre">{t.homeQuestionsHeadline}</h2>
+          <R as="section" className="home-smart-card" variant="fade" id="fragor-som-blir-battre" aria-labelledby="fragor-som-blir-battre-rubrik">
+            <h2 className="home-mid" id="fragor-som-blir-battre-rubrik">{t.homeQuestionsHeadline}</h2>
             <p className="home-smart-text">{t.homeQuestionsBody}</p>
             <div className="home-q-mock" aria-hidden="true">
               <div className="home-q-asked">
@@ -429,8 +461,8 @@ export default function HomeSections() {
             </div>
           </R>
 
-          <R as="section" className="home-smart-card" delay={STAGGER} aria-labelledby="fraga-screndo">
-            <h2 className="home-mid" id="fraga-screndo">{t.homeAskHeadline}</h2>
+          <R as="section" className="home-smart-card" variant="fade" id="fraga-screndo" delay={STAGGER} aria-labelledby="fraga-screndo-rubrik">
+            <h2 className="home-mid" id="fraga-screndo-rubrik">{t.homeAskHeadline}</h2>
             <p className="home-smart-text">{t.homeAskBody}</p>
             <div className="home-chat" aria-hidden="true">
               {([1, 2] as const).map((n) => (
