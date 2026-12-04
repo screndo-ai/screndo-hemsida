@@ -9,9 +9,7 @@ import { useLanguage } from '@/lib/LanguageContext'
 // vanlig horisontell scroll-container (så svep, trackpad och tangentbord
 // fungerar nativt). Positionen hålls alltid i mittenkopian: när raden har
 // glidit in i en yttre kopia hoppar scrollLeft tyst ±en hel kopia, där
-// innehållet är pixel-identiskt, så loopen syns aldrig hoppa. Aktivt kort
-// jämförs modulo antalet kort, så att tvillingen i den andra kopian redan
-// är tänd i samma ögonblick som hoppet sker.
+// innehållet är pixel-identiskt, så loopen syns aldrig hoppa.
 
 const N = heroCards.length
 const COPIES = 3
@@ -30,14 +28,11 @@ export default function HeroCarousel() {
   const settleRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const touchingRef = useRef(false)
 
-  const [active, setActive] = useState(0) // kortnummer 0..N-1
-  const [hovered, setHovered] = useState<number | null>(null)
   const [focused, setFocused] = useState<number | null>(null)
   const [rowHover, setRowHover] = useState(false)
   const [touching, setTouching] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
 
-  const highlighted = hovered ?? focused ?? active
   const paused = rowHover || focused !== null || touching || reducedMotion
 
   // Avstånd mellan två kortstarter, med decimaler (offsetLeft avrundar
@@ -82,7 +77,6 @@ export default function HeroCarousel() {
       }
     }
     posRef.current = pos
-    setActive(((pos % N) + N) % N)
   }, [setScroll, step])
 
   const slideTo = useCallback(
@@ -94,7 +88,6 @@ export default function HeroCarousel() {
       const from = el.scrollLeft
       const to = pos * s
       posRef.current = pos
-      setActive(((pos % N) + N) % N)
       if (!animate) {
         setScroll(to)
         normalize()
@@ -211,13 +204,12 @@ export default function HeroCarousel() {
       data-lenis-prevent-horizontal
       role="group"
       aria-roledescription={lang === 'sv' ? 'karusell' : 'carousel'}
-      aria-label={lang === 'sv' ? 'Medarbetarperspektiv' : 'Employee perspectives'}
+      aria-label={lang === 'sv' ? 'Bilder på medarbetare' : 'Photos of employees'}
       onScroll={onScroll}
       onKeyDown={onKeyDown}
       onMouseEnter={() => setRowHover(true)}
       onMouseLeave={() => {
         setRowHover(false)
-        setHovered(null)
       }}
       onWheel={(e) => {
         if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) cancelSlide()
@@ -243,14 +235,12 @@ export default function HeroCarousel() {
         const card = heroCards[n]
         const text = card[lang]
         const isClone = slot < N || slot >= 2 * N
-        const isLit = n === highlighted
         return (
           <figure
             key={slot}
-            className={`hero-card${isLit ? ' is-lit' : ''}`}
+            className="hero-card"
             tabIndex={isClone ? -1 : 0}
             aria-hidden={isClone || undefined}
-            onMouseEnter={() => setHovered(n)}
             onFocus={(e) => {
               if (!e.currentTarget.matches(':focus-visible')) return
               setFocused(n)
@@ -281,10 +271,6 @@ export default function HeroCarousel() {
               loading={n < 2 ? 'eager' : 'lazy'}
               className="hero-card-img"
             />
-            <figcaption className="hero-card-caption">
-              <strong>{text.role}</strong>
-              <span>{text.perspective}</span>
-            </figcaption>
           </figure>
         )
       })}

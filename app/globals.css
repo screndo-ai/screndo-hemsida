@@ -87,44 +87,102 @@ html.lenis.lenis-scrolling iframe {
   pointer-events: none;
 }
 
-/* ── Navbar (components/Navbar.tsx) ── */
-/* Logga till vänster; SV/EN, Logga in och Boka intro till höger. Ingen
-   hamburgermeny: under 900 px krymps avstånd och text så att allt ryms
-   ner till 360 px. */
-.navbar {
+/* ── Toppmeny (components/Navbar.tsx) ── */
+/* En svävande rundad rad, 12 px under fönstrets överkant: vit och lätt
+   genomskinlig med hårfin kant, som korten. Logga till vänster, Produkt och
+   Pris i en pill i mitten (som menyn i inloggningsförslaget), SV/EN, Logga
+   in och Boka intro till höger. Under 900 px fäller en meny ut i stället. */
+.nav-wrap {
   position: sticky;
   top: 0;
   z-index: 50;
+  padding: 12px clamp(12px, 2vw, 24px) 0;
+  pointer-events: none;
+}
+.nav-wrap > * {
+  pointer-events: auto;
+}
+.navbar {
+  box-sizing: border-box;
+  max-width: 1240px;
   height: 64px;
-  padding: 0 32px;
-  background: var(--page-bg);
-  display: flex;
+  margin: 0 auto;
+  padding: 0 10px 0 22px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px var(--surface-line), 0 8px 28px rgba(17, 24, 39, 0.06);
 }
 .nav-logo-link {
   display: flex;
-  flex: none;
+  justify-self: start;
 }
 .navbar-logo {
-  height: 46px;
+  height: 40px;
   width: auto;
 }
+
+/* Mitten: Produkt och Pris i en ljusgrå pill */
+.nav-pill {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.045);
+}
+.nav-pill-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #5B6475;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.nav-pill-item:hover,
+.nav-pill-item[aria-expanded="true"] {
+  color: var(--ink);
+}
+.nav-pill-item[aria-expanded="true"] {
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08);
+}
+.nav-chevron {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.25s ease;
+}
+.nav-pill-item[aria-expanded="true"] .nav-chevron {
+  transform: rotate(180deg);
+}
+
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 24px;
+  justify-self: end;
+  gap: 20px;
 }
 /* SV, EN och Logga in är 44 px höga och knapparna minst 24 px breda, så
-   att de går att träffa med tummen; luften ligger i knapparna i stället
-   för mellan dem, så att raden ser likadan ut. */
+   att de går att träffa med tummen. */
 .nav-lang {
   display: flex;
   align-items: center;
-  gap: 0;
   font-size: 13px;
-  color: #6B6B6B;
+  color: #5B6475;
 }
 .nav-lang button {
   background: none;
@@ -135,42 +193,260 @@ html.lenis.lenis-scrolling iframe {
   font-family: inherit;
   font-size: 13px;
   letter-spacing: -0.01em;
-  color: #6B6B6B;
+  color: #5B6475;
   font-weight: 400;
   cursor: pointer;
 }
 .nav-lang button.is-active {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 600;
   cursor: default;
 }
 .nav-login {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: #6B6B6B;
+  color: #5B6475;
   text-decoration: none;
   font-size: 15px;
+  font-weight: 500;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 .nav-login:hover {
   color: var(--ink);
 }
-.nav-book:hover {
-  background: var(--ink-hover);
-}
 .nav-book {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
   background: var(--ink);
   color: #fff;
   text-decoration: none;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  border-radius: 100px;
-  padding: 9px 20px;
+  border-radius: 999px;
+  padding: 0 22px;
   white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+.nav-book:hover {
+  background: var(--ink-hover);
+}
+.nav-menu-button {
+  display: none;
+}
+
+/* Produkt: panelen glider ned under raden, centrerad. Den ligger kvar i
+   DOM:en och är dold med opacity och visibility när den är stängd. */
+.nav-drop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  box-sizing: border-box;
+  width: min(720px, calc(100vw - 32px));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--surface-line), 0 18px 48px rgba(17, 24, 39, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.2s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.32s;
+}
+.nav-drop.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--page-bg);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.nav-card:hover,
+.nav-card:focus-visible {
+  background: #EEF3F9;
+}
+.nav-card-head {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.nav-card-text {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #5B6475;
+}
+
+/* Mobilmenyn: dold på dator */
+.nav-mobile {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    grid-template-columns: 1fr auto;
+    height: 60px;
+    padding: 0 8px 0 18px;
+  }
+  .navbar-logo {
+    height: 30px;
+  }
+  .nav-pill,
+  .nav-drop,
+  .navbar .nav-lang,
+  .nav-login {
+    display: none;
+  }
+  .nav-right {
+    gap: 6px;
+  }
+  .nav-book {
+    font-size: 14px;
+    padding: 0 16px;
+  }
+  /* Menyknappen: två streck som blir ett kryss när menyn är öppen */
+  .nav-menu-button {
+    position: relative;
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(17, 24, 39, 0.045);
+    cursor: pointer;
+  }
+  .nav-menu-button span {
+    position: absolute;
+    left: 14px;
+    width: 16px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: var(--ink);
+    transition: transform 0.25s ease, top 0.25s ease;
+  }
+  .nav-menu-button span:first-child {
+    top: 18px;
+  }
+  .nav-menu-button span:last-child {
+    top: 24px;
+  }
+  .nav-menu-button[aria-expanded="true"] span:first-child {
+    top: 21px;
+    transform: rotate(45deg);
+  }
+  .nav-menu-button[aria-expanded="true"] span:last-child {
+    top: 21px;
+    transform: rotate(-45deg);
+  }
+  .nav-mobile {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: clamp(12px, 2vw, 24px);
+    right: clamp(12px, 2vw, 24px);
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--surface-line), 0 18px 48px rgba(17, 24, 39, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.2s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.32s;
+  }
+  .nav-mobile.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+  }
+  .nav-mobile-label {
+    margin: 6px 12px 4px;
+    font-size: 13px;
+    color: #5B6475;
+  }
+  .nav-mobile-link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 12px;
+    border-radius: 14px;
+    text-decoration: none;
+  }
+  .nav-mobile-link:hover,
+  .nav-mobile-link:focus-visible {
+    background: var(--page-bg);
+  }
+  .nav-mobile-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    padding: 6px 12px 0;
+    border-top: 1px solid var(--surface-line);
+  }
+  .nav-mobile-login {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 374px) {
+  .navbar {
+    padding: 0 6px 0 14px;
+  }
+  .navbar-logo {
+    height: 24px;
+  }
+  .nav-book {
+    font-size: 13px;
+    padding: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-drop,
+  .nav-drop.is-open,
+  .nav-mobile,
+  .nav-mobile.is-open {
+    transform: none;
+    transition: none;
+  }
+  .nav-chevron,
+  .nav-menu-button span,
+  .nav-pill-item,
+  .nav-card,
+  .nav-book {
+    transition: none;
+  }
+}
+
+/* Ankare stannar under den svävande menyn (12 + 64 px och luft) */
+#pris,
+#vanliga-fragor,
+.page-section[id] {
+  scroll-margin-top: 100px;
 }
 
 /* En ensam länk under en sektion (till exempel "Läs mer om säkerhet och
@@ -285,40 +561,6 @@ html.lenis.lenis-scrolling iframe {
 
 .hero-card-img {
   object-fit: cover;
-  opacity: 0.55;
-  transition: opacity 0.5s ease;
-}
-.hero-card.is-lit .hero-card-img {
-  opacity: 1;
-}
-
-.hero-card-caption {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 14px;
-  line-height: 1.4;
-  text-align: left;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-  pointer-events: none;
-}
-.hero-card-caption strong {
-  font-weight: 600;
-  font-size: 15px;
-}
-.hero-card.is-lit .hero-card-caption {
-  opacity: 1;
-  transform: none;
 }
 
 @media (max-width: 1024px) {
@@ -342,21 +584,9 @@ html.lenis.lenis-scrolling iframe {
   .hero-card {
     flex-basis: 100%;
   }
-  .hero-card-caption {
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    padding: 12px 14px;
-    font-size: 13px;
-  }
-  .hero-card-caption strong {
-    font-size: 14px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-card-img,
-  .hero-card-caption,
   .hero-cta {
     transition: none;
   }
@@ -430,25 +660,6 @@ html.lenis.lenis-scrolling iframe {
   margin: 0;
 }
 
-/* 2. Problemet: tät efter heron men med vit luft emellan, så att
-   bildraden inte går rakt in i den ljusblå ytan. Texten i en smal spalt. */
-.home-problem {
-  margin-top: clamp(96px, 13vw, 180px);
-}
-/* All brödtext i sektionen har samma storlek som texten under siffrorna */
-.home-problem-text {
-  max-width: 620px;
-  margin-top: clamp(24px, 2.4vw, 32px);
-}
-.home-problem .home-lede,
-.home-problem .home-source,
-.home-problem .home-stat p {
-  font-size: 16px;
-  line-height: 1.6;
-}
-.home-problem-text .home-lede + .home-lede {
-  margin-top: 14px;
-}
 
 /* 3. Övergång: rubrik och text till vänster, bild till höger */
 .home-transition-grid {
@@ -587,50 +798,187 @@ html.lenis.lenis-scrolling iframe {
   color: var(--home-muted);
 }
 
-/* 2. Kostnad: grå andra rad, två siffror med hårfina linjer */
-/* Andra raden i sidans mörkblå, nära marinblått men skild från den
-   svarta första raden */
-.home-cost .home-big span {
-  color: var(--home-navy);
+
+/* 2. Ingen app, ingen inloggning: luft ovanför, så att bildraden i heron
+   inte går rakt in i den ljusblå ytan. */
+.home-after-hero {
+  margin-top: clamp(96px, 13vw, 180px);
 }
-/* Två spalter utan streck; avståndet mellan dem ligger kvar */
-.home-stats {
+
+/* 3. Kärnbudskapet: tre numrerade steg under texten */
+.home-steps {
+  list-style: none;
+  margin: clamp(28px, 3vw, 40px) 0 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-top: clamp(48px, 6vw, 80px);
+  gap: 20px;
 }
-.home-stat {
-  padding: 28px 0 0;
+.home-steps li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
 }
-.home-stat + .home-stat {
-  padding-left: clamp(20px, 4vw, 56px);
+.home-step-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
 }
-.home-stat-n {
+.home-steps h3 {
+  margin: 5px 0 0;
   font-family: var(--home-display);
-  font-size: clamp(56px, 8vw, 112px);
+  font-weight: 600;
+  font-size: clamp(19px, 1.5vw, 22px);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.home-steps p {
+  margin: 4px 0 0;
+  font-size: 16px;
+  color: var(--home-muted);
+}
+
+/* 4. Engagerade medarbetare: tre marinblå kort med en stor ljus siffra */
+.home-eng-grid {
+  list-style: none;
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
+}
+.home-eng-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: clamp(220px, 18vw, 280px);
+  box-sizing: border-box;
+  padding: clamp(28px, 3vw, 40px);
+  border-radius: var(--radius-lg);
+  isolation: isolate;
+  background: var(--ink);
+  color: #fff;
+}
+.home-eng-n {
+  font-family: var(--home-display);
+  font-size: clamp(64px, 7.4vw, 108px);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1;
-  color: var(--home-ink);
+  color: var(--home-sky);
 }
-.home-stat p {
-  margin: 14px 0 0;
-  color: var(--home-muted);
-  max-width: 380px;
+.home-eng-card p {
+  margin: 0;
+  max-width: 30ch;
+  font-size: 17px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
 }
-.home-source {
-  display: inline-block;
-  margin-top: 12px;
+.home-eng-source {
+  margin: 18px 0 0;
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--home-muted);
+}
+.home-eng-source a {
+  color: inherit;
   text-decoration: underline;
   text-decoration-color: rgba(91, 100, 117, 0.35);
   text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s ease;
 }
-.home-source:hover {
+.home-eng-source a:hover {
   text-decoration-color: var(--home-muted);
+}
+
+/* 6. Pris: centrerat, det som ingår i ett stort vitt kort med bockar */
+.home-price .home-big,
+.home-price .home-lede {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+.home-price .home-lede {
+  margin-top: 20px;
+}
+.home-price-card {
+  box-sizing: border-box;
+  max-width: 960px;
+  margin: clamp(40px, 5vw, 64px) auto 0;
+  padding: clamp(28px, 4.4vw, 64px);
+  border-radius: var(--radius-lg);
+  isolation: isolate;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--surface-line);
+  text-align: center;
+}
+.home-price-label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--home-muted);
+}
+.home-price-list {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px clamp(24px, 4vw, 56px);
+  text-align: left;
+}
+.home-price-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--home-ink);
+}
+.home-price-list svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+}
+.home-price-list circle {
+  fill: var(--home-blue);
+}
+.home-price-list path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.home-price-cta {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+@media (max-width: 900px) {
+  .home-eng-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-eng-card {
+    min-height: 0;
+    gap: 20px;
+  }
+}
+@media (max-width: 640px) {
+  .home-price-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .home-price-list li {
+    font-size: 16px;
+  }
 }
 
 /* 5. Bild till vänster, text till höger */
@@ -709,13 +1057,6 @@ html.lenis.lenis-scrolling iframe {
 }
 
 @media (max-width: 700px) {
-  .home-stats {
-    grid-template-columns: 1fr;
-  }
-  .home-stat + .home-stat {
-    padding-left: 0;
-    margin-top: 28px;
-  }
   .home-facts li {
     grid-template-columns: 1fr;
     gap: 6px;
@@ -758,24 +1099,6 @@ html.lenis.lenis-scrolling iframe {
 
 /* ── Responsive: 900px ── */
 @media (max-width: 900px) {
-
-  /* Navbar: mindre logga, avstånd och text, allt kvar på en rad */
-  .navbar {
-    padding: 0 16px;
-  }
-  .navbar-logo {
-    height: 28px;
-  }
-  .nav-right {
-    gap: 14px;
-  }
-  .nav-login {
-    font-size: 14px;
-  }
-  .nav-book {
-    font-size: 14px;
-    padding: 8px 14px;
-  }
 
   /* Hero */
   .hero-section {
@@ -1262,32 +1585,6 @@ html.lenis.lenis-scrolling iframe {
   font-size: 15px;
 }
 
-/* Startsidan: siffrorna som två lika stora kort, källan en gång längst ner */
-.home-stats {
-  gap: clamp(12px, 1.4vw, 20px);
-}
-.home-stat,
-.home-stat + .home-stat {
-  padding: clamp(28px, 3.2vw, 48px);
-  background: var(--surface);
-  border-radius: var(--radius-lg);
-  box-shadow: inset 0 0 0 1px var(--surface-line);
-}
-.home-stat p {
-  max-width: 34ch;
-}
-.home-stats-source {
-  margin: 18px 0 0;
-  text-align: right;
-  font-size: 13px;
-  color: var(--home-muted);
-}
-.home-stats-source a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: rgba(91, 100, 117, 0.35);
-  text-underline-offset: 3px;
-}
 
 /* Startsidan: korten lika höga i varje rad. Illustrationsytan har samma
    höjd i alla kort, så rubrikerna börjar på samma höjd. */
@@ -1487,9 +1784,6 @@ html.lenis.lenis-scrolling iframe {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 36px;
   }
-  .home-stats-source {
-    text-align: left;
-  }
 }
 
 /* Cookiebannern ritas av servern. Har besökaren redan valt sätter ett
@@ -1526,9 +1820,6 @@ html[data-lang-wait] body {
 /* Vanliga frågor på startsidan (components/Faq.tsx): rubriken centrerad
    över raderna. Ankaret stannar under menyn, också när man kommer från en
    undersida (/#vanliga-fragor). */
-#vanliga-fragor {
-  scroll-margin-top: 88px;
-}
 /* Integritetsdelen ovanför har redan full luft nertill */
 .home-faq {
   padding-top: 0;
@@ -1543,26 +1834,6 @@ html[data-lang-wait] body {
 }
 
 
-/* Menyraden på de smalaste telefonerna (under 375 px) */
-@media (max-width: 374px) {
-  .navbar {
-    padding: 0 12px;
-  }
-  .navbar-logo {
-    height: 24px;
-  }
-  .nav-right {
-    gap: 10px;
-  }
-  .nav-login {
-    font-size: 13px;
-  }
-  .nav-book {
-    font-size: 13px;
-    padding: 7px 12px;
-  }
-}
-
 /* Mjukare hörn (squircle) på stora bilder och kort, där webbläsaren kan
    det. Andra webbläsare får vanliga rundade hörn med samma klasser.
    Squircle ser mindre rund ut vid samma radie, så radien ökas här. */
@@ -1576,7 +1847,10 @@ html[data-lang-wait] body {
   .home-photo,
   .page-card,
   .cmp,
-  .home-stat {
+  .home-eng-card,
+  .home-price-card,
+  .nav-drop,
+  .nav-card {
     corner-shape: squircle;
   }
 }

@@ -4,35 +4,58 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type Lenis from 'lenis'
 
-// Länken "Vanliga frågor" i sidfoten och under funktionskorten. Frågorna ligger på
-// startsidan (#vanliga-fragor). På startsidan glider sidan dit med Lenis och
-// stannar under menyraden; från en undersida går länken till /#vanliga-fragor,
-// och scroll-margin-top i globals.css håller avståndet under menyn.
+// Länkar till ankare på startsidan: vanliga frågor (#vanliga-fragor) och
+// pris (#pris). På startsidan glider sidan dit med Lenis och stannar under
+// den svävande menyn; från en undersida går länken till /#ankare, och
+// scroll-margin-top i globals.css håller avståndet under menyn.
 export const FAQ_HREF = '/#vanliga-fragor'
-const MENYNS_HOJD = 64
+// Menyn svävar 12 px under fönstrets överkant och är 64 px hög.
+const MENYNS_UNDERKANT = 76
 const LUFT = 24
 
-export function scrollToFaq(): boolean {
-  const el = document.getElementById('vanliga-fragor')
+export function scrollToAnchor(id: string): boolean {
+  const el = document.getElementById(id)
   if (!el) return false
   const lenis = (window as Window & { __lenis?: Lenis }).__lenis
-  const offset = -(MENYNS_HOJD + LUFT)
-  if (lenis) lenis.scrollTo(el, { offset })
-  else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: 'smooth' })
-  history.replaceState(null, '', FAQ_HREF)
+  const offset = -(MENYNS_UNDERKANT + LUFT)
+  // Med prefers-reduced-motion hoppar sidan direkt i stället för att glida.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (lenis) lenis.scrollTo(el, { offset, immediate: reduce })
+  else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: reduce ? 'auto' : 'smooth' })
+  history.replaceState(null, '', `/#${id}`)
   return true
 }
 
-export default function FaqLink({ children }: { children: React.ReactNode }) {
+export function scrollToFaq(): boolean {
+  return scrollToAnchor('vanliga-fragor')
+}
+
+export function AnchorLink({
+  id,
+  children,
+  className,
+  onNavigate,
+}: {
+  id: string
+  children: React.ReactNode
+  className?: string
+  onNavigate?: () => void
+}) {
   const pathname = usePathname()
   return (
     <Link
-      href={FAQ_HREF}
+      href={`/#${id}`}
+      className={className}
       onClick={(e) => {
-        if (pathname === '/' && scrollToFaq()) e.preventDefault()
+        onNavigate?.()
+        if (pathname === '/' && scrollToAnchor(id)) e.preventDefault()
       }}
     >
       {children}
     </Link>
   )
+}
+
+export default function FaqLink({ children }: { children: React.ReactNode }) {
+  return <AnchorLink id="vanliga-fragor">{children}</AnchorLink>
 }

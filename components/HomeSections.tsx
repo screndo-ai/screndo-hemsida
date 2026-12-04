@@ -8,18 +8,28 @@ import Reveal from '@/components/Reveal'
 import FeatureArt, { type FeatureArtKey } from '@/components/FeatureArt'
 import FaqLink from '@/components/FaqLink'
 
-// Startsidan under heron. Ordningen berättar vad Screndo gör: problemet,
-// en övergång, funktionerna (de nio korten), hur frågorna når alla, och
-// sist forskningen och integriteten. Uppmaningen att boka ligger i
+// Startsidan under heron. Ordningen: hur medarbetarna svarar (ingen app,
+// ingen inloggning), kärnbudskapet (från svar till åtgärd), Gallups siffror
+// om engagemang, funktionerna (de nio korten), pris, forskningen och sist
+// integriteten. Uppmaningen att boka ligger i
 // SiteFooter, samma på alla sidor.
 // Mått, färger och avstånd ligger i globals.css (klasserna home-*). Texterna
 // ligger i LanguageContext (home*). Scrollanimationerna går via Reveal (en
 // gång per element, när det kommer in i bild).
 
-const STAT_SOURCES = {
-  recognition: 'https://www.gallup.com/workplace/650174/employee-recognition-quality-drives-retention.aspx',
-  engagement: 'https://www.gallup.com/workplace/321725/gallup-q12-meta-analysis-2024.aspx',
+// Gallups egna sidor för siffrorna i "Engagerade medarbetare" (kontrollerade
+// december 2026). 12 %: Europa, data från 2025 i rapporten från 2026.
+// 23 %: median för skillnaden mellan översta och nedersta kvartilen i
+// Q12-metaanalysen 2024. 70 %: chefens andel av variationen i teamens
+// engagemang.
+const GALLUP = {
+  europe: 'https://www.gallup.com/workplace/697850/state-of-the-global-workplace-regional-data.aspx',
+  meta: 'https://www.gallup.com/workplace/321725/employee-engagement-meta-analysis-brief.aspx',
+  manager: 'https://www.gallup.com/workplace/285674/improve-employee-engagement-workplace.aspx',
 }
+
+// Det som ingår i priset, kontrollerat mot plattformen (dashboard-v2).
+const PRICE_ITEMS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const
 
 // Funktionskorten i visningsordning, efter flödet: samla in, se, förstå,
 // agera, bli bättre, lita på. Ytornas färg följer ett mönster som upprepas
@@ -141,77 +151,10 @@ export default function HomeSections() {
         />
       </noscript>
 
-      {/* 2. Problemet: smal textsektion med Gallup-siffrorna, ljusblå */}
-      <section className="home-section home-cost home-problem" style={{ background: 'var(--home-mist)' }}>
-        <div className="home-wrap">
-          <Reveal as="h2" className="home-big">
-            {t.homeProblemHeadline1}
-            <br />
-            <span>{t.homeProblemHeadline2}</span>
-          </Reveal>
-          <div className="home-problem-text">
-            <Reveal as="p" className="home-lede" delay={140}>{t.homeProblemPara1}</Reveal>
-            <Reveal as="p" className="home-lede" delay={220}>{t.homeProblemPara2}</Reveal>
-          </div>
-          <div className="home-stats">
-            {[
-              { value: t.homeStat1Value, text: t.homeStat1Text },
-              { value: t.homeStat2Value, text: t.homeStat2Text },
-            ].map((stat, i) => (
-              <div className="home-stat" key={stat.value}>
-                <Reveal className="home-stat-n" variant="fade" duration={1000} delay={i * 120}>
-                  <CountUp value={stat.value} />
-                </Reveal>
-                <Reveal as="p" delay={140 + i * 120}>{stat.text}</Reveal>
-              </div>
-            ))}
-          </div>
-          {/* Källorna en gång, längst ner till höger i sektionen */}
-          <p className="home-stats-source">
-            {t.homeStatsSource}{' '}
-            <a href={STAT_SOURCES.recognition} target="_blank" rel="noopener noreferrer">{t.homeStatsSourceA}</a>{' '}
-            {t.homeStatsSourceAnd}{' '}
-            <a href={STAT_SOURCES.engagement} target="_blank" rel="noopener noreferrer">{t.homeStatsSourceB}</a>
-          </p>
-        </div>
-      </section>
-
-      {/* 3. Övergång: rubrik och text till vänster, bild till höger (på mobil
-          text först, bild under). */}
-      <section className="home-section home-transition">
-        <div className="home-wrap home-transition-grid">
-          <div>
-            <Reveal as="h2" className="home-big">{t.homeTransitionHeadline}</Reveal>
-            <Reveal as="p" className="home-lede" delay={140}>{t.homeTransitionBody}</Reveal>
-          </div>
-          <Reveal className="home-transition-photo" variant="fade" duration={1100} delay={120}>
-            <Image
-              src="/wallpaperblur.jpg"
-              alt={t.homeTransitionImageAlt}
-              fill
-              sizes="(max-width: 900px) calc(100vw - 2 * clamp(16px, 5vw, 72px)), 46vw"
-              style={{ objectFit: 'cover', objectPosition: '50% 40%' }}
-            />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 4. Vad Screndo gör: nio kvadratiska kort med illustration, rubrik
-          och undertext. Ingen animation på korten. */}
-      <section className="home-section home-features" style={{ paddingTop: 0 }}>
-        <div className="home-wrap">
-          <Reveal as="h2" className="home-big">{t.homeFeaturesHeadline}</Reveal>
-          <Reveal as="p" className="home-lede" delay={140} style={{ marginTop: '24px' }}>{t.homeFeaturesIntro}</Reveal>
-          <FeatureGrid />
-          <p className="home-lede home-readmore">
-            <Link href="/sa-fungerar-screndo">{t.homeReadMore}</Link> {t.homeReadMoreOr}{' '}
-            <FaqLink>{t.homeReadMoreFaq}</FaqLink>.
-          </p>
-        </div>
-      </section>
-
-      {/* 5. Frågekanaler: tre kanaler i rad, enkla linjeikoner */}
-      <section className="home-section home-channels-section" style={{ background: 'var(--home-mist)' }}>
+      {/* 2. Ingen app, ingen inloggning: högt upp, tre kanaler i rad med
+          enkla linjeikoner, ljusblå. Luft ovanför så att bildraden inte går
+          rakt in i den ljusblå ytan. */}
+      <section className="home-section home-channels-section home-after-hero" style={{ background: 'var(--home-mist)' }}>
         <div className="home-wrap">
           <Reveal as="h2" className="home-big" style={{ maxWidth: '900px' }}>{t.homeChannelsHeadline}</Reveal>
           <Reveal as="p" className="home-lede" delay={140} style={{ marginTop: '24px' }}>{t.homeChannelsBody}</Reveal>
@@ -227,8 +170,104 @@ export default function HomeSections() {
         </div>
       </section>
 
-      {/* 6. Forskning: bilden glider in från vänster, texten tonar in. Full
-          marginal ovanför, eftersom den nu följer den ljusblå kanalsektionen. */}
+      {/* 3. Kärnbudskapet: återkopplingen leder till handling. Rubrik, text
+          och tre steg till vänster, bilden till höger (på mobil under). */}
+      <section className="home-section home-transition">
+        <div className="home-wrap home-transition-grid">
+          <div>
+            <Reveal as="h2" className="home-big">{t.homeActionHeadline}</Reveal>
+            <Reveal as="p" className="home-lede" delay={140}>{t.homeActionBody}</Reveal>
+            <ol className="home-steps">
+              {([1, 2, 3] as const).map((n, i) => (
+                <Reveal as="li" key={n} delay={220 + i * 110} duration={800}>
+                  <span className="home-step-n" aria-hidden="true">{n}</span>
+                  <div>
+                    <h3>{t[`homeAction${n}Head`]}</h3>
+                    <p>{t[`homeAction${n}Text`]}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+          <Reveal className="home-transition-photo" variant="fade" duration={1100} delay={120}>
+            <Image
+              src="/wallpaperblur.jpg"
+              alt={t.homeTransitionImageAlt}
+              fill
+              sizes="(max-width: 900px) calc(100vw - 2 * clamp(16px, 5vw, 72px)), 46vw"
+              style={{ objectFit: 'cover', objectPosition: '50% 40%' }}
+            />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 4. Engagerade medarbetare: tre marinblå kort med Gallups siffror,
+          källorna en gång under korten. */}
+      <section className="home-section home-eng" style={{ paddingTop: 0 }}>
+        <div className="home-wrap">
+          <Reveal as="h2" className="home-big">{t.homeEngHeadline}</Reveal>
+          <Reveal as="p" className="home-lede" delay={140} style={{ marginTop: '24px' }}>{t.homeEngBody}</Reveal>
+          <ul className="home-eng-grid">
+            {([1, 2, 3] as const).map((n, i) => (
+              <Reveal as="li" className="home-eng-card" key={n} delay={i * 110} duration={800}>
+                <span className="home-eng-n">
+                  <CountUp value={t[`homeEng${n}Value`]} />
+                </span>
+                <p>{t[`homeEng${n}Text`]}</p>
+              </Reveal>
+            ))}
+          </ul>
+          <p className="home-eng-source">
+            {t.homeEngSource}{' '}
+            <a href={GALLUP.europe} target="_blank" rel="noopener noreferrer">{t.homeEngSourceA}</a>,{' '}
+            <a href={GALLUP.meta} target="_blank" rel="noopener noreferrer">{t.homeEngSourceB}</a>,{' '}
+            <a href={GALLUP.manager} target="_blank" rel="noopener noreferrer">{t.homeEngSourceC}</a>.
+          </p>
+        </div>
+      </section>
+
+      {/* 5. Vad Screndo gör: nio kvadratiska kort med illustration, rubrik
+          och undertext. Ingen animation på korten. */}
+      <section className="home-section home-features" style={{ paddingTop: 0 }}>
+        <div className="home-wrap">
+          <Reveal as="h2" className="home-big">{t.homeFeaturesHeadline}</Reveal>
+          <Reveal as="p" className="home-lede" delay={140} style={{ marginTop: '24px' }}>{t.homeFeaturesIntro}</Reveal>
+          <FeatureGrid />
+          <p className="home-lede home-readmore">
+            <Link href="/sa-fungerar-screndo">{t.homeReadMore}</Link> {t.homeReadMoreOr}{' '}
+            <FaqLink>{t.homeReadMoreFaq}</FaqLink>.
+          </p>
+        </div>
+      </section>
+
+      {/* 6. Pris: rubrik och underrubrik centrerade, det som ingår i ett
+          stort vitt kort med bockar, och Boka intro under. Inget belopp. */}
+      <section id="pris" className="home-section home-price" style={{ background: 'var(--home-mist)' }}>
+        <div className="home-wrap">
+          <Reveal as="h2" className="home-big">{t.homePriceHeadline}</Reveal>
+          <Reveal as="p" className="home-lede" delay={140}>{t.homePriceSub}</Reveal>
+          <Reveal className="home-price-card" delay={200} duration={900}>
+            <h3 className="home-price-label">{t.homePriceListLabel}</h3>
+            <ul className="home-price-list">
+              {PRICE_ITEMS.map((n) => (
+                <li key={n}>
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <circle cx="10" cy="10" r="10" />
+                    <path d="M6 10.4l2.6 2.6L14 7.6" />
+                  </svg>
+                  {t[`homePrice${n}`]}
+                </li>
+              ))}
+            </ul>
+            <a href="/book-intro" className="hero-cta home-price-cta">
+              {t.bookIntro}
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 7. Forskning: bilden glider in från vänster, texten tonar in. Full
+          marginal ovanför, eftersom den följer den ljusblå prissektionen. */}
       <section className="home-section">
         <div className="home-wrap home-research">
           {/* Lugn rörelse: kort sträcka, mjuk utgång (ease-out cubic) */}
@@ -250,7 +289,7 @@ export default function HomeSections() {
         </div>
       </section>
 
-      {/* 7. Integritet: raderna tonar in en i taget. Vanliga frågor följer
+      {/* 8. Integritet: raderna tonar in en i taget. Vanliga frågor följer
           efter (components/Faq.tsx, i app/page.tsx). */}
       <section className="home-section">
         <div className="home-wrap">

@@ -3,7 +3,8 @@
 > Screndo är en plattform för att löpande samla in anonym återkoppling från medarbetare, följa upp den och se till att den leder till åtgärder. Återkopplingen kommer in genom pulsmätning via sms, mejl eller QR-skylt och genom anonym problemrapportering via en QR-skylt. Screndo sammanfattar resultaten, föreslår åtgärder och visar om åtgärden hjälpte. Svaren är anonyma, och inga resultat visas för grupper med färre än fem svar. Screndo stödjer arbetsmiljöarbetet enligt AFS 2023:1 och AFS 2023:2.
 
 - Grundat och utvecklat i Halmstad av Benjamin Palm. Startade på HighFive Innovationsarena vid Högskolan i Halmstad.
-- För organisationer med ungefär 40 till 300 anställda, särskilt med personal i produktion, lager, vård och service.
+- För organisationer med ungefär 40 till 300 anställda.
+- Priset är ett pris per anställd och månad, och allt ingår: pulsmätningar, utskick via sms, mejl och QR, anonym rapportering, alla användare för HR och chefer, AI-stöd med förslag på åtgärder, uppföljning av åtgärder, eNPS, uppladdning av tidigare undersökningar, support via mejl och personuppgiftsbiträdesavtal.
 - Kunden väljer hur ofta frågorna går ut: varje vecka, varannan vecka eller var fjärde vecka. Varje utskick är kort, oftast en enda fråga, och tar under en minut att svara på.
 - Medarbetarna får en länk via sms eller mejl, eller skannar en QR-skylt. Ingen app och ingen inloggning.
 - Kunden bestämmer vilka frågor som ställs och kan ändra dem när som helst. Frågebanken bygger på forskning om arbetsmiljö. Screndo föreslår nya frågor och lägger in en uppföljningsfråga när kunden bestämt sig för att arbeta med något.

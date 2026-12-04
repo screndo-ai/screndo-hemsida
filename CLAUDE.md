@@ -19,13 +19,14 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4. `npm run dev` sta
 - Om arbetsmiljöregler: Screndo "stödjer" arbetet enligt AFS 2023:1 och AFS 2023:2, aldrig "uppfyller".
 - Skriv aldrig att all data finns i Sverige.
 - Nämn inga leverantörer (databas, AI-tjänst, sms, mejl, hosting). Beskriv dem som kategorier och hänvisa till personuppgiftsbiträdesavtalet.
-- Nämn inte pris, avtal, gratismånader eller när vi tar in kunder. Nämn inte att AI bygger produkten. Visa inget organisationsnummer.
+- Nämn inga belopp, avtalsvillkor, gratismånader eller när vi tar in kunder. Prismodellen (ett pris per anställd och månad, allt ingår) får stå i sektionen Pris på startsidan (`#pris`). Nämn inte att AI bygger produkten. Visa inget organisationsnummer.
+- Nämn inga branscher eller segment. Texten ska passa alla organisationer.
 - Utskicksfrekvensen är löpande och väljs av kunden. Skriv aldrig bara "varje vecka".
 
 ## Ändringar
 
 - Pusha aldrig förrän Benjamin skriver "pusha".
-- Menyn är bara logga, SV/EN, Logga in och Boka intro. Undersidorna länkas från sidfoten.
+- Menyn (`components/Navbar.tsx`) är en svävande rad: logga till vänster, Produkt (panel med kort till undersidorna) och Pris (ankare `#pris`) i mitten, SV/EN, Logga in och Boka intro till höger. Under 900 px fäller en meny ut. Undersidorna länkas också från sidfoten.
 - Vanliga frågor ligger på startsidan (`components/Faq.tsx`, ankare `#vanliga-fragor`). Texterna står i `lib/faq.ts` på svenska och engelska, och den svenska listan ger FAQPage i JSON-LD. `/vanliga-fragor` skickas vidare med 301, och `/product` med 301 till Så fungerar det.
 - Titlar och beskrivningar för varje sida står i `PAGES` i `lib/seo.ts` på båda språken; sitemap.xml byggs därifrån.
 - Hela sidan finns på engelska. Svenska är förval och det som servern skriver; EN byts i webbläsaren och sparas i localStorage (`lib/LanguageContext.tsx`). Undersidornas texter står i `Innehall.tsx` bredvid varje `page.tsx`, övriga i `LanguageContext.tsx`. Ändras en svensk text ska den engelska ändras likadant, med samma regler.
