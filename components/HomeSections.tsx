@@ -107,44 +107,75 @@ const SPARK = (
   </svg>
 )
 
-// Räknar lugnt upp från 0 till värdet när siffran kommer in i bild.
-// "45 %" blir 0 % → 45 %; allt efter siffran (mellanslag, %) står kvar.
-// Servern renderar slutvärdet; uppräkningen skriver bara om texten.
-function CountUp({ value }: { value: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
+// Gallups siffror i sektion 3 (Q12-metaanalysen 2024, se GALLUP_META).
+// Procenttecknet sätts mindre och tätt intill siffran (.home-drive-pct).
+const DRIVE = [23, 18, 78] as const
+const COUNT_MS = 1200
+
+// De tre siffrorna med etikett. När listan kommer in i bild räknas alla tre
+// upp från 0 samtidigt (1,2 s, mjuk utgång) och de tunna linjerna mellan
+// kolumnerna växer fram uppifrån (globals.css, .home-drive-stats.is-in).
+// En gång per sidvisning. Servern och den som har valt minskad rörelse får
+// slutvärdena och linjerna direkt.
+function DriveStats() {
+  const { t } = useLanguage()
+  const listRef = useRef<HTMLUListElement>(null)
+  const numRefs = useRef<(HTMLSpanElement | null)[]>([])
 
   useEffect(() => {
-    const el = ref.current
-    const match = value.match(/^(\d+)(.*)$/)
-    if (!el || !match || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const target = Number(match[1])
-    const suffix = match[2]
+    const list = listRef.current
+    if (!list || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const nums = numRefs.current
+    nums.forEach((el) => {
+      if (el) el.textContent = '0'
+    })
+    // Linjerna döljs först när JavaScript har tagit över (data-anim).
+    list.dataset.anim = ''
     let raf = 0
-    el.textContent = `0${suffix}`
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return
         observer.disconnect()
+        list.classList.add('is-in')
         const start = performance.now()
-        const COUNT_MS = 1400
         const frame = (now: number) => {
-          const t = Math.min(1, (now - start) / COUNT_MS)
-          el.textContent = `${Math.round(target * (1 - Math.pow(1 - t, 3)))}${suffix}`
-          if (t < 1) raf = requestAnimationFrame(frame)
+          const p = Math.min(1, (now - start) / COUNT_MS)
+          const eased = 1 - Math.pow(1 - p, 3)
+          nums.forEach((el, i) => {
+            if (el) el.textContent = String(Math.round(DRIVE[i] * eased))
+          })
+          if (p < 1) raf = requestAnimationFrame(frame)
         }
         raf = requestAnimationFrame(frame)
       },
-      { threshold: 0.4 },
+      { threshold: 0.35 },
     )
-    observer.observe(el)
+    observer.observe(list)
     return () => {
       observer.disconnect()
       cancelAnimationFrame(raf)
     }
-  }, [value])
+  }, [])
 
-  // key: nytt span (och ny textnod) när värdet byts, t.ex. vid språkbyte.
-  return <span ref={ref} key={value}>{value}</span>
+  return (
+    <ul className="home-drive-stats" ref={listRef}>
+      {DRIVE.map((value, i) => (
+        <li key={value}>
+          <p className="home-drive-n">
+            <span
+              ref={(el) => {
+                numRefs.current[i] = el
+              }}
+            >
+              {value}
+            </span>
+            <span className="home-drive-pct">%</span>
+          </p>
+          <p className="home-drive-label">{t[`homeDrive${(i + 1) as 1 | 2 | 3}Head`]}</p>
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 // Den stiliserade trendkurvan i sektion 5. Påhittade värden utan skala: en
@@ -276,7 +307,6 @@ export default function HomeSections() {
   const { t } = useLanguage()
   useAnchorOnArrival()
 
-  const drive = [1, 2, 3] as const
   const between = [1, 2, 3, 4] as const
   const pulse = [1, 2, 3, 4] as const
   const flow = [1, 2, 3, 4, 5] as const
@@ -326,33 +356,24 @@ export default function HomeSections() {
         </div>
       </section>
 
-      {/* 3. Driv skapar resultat: ett marinblått band. Rubrik och en mening,
-          tre stora lätta siffror som räknas upp, var och en med förklaring och
-          källa, och sist slutsatsen. */}
+      {/* 3. Driv skapar resultat: ett marinblått band med rubrik och en
+          mening, tre stora siffror med etikett, slutsatsen och sist källan på
+          en rad. */}
       <section className="home-section home-drive">
         <div className="home-wrap">
           <div className="home-drive-head">
             <R as="h2" className="home-big">{t.homeDriveHeadline}</R>
             <R as="p" className="home-lede" delay={STAGGER}>{t.homeDriveBody}</R>
           </div>
-          <ul className="home-drive-stats">
-            {drive.map((n, i) => (
-              <R as="li" key={n} variant="fade" delay={i * STAGGER}>
-                <span className="home-drive-n">
-                  <CountUp value={t[`homeDrive${n}Value`]} />
-                </span>
-                <h3>{t[`homeDrive${n}Head`]}</h3>
-                <p>{t[`homeDrive${n}Text`]}</p>
-                <a className="home-drive-src" href={GALLUP_META} target="_blank" rel="noopener noreferrer">
-                  {t.homeDriveSource}
-                </a>
-              </R>
-            ))}
-          </ul>
+          <DriveStats />
           <R className="home-drive-conclusion">
             <p>{t.homeDriveConclusion}</p>
           </R>
-          <p className="home-drive-note">{t.homeDriveNote}</p>
+          <p className="home-drive-source">
+            <a href={GALLUP_META} target="_blank" rel="noopener noreferrer">
+              {t.homeDriveSource}
+            </a>
+          </p>
         </div>
       </section>
 
