@@ -6,32 +6,32 @@ import { useLanguage } from "@/lib/LanguageContext";
 // Prissidan (/pris och /en/pricing): rubrik, underrubrik och det som ingår i
 // ett stort vitt kort med bockar. Inget belopp, inga avtalsvillkor.
 //
-// Varje punkt är kontrollerad mot plattformen (dashboard-v2) 2026-12-04.
-// Borttaget: Rapporter (ingen rapport eller export finns, Exportera.tsx är
-// inte byggd) och förbättring av frågorna som AI-stöd (frågeförslagen är en
-// fast regel, fragebatteriets_forslag). Personuppgiftsbiträdesavtal står inte
-// med. Tillagt: QR-skyltar per avdelning (QrSkylt.tsx), resultat per
-// avdelning och svar på frågor i chatten (Fråga Screndo). Personlig uppstart:
-// Screndo lägger upp kunden, avdelningarna och den första ansvarige
-// (superadmin/ny-kund).
+// Varje punkt är kontrollerad mot plattformen (dashboard-v2) 2026-12-12.
+// Automatiska utskick: schemaläggaren (pg_cron, api/jobb). QR-skylt per
+// avdelning: QrSkylt.tsx. Trender: Utveckling över tid under Resultat och eNPS
+// per kvartal. Sammanfattningar av fritexten: lib/ai/lage.ts. Förslag på
+// åtgärder: Rekommenderad åtgärd per mätning och Föreslå åtgärd. Uppföljning:
+// Mål lägger in uppföljningsfrågan i nästa utskick och visar om siffran rör
+// sig. Frågebanken bygger på Karasek & Theorell och AFS (0150, 0152).
+// Uppladdning: Om er, Historik. Personlig uppstart: superadmin/ny-kund.
 const TEXT: Record<"sv" | "en", { title: string; sub: string; label: string; items: string[] }> = {
   sv: {
     title: "Pris",
     sub: "Ett pris per anställd och månad. Allt ingår.",
     label: "Det här ingår",
     items: [
-      "Anonyma pulsmätningar",
-      "Anonym rapportering via länk och QR-skylt",
-      "Utskick via sms och mejl",
-      "QR-skyltar att skriva ut för varje avdelning",
-      "Resultat för varje avdelning och för hela organisationen",
-      "AI-stöd med sammanfattningar av svaren, svar på frågor om resultaten, förslag på åtgärder och stöd för mål och uppföljning",
-      "Uppföljning av åtgärder och mål",
-      "eNPS",
+      "En egen plattform där ni ser läget och följer upp",
+      "Anonyma pulsmätningar som går ut automatiskt",
+      "Utskick via sms, mejl och QR-skyltar för varje avdelning",
+      "Anonym rapportering av problem, när som helst",
+      "Resultat per avdelning och för hela organisationen",
+      "Trender över tid och eNPS",
+      "Sammanfattningar av fritextsvaren",
+      "Fråga Screndo: ställ frågor om era resultat",
+      "Förslag på åtgärder, mål och uppföljning av om det hjälpte",
+      "Frågor som bygger på forskning om arbetsmiljö",
       "Uppladdning av tidigare undersökningar",
-      "Alla användare för HR och chefer",
-      "Personlig uppstart",
-      "Support via mejl",
+      "Personlig uppstart och support via mejl",
     ],
   },
   en: {
@@ -39,18 +39,18 @@ const TEXT: Record<"sv" | "en", { title: string; sub: string; label: string; ite
     sub: "One price per employee and month. Everything is included.",
     label: "What is included",
     items: [
-      "Anonymous pulse surveys",
-      "Anonymous reporting via link and QR sign",
-      "Send-outs by text message and email",
-      "Printable QR signs for every department",
-      "Results for every department and for the whole organisation",
-      "AI support with summaries of the answers, answers to questions about the results, suggested actions and support for goals and follow-up",
-      "Follow-up of actions and goals",
-      "eNPS",
+      "Your own platform to see where you stand and follow up",
+      "Anonymous pulse surveys sent automatically",
+      "Delivery by SMS, email and QR posters for each department",
+      "Anonymous reporting of problems, any time",
+      "Results for each department and the whole organisation",
+      "Trends over time and eNPS",
+      "Summaries of free-text answers",
+      "Ask Screndo: ask questions about your results",
+      "Suggested actions, goals and follow-up on whether it helped",
+      "Questions grounded in workplace research",
       "Upload of previous surveys",
-      "All users for HR and managers",
-      "Personal onboarding",
-      "Support by email",
+      "Personal onboarding and email support",
     ],
   },
 };
