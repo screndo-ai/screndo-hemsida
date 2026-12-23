@@ -15,7 +15,7 @@
   --radius-lg: 20px;
   /* Sidans bakgrund är plattformens innehållsyta. Kort, formulär och
      andra ytor som ska synas är vita med en hårfin kant. */
-  --page-bg: #FBFCFD;
+  --page-bg: #FFFFFF;
   --surface: #FFFFFF;
   --surface-line: rgba(0, 0, 0, 0.07);
   /* Svart på sidan är plattformens marinblå, samma som dess knappar
@@ -533,7 +533,8 @@ html.lenis.lenis-scrolling iframe {
    1920x1080. */
 .hero-section {
   background: var(--page-bg);
-  padding: clamp(48px, 5vw, 96px) 0 0;
+  /* Nedtill: lite vitt under bildraden, innan nästa sektion byter färg */
+  padding: clamp(48px, 5vw, 96px) 0 clamp(40px, 5vw, 80px);
   overflow: hidden;
 }
 
@@ -693,7 +694,10 @@ html.lenis.lenis-scrolling iframe {
   --home-blue: #2563EB;
   --home-navy: #13284B;
   --home-sky: #B9D1EC;
-  --home-mist: #EEF3F9;
+  --home-mist: #F3F6FB;
+  /* Kurvorna i Ta pulsen */
+  --home-chart-org: #3E63DD;
+  --home-chart-dept: #E3A53B;
   --home-gutter: clamp(16px, 5vw, 72px);
   --home-display: var(--font-inter-tight), -apple-system, BlinkMacSystemFont, sans-serif;
   /* Samma rörelse överallt på startsidan (även HomeSections.tsx) */
@@ -716,6 +720,18 @@ html.lenis.lenis-scrolling iframe {
   padding: clamp(96px, 13vw, 180px) 0;
 }
 
+/* De ljusa sektionerna växlar mellan vitt (--page-bg) och ljust blågrått
+   (--home-mist, #F3F6FB), från heron till sidfoten: hero vit, insikter,
+   (Driv marinblå), tidslinjen vit, Ta pulsen, flödet vitt, frågor och
+   Fråga Screndo, korten vita, forskningen, vanliga frågor vita och sist
+   uppmaningen (.site-cta). */
+.home-insight,
+.home-pulse,
+.home-smart,
+.home-research-band {
+  background: var(--home-mist);
+}
+
 .home-big {
   font-family: var(--home-display);
   font-weight: 600;
@@ -736,8 +752,8 @@ html.lenis.lenis-scrolling iframe {
 /* 4. Vad Screndo gör: nio lika stora, kvadratiska kort utan animation
    (3 per rad på dator, 2 på surfplatta, 1 på mobil). Överst en färgad yta
    med illustration (cirka 70 %), under den rubrik och undertext på vitt.
-   Fyra nyanser i ett mönster som upprepas var fjärde kort, med samma
-   svaga prickmönster på alla. */
+   Tre nyanser i ett mönster som upprepas var fjärde kort (blå, ljusblå,
+   mörkblå, ljusblå), med samma svaga prickmönster på alla. */
 .home-feat-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -759,9 +775,8 @@ html.lenis.lenis-scrolling iframe {
   box-shadow: inset 0 0 0 1px var(--surface-line);
 }
 .home-feat--blue { --feat-bg: #2563EB; --feat-ink: #fff; --feat-dots: rgba(255, 255, 255, 0.12); }
-.home-feat--light { --feat-bg: #EEF2F8; --feat-ink: #2563EB; --feat-dots: rgba(37, 99, 235, 0.1); }
+.home-feat--light { --feat-bg: #E4ECFD; --feat-ink: #2563EB; --feat-dots: rgba(37, 99, 235, 0.1); }
 .home-feat--navy { --feat-bg: #0B1F44; --feat-ink: #fff; --feat-dots: rgba(255, 255, 255, 0.1); }
-.home-feat--teal { --feat-bg: #0F766E; --feat-ink: #fff; --feat-dots: rgba(255, 255, 255, 0.12); }
 .home-feat-art {
   flex: 1 1 auto;
   min-height: 0;
@@ -801,6 +816,12 @@ html.lenis.lenis-scrolling iframe {
   .home-feat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+/* Två kort per rad: tredje och fjärde kortet i varje grupp byter färg med
+   varandra, så att den ljusblå inte hamnar i samma spalt hela vägen */
+@media (min-width: 641px) and (max-width: 1099px) {
+  .home-feat:nth-child(4n + 3) { --feat-bg: #E4ECFD; --feat-ink: #2563EB; --feat-dots: rgba(37, 99, 235, 0.1); }
+  .home-feat:nth-child(4n) { --feat-bg: #0B1F44; --feat-ink: #fff; --feat-dots: rgba(255, 255, 255, 0.1); }
 }
 @media (max-width: 640px) {
   .home-feat-grid {
@@ -963,6 +984,15 @@ html.lenis.lenis-scrolling iframe {
   line-height: 1.3;
   color: rgba(255, 255, 255, 0.78);
 }
+/* Vad siffrorna jämför: direkt under dem, så att de läses som Gallups */
+.home-drive-compare {
+  margin: clamp(32px, 3.6vw, 56px) 0 0;
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+  text-wrap: pretty;
+}
 .home-drive-conclusion {
   margin-top: clamp(80px, 10vw, 144px);
   padding-top: clamp(36px, 4vw, 56px);
@@ -1045,9 +1075,6 @@ html.lenis.lenis-scrolling iframe {
    Två fyllda punkter för de årliga enkäterna, tomma ringar för det som
    händer däremellan och en röd ring där det syns i sjukfrånvaron. Linjen
    går från första till sista punktens mitt. */
-.home-between {
-  background: var(--home-mist);
-}
 .home-timeline {
   --tl-pad-y: clamp(28px, 3.4vw, 52px);
   --tl-pad-x: clamp(24px, 3vw, 48px);
@@ -1178,10 +1205,10 @@ html.lenis.lenis-scrolling iframe {
   width: 16px;
   height: 3px;
   border-radius: 2px;
-  background: var(--ink);
+  background: var(--home-chart-org);
 }
 .home-pulse-legend .is-dept::before {
-  background: var(--home-blue);
+  background: var(--home-chart-dept);
 }
 .home-pulse-plot {
   position: relative;
@@ -1208,10 +1235,10 @@ html.lenis.lenis-scrolling iframe {
   stroke-linejoin: round;
 }
 .home-pulse-line.is-org {
-  stroke: var(--ink);
+  stroke: var(--home-chart-org);
 }
 .home-pulse-line.is-dept {
-  stroke: var(--home-blue);
+  stroke: var(--home-chart-dept);
 }
 .home-pulse-marker {
   position: absolute;
@@ -1220,7 +1247,7 @@ html.lenis.lenis-scrolling iframe {
   margin: -7px 0 0 -7px;
   border-radius: 50%;
   background: var(--surface);
-  box-shadow: inset 0 0 0 3px var(--home-blue), 0 0 0 6px rgba(37, 99, 235, 0.14);
+  box-shadow: inset 0 0 0 3px var(--home-chart-dept), 0 0 0 6px rgba(227, 165, 59, 0.2);
 }
 .home-pulse-notice {
   display: flex;
@@ -1249,16 +1276,9 @@ html.lenis.lenis-scrolling iframe {
   width: 16px;
   height: 16px;
 }
-/* Flödet kommer direkt efter på samma bakgrund: luften finns redan */
-.home-pulse + .home-flow {
-  padding-top: 0;
-}
 
 /* 7 och 8: två vita kort på ljusblått, med ett exempel längst ned i
    varje. Exemplen ligger på en ljusblå yta i kortet. */
-.home-smart {
-  background: var(--home-mist);
-}
 .home-smart-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2539,7 +2559,9 @@ html.lenis.lenis-scrolling iframe {
 }
 .site-footer-bottom {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 4px 24px;
   border-top: 1px solid var(--home-line);
   padding: 24px 0 32px;
   font-size: 13px;
@@ -2642,10 +2664,6 @@ html[data-lang-wait] body {
 /* Vanliga frågor på startsidan (components/Faq.tsx): rubriken centrerad
    över raderna. Ankaret stannar under menyn, också när man kommer från en
    undersida (/#vanliga-fragor). */
-/* Integritetsdelen ovanför har redan full luft nertill */
-.home-faq {
-  padding-top: 0;
-}
 .home-faq .home-big {
   text-align: center;
   margin: 0 auto clamp(40px, 5vw, 64px);

@@ -10,8 +10,8 @@ export default function Hero() {
     <>
       {/* Hero: sloganen som rubrik i Inter Tight (.hero-h1 i globals.css),
           en eller två meningar, en knapp och sist den ändlösa bildraden som
-          går ut till sidans vänsterkant. "Från pulsmätning till åtgärd" står
-          kvar i sidtiteln (lib/seo.ts). */}
+          går ut till sidans vänsterkant. "Från pulsmätning och anonym feedback
+          till åtgärd" står i sidtiteln (lib/seo.ts). */}
       <section className="hero-section">
         <div className="hero-text">
           <h1 className="hero-h1">{t.headline1}</h1>

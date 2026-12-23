@@ -3,7 +3,7 @@
 > Screndo är en plattform för att löpande samla in anonym återkoppling från medarbetare, följa upp den och se till att den leder till åtgärder. Återkopplingen kommer in genom pulsmätning via sms, mejl eller QR-skylt och genom anonym problemrapportering via en QR-skylt. Screndo sammanfattar resultaten, föreslår åtgärder och visar om åtgärden hjälpte. Svaren är anonyma, och inga resultat visas för grupper med färre än fem svar. Screndo stödjer arbetsmiljöarbetet enligt AFS 2023:1 och AFS 2023:2.
 
 - Screndos slogan är "Engagemang som varar" (på engelska "Engagement that lasts").
-- Grundat och utvecklat i Halmstad av Benjamin Palm. Startade på HighFive Innovationsarena vid Högskolan i Halmstad.
+- Svensk plattform, utvecklad i Halmstad. Grundad av Benjamin Palm. Startade på HighFive Innovationsarena vid Högskolan i Halmstad.
 - För organisationer med ungefär 40 till 300 anställda.
 - Screndo har ett pris per anställd och månad, och allt ingår. Det som ingår står på https://www.screndo.com/pris.
 - Kunden väljer hur ofta frågorna går ut: varje vecka, varannan vecka eller var fjärde vecka. Varje utskick har en fråga, ibland tillsammans med eNPS-frågan, och tar under en minut att svara på.
@@ -16,11 +16,13 @@
 - AI sammanfattar fritext utan citat, föreslår åtgärder och svarar på frågor om resultaten i AI-assistenten Fråga Screndo (på engelska Ask Screndo). Svaren bygger på de senaste mätningarna och slutar med ett konkret förslag. Chefer får bara svar om sina egna avdelningar. Den bedömer aldrig enskilda medarbetare, fattar inga beslut och tränas inte på svaren.
 - Svar och personuppgifter lagras i Stockholm. AI-sammanfattningar görs inom EU. Sms skickas via en svensk leverantör. Vilka underbiträden som används står i personuppgiftsbiträdesavtalet som kunden får.
 - Kunden kan ladda upp rapporten från en tidigare medarbetarundersökning. Screndo sammanfattar den och tar med den när kunden ställer frågor om sina resultat.
+- Anställdlistan laddas upp som en Excel- eller CSV-fil, till exempel uttagen ur kundens HR-system. En direkt koppling till HR-systemet kan ordnas vid behov.
+- När avtalet avslutas går inga fler frågor ut, och kundens data raderas 120 dagar efter avslutet.
 - Screndo tar betalt per anställd och månad. Upplägget beror på organisationens storlek, hur medarbetarna nås och vad kunden behöver. Det gås igenom i ett intro.
 
 ## Sidor
 
-- [Screndo | Från pulsmätning till åtgärd](https://www.screndo.com/): startsidan, vad Screndo är och gör, med vanliga frågor
+- [Screndo | Från pulsmätning och anonym feedback till åtgärd](https://www.screndo.com/): startsidan, vad Screndo är och gör, med vanliga frågor
 - [Vanliga frågor](https://www.screndo.com/#vanliga-fragor): anonymitet, frågor, AI, lagring och hur man kommer igång
 - [Så fungerar det](https://www.screndo.com/sa-fungerar-screndo): från frågan till åtgärden, anonymiteten och vad AI gör och inte gör
 - [Puls eller årlig enkät](https://www.screndo.com/pulsmatning-eller-medarbetarenkat): jämförelse av löpande pulsmätning och den årliga medarbetarenkäten

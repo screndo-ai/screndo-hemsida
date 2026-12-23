@@ -13,7 +13,7 @@ import FaqLink, { scrollToAnchor } from '@/components/FaqLink'
 //   3. Driv skapar resultat: Gallups siffror och slutsatsen att följa löpande.
 //   4. Det mesta händer mellan undersökningarna: en tidslinje över ett år.
 //   5. Ta pulsen: trender per avdelning, stiliserad kurva.
-//   6. Återkoppling som leder till handling: flödet i fem steg.
+//   6. Anonym feedback som leder till handling: flödet i fem steg.
 //   7. Frågor som blir bättre och 8. Fråga Screndo, bredvid varandra.
 //   9. Sluta gissa: de nio korten.
 //  10. Forskningen.
@@ -52,16 +52,17 @@ function R(props: ComponentProps<typeof Reveal>) {
 // Gallups Q12-metaanalys 2024 (11:e upplagan), kontrollerad december 2026:
 // medianskillnaden mellan arbetsgrupper i översta och nedersta kvartilen
 // för engagemang. 23 % lönsamhet, 18 % produktivitet (försäljning), 78 %
-// frånvaro.
+// frånvaro. Kontrollerad igen 2026-12-23. (Produktivitet mätt i produktion
+// och bedömningar är 14 % i samma studie, därför står det försäljning.)
 const GALLUP_META = 'https://www.gallup.com/workplace/321725/employee-engagement-meta-analysis-brief.aspx'
 
 // Funktionskorten i visningsordning, efter flödet: samla in, se, förstå,
 // agera, bli bättre, lita på. Ytornas färg följer ett mönster som upprepas
-// var fjärde kort (blå, ljus, mörkblå, turkos), så att inget kort har samma
-// färg som kortet bredvid eller ovanför, oavsett om rutnätet har 3, 2 eller
-// 1 kort per rad.
+// var fjärde kort (blå, ljusblå, mörkblå, ljusblå), så att inget kort har
+// samma färg som kortet bredvid eller ovanför. Med 2 kort per rad byter
+// tredje och fjärde kortet plats på färgen (globals.css, .home-features).
 const FEATURES: FeatureArtKey[] = ['A', 'I', 'B', 'C', 'D', 'F', 'G', 'E', 'H']
-const FEATURE_TONES = ['blue', 'light', 'navy', 'teal'] as const
+const FEATURE_TONES = ['blue', 'light', 'navy', 'light'] as const
 
 // Enkla linjeikoner (24x24, 1.5 px linje).
 const ICON = {
@@ -357,8 +358,9 @@ export default function HomeSections() {
       </section>
 
       {/* 3. Driv skapar resultat: ett marinblått band med rubrik och en
-          mening, tre stora siffror med etikett, slutsatsen och sist källan på
-          en rad. */}
+          mening, tre stora siffror med etikett, en rad om vad Gallup har
+          jämfört (så att siffrorna aldrig läses som Screndos resultat),
+          slutsatsen och sist källan på en rad. */}
       <section className="home-section home-drive">
         <div className="home-wrap">
           <div className="home-drive-head">
@@ -366,6 +368,7 @@ export default function HomeSections() {
             <R as="p" className="home-lede" delay={STAGGER}>{t.homeDriveBody}</R>
           </div>
           <DriveStats />
+          <p className="home-drive-compare">{t.homeDriveCompare}</p>
           <R className="home-drive-conclusion">
             <p>{t.homeDriveConclusion}</p>
           </R>
@@ -521,9 +524,8 @@ export default function HomeSections() {
         </div>
       </section>
 
-      {/* 10. Forskning, oförändrad: bilden glider in från vänster, texten
-          tonar in. Ingen luft ovanför, den finns redan under korten. */}
-      <section className="home-section" style={{ paddingTop: 0 }}>
+      {/* 10. Forskning: bilden glider in från vänster, texten tonar in. */}
+      <section className="home-section home-research-band">
         <div className="home-wrap home-research">
           <R className="home-photo" variant="left">
             <Image

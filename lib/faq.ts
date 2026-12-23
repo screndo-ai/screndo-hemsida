@@ -9,6 +9,10 @@
 // fråga per utskick (0036), frekvenserna varje vecka, varannan vecka och
 // var fjärde vecka (data/v2/puls.ts), inget godkännande av varje fråga
 // (0048), uppladdade rapporter används i chatten (lib/ai/underlag.ts).
+// HR-system: den ansvarige laddar upp listan som CSV eller Excel med
+// förhandsvisning (ImportLista.tsx, lib/import/fil.ts); ingen färdig koppling
+// finns, den ordnas vid behov (Benjamin 2026-12-23). Radering 120 dagar efter
+// avslutet: 0184 och LAGRINGSTIDER.md. Kontrollerat 2026-12-23.
 // Den engelska listan säger samma sak, fråga för fråga.
 
 export type FaqItem = { q: string; a: string; mer?: { href: string; text: string } };
@@ -36,6 +40,10 @@ export const FAQ: FaqItem[] = [
   {
     q: "Kan medarbetare utan dator svara?",
     a: "Ja. Länken kommer via sms, eller så skannar man QR-skylten. Det behövs ingen app och ingen inloggning.",
+  },
+  {
+    q: "Fungerar Screndo med vårt HR-system?",
+    a: "Ja. Ni tar ut anställdlistan från HR-systemet och laddar upp den i Screndo som en Excel- eller CSV-fil. Ni ser vad som läggs in innan något sparas. Behöver ni en direkt koppling till HR-systemet kan den ordnas.",
   },
   {
     q: "Hur ofta skickas frågor, och hur många?",
@@ -67,6 +75,10 @@ export const FAQ: FaqItem[] = [
     q: "Var lagras datan?",
     a: "Svar och personuppgifter lagras i Stockholm. AI-sammanfattningar görs inom EU. Sms skickas via en svensk leverantör. Vilka underbiträden vi använder står i personuppgiftsbiträdesavtalet som ni får som kund.",
     mer: { href: "/sakerhet-och-dataskydd", text: "Säkerhet och dataskydd" },
+  },
+  {
+    q: "Vad händer med vår data om vi slutar?",
+    a: "När avtalet avslutas går inga fler frågor ut. Er data raderas 120 dagar efter avslutet, både medarbetarnas uppgifter, svaren och resultaten.",
   },
   {
     q: "Vad kostar Screndo?",
@@ -105,6 +117,10 @@ export const FAQ_EN: FaqItem[] = [
     a: "Yes. The link arrives by text message, or they scan the QR sign. No app and no login are needed.",
   },
   {
+    q: "Does Screndo work with our HR system?",
+    a: "Yes. You export the employee list from the HR system and upload it to Screndo as an Excel or CSV file. You see what will be added before anything is saved. If you need a direct connection to the HR system, it can be arranged.",
+  },
+  {
     q: "How often are questions sent, and how many?",
     a: "You choose how often the questions go out: every week, every other week or every four weeks. Each send-out has one question, sometimes together with the eNPS question, and takes less than a minute to answer.",
   },
@@ -134,6 +150,10 @@ export const FAQ_EN: FaqItem[] = [
     q: "Where is the data stored?",
     a: "Answers and personal data are stored in Stockholm. AI summaries are made within the EU. Text messages are sent through a Swedish provider. The sub-processors we use are listed in the data processing agreement you receive as a customer.",
     mer: { href: "/sakerhet-och-dataskydd", text: "Security and data protection" },
+  },
+  {
+    q: "What happens to our data if we leave?",
+    a: "When the agreement ends, no more questions go out. Your data is deleted 120 days after the end date, including employee details, answers and results.",
   },
   {
     q: "What does Screndo cost?",

@@ -10,7 +10,7 @@ import { useLanguage } from "@/lib/LanguageContext";
 //
 // Fyra steg i samma kort som startsidans funktioner (färgad yta överst,
 // rubrik och en mening under). Färgerna följer startsidans mönster.
-const TONER = ["blue", "light", "navy", "teal"] as const;
+const TONER = ["blue", "light", "navy", "light"] as const;
 
 type Kort = { head: string; text: string };
 

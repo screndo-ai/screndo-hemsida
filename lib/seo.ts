@@ -40,12 +40,12 @@ type PageMeta = {
 export const PAGES: Record<PagePath, PageMeta> = {
   "/": {
     name: "Start",
-    title: "Screndo | Från pulsmätning till åtgärd",
+    title: "Screndo | Från pulsmätning och anonym feedback till åtgärd",
     description:
-      "Screndo samlar anonym återkoppling från alla medarbetare, även dem utan dator, och visar var ni behöver agera och om åtgärden hjälper.",
-    titleEn: "Screndo | From pulse survey to action",
+      "Följ arbetsmiljön mellan medarbetarundersökningarna med pulsmätning, eNPS och anonym feedback. Svensk plattform, utvecklad i Halmstad.",
+    titleEn: "Screndo | From pulse surveys and anonymous feedback to action",
     descriptionEn:
-      "Screndo collects anonymous feedback from every employee, including those without a computer, and shows where you need to act and whether the action helps.",
+      "Follow the work environment between employee surveys with pulse surveys, eNPS and anonymous feedback. Swedish platform, developed in Halmstad.",
     changeFrequency: "monthly",
     priority: 1,
   },
@@ -216,7 +216,7 @@ export const websiteJsonLd = {
   "@type": "WebSite",
   "@id": `${SITE_URL}/#webbplats`,
   name: SITE_NAME,
-  alternateName: "Screndo | Från pulsmätning till åtgärd",
+  alternateName: PAGES["/"].title,
   url: SITE_URL,
   inLanguage: "sv-SE",
   publisher: { "@id": ORG_ID },

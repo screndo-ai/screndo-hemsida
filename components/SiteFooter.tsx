@@ -116,6 +116,7 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
 
         <div className="site-footer-bottom">
           <span>{t.footerCopyright}</span>
+          <span>{t.footerOrigin}</span>
         </div>
       </div>
     </footer>
