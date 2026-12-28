@@ -14,7 +14,9 @@
 - Resultat visas först när minst fem har svarat, fritext sammanfattas först när minst tio har svarat, och inga resultat visas förrän mätningen är stängd. Svaren sparas utan namn, och kopplingen mellan svar och den som svarade raderas när mätningen stänger. Chefer och HR ser bara sammanställningar, och Screndo läser aldrig enskilda svar.
 - Det finns två roller. Den som ansvarar för Screndo hos kunden, oftast HR (det kan finnas fler än en), ser hela organisationen, läser de anonyma rapporterna, sköter frågorna och bjuder in chefer. Vid inbjudan väljer den ansvarige vilka avdelningar chefen får se: en, flera eller alla. Chefen ser resultat för de avdelningarna först när minst åtta har svarat och läser aldrig de anonyma rapporterna. Antalet användare är inte begränsat.
 - AI sammanfattar fritext utan citat, föreslår åtgärder och svarar på frågor om resultaten i AI-assistenten Fråga Screndo (på engelska Ask Screndo). Svaren bygger på de senaste mätningarna och slutar med ett konkret förslag. Chefer får bara svar om sina egna avdelningar. Den bedömer aldrig enskilda medarbetare, fattar inga beslut och tränas inte på svaren.
-- Svar och personuppgifter lagras i Stockholm. AI-sammanfattningar görs inom EU. Sms skickas via en svensk leverantör. Vilka underbiträden som används står i personuppgiftsbiträdesavtalet som kunden får.
+- Databasen med svar och personuppgifter ligger i Stockholm, och AI-tjänsten körs inom EU. Sms skickas via en svensk leverantör. Vilka underbiträden som används, och var de behandlar uppgifter, står i personuppgiftsbiträdesavtalet som kunden får.
+- Svar och anonyma rapporter raderas efter tre år, och samtal i Fråga Screndo efter tolv månader.
+- Inloggningen sker med en engångskod via mejl, och bara den som är inbjuden kan logga in. Medarbetarna svarar utan inloggning.
 - Kunden kan ladda upp rapporten från en tidigare medarbetarundersökning. Screndo sammanfattar den och tar med den när kunden ställer frågor om sina resultat.
 - Anställdlistan laddas upp som en Excel- eller CSV-fil, till exempel uttagen ur kundens HR-system. En direkt koppling till HR-systemet kan ordnas vid behov.
 - När avtalet avslutas går inga fler frågor ut, och kundens data raderas 120 dagar efter avslutet.
@@ -23,10 +25,17 @@
 ## Sidor
 
 - [Screndo | Från pulsmätning och anonym feedback till åtgärd](https://www.screndo.com/): startsidan, vad Screndo är och gör, med vanliga frågor
-- [Vanliga frågor](https://www.screndo.com/#vanliga-fragor): anonymitet, frågor, AI, lagring och hur man kommer igång
+- [Ta pulsen](https://www.screndo.com/ta-pulsen): löpande pulsmätning och eNPS, hur ofta frågorna går ut och vad ni ser
+- [Från fråga till åtgärd](https://www.screndo.com/fran-fraga-till-atgard): resultat, förslag, mål och uppföljning, och anonym rapportering
+- [Frågor som blir bättre](https://www.screndo.com/fragor-som-blir-battre): frågebanken och förslagen på fler frågor
+- [Fråga Screndo](https://www.screndo.com/fraga-screndo): AI-assistenten som svarar utifrån kundens egna resultat
+- [Anonymitet](https://www.screndo.com/anonymitet): hur den som svarar skyddas, gränserna och anonyma rapporter
+- [Roller och behörighet](https://www.screndo.com/roller-och-behorighet): vad den ansvarige och chefer kan se
+- [Pris](https://www.screndo.com/pris): vad som ingår och hur priset fungerar
+- [Vanliga frågor](https://www.screndo.com/vanliga-fragor): anonymitet, frågor, AI, lagring och hur man kommer igång
 - [Så fungerar det](https://www.screndo.com/sa-fungerar-screndo): från frågan till åtgärden, anonymiteten och vad AI gör och inte gör
 - [Puls eller årlig enkät](https://www.screndo.com/pulsmatning-eller-medarbetarenkat): jämförelse av löpande pulsmätning och den årliga medarbetarenkäten
-- [Säkerhet och dataskydd](https://www.screndo.com/sakerhet-och-dataskydd): hur anonymiteten skyddas, vem som ser vad, var datan lagras och AI
+- [Säkerhet och dataskydd](https://www.screndo.com/sakerhet-och-dataskydd): var uppgifterna finns, hur AI används, avtal och hur länge uppgifter sparas
 - [Om oss](https://www.screndo.com/om-screndo): vem som bygger Screndo och varför
 - [Boka ett intro](https://www.screndo.com/book-intro): boka ett första samtal
 - [Integritetspolicy](https://www.screndo.com/privacy)

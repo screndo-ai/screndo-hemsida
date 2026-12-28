@@ -15,6 +15,13 @@ export const OG_IMAGE = { url: "/og-image.png", width: 1200, height: 630, alt: "
 export type PagePath =
   | "/"
   | "/sa-fungerar-screndo"
+  | "/ta-pulsen"
+  | "/fran-fraga-till-atgard"
+  | "/fragor-som-blir-battre"
+  | "/fraga-screndo"
+  | "/anonymitet"
+  | "/roller-och-behorighet"
+  | "/vanliga-fragor"
   | "/pulsmatning-eller-medarbetarenkat"
   | "/sakerhet-och-dataskydd"
   | "/om-screndo"
@@ -60,6 +67,83 @@ export const PAGES: Record<PagePath, PageMeta> = {
     changeFrequency: "monthly",
     priority: 0.9,
   },
+  "/ta-pulsen": {
+    name: "Ta pulsen",
+    title: "Ta pulsen med löpande pulsmätning och eNPS | Screndo",
+    description:
+      "Följ hur varje avdelning har det med löpande pulsmätning och eNPS. En kort fråga åt gången via sms, mejl eller QR-skylt, utan app och inloggning.",
+    titleEn: "Take the pulse with continuous pulse surveys and eNPS | Screndo",
+    descriptionEn:
+      "Follow how every department is doing with continuous pulse surveys and eNPS. One short question at a time by text, email or QR sign, with no app or login.",
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
+  "/fran-fraga-till-atgard": {
+    name: "Från fråga till åtgärd",
+    title: "Från fråga till åtgärd i fem steg | Screndo",
+    description:
+      "Så går medarbetarnas svar från fråga till åtgärd: resultat per avdelning, förslag på vad ni kan göra, mål och uppföljning av om det hjälpte.",
+    titleEn: "From question to action in five steps | Screndo",
+    descriptionEn:
+      "How employees’ answers go from question to action: results by department, suggestions on what you can do, goals and follow-up on whether it helped.",
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
+  "/fragor-som-blir-battre": {
+    name: "Frågor som blir bättre",
+    title: "Frågor om arbetsmiljö som blir bättre | Screndo",
+    description:
+      "Screndo föreslår fler frågor där resultatet är lågt eller sjunker. Frågebanken bygger på forskning om arbetsmiljö, och ni väljer vilka frågor som används.",
+    titleEn: "Work environment questions that get better | Screndo",
+    descriptionEn:
+      "Screndo suggests more questions where results are low or dropping. The question bank is based on work environment research, and you choose what is used.",
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
+  "/fraga-screndo": {
+    name: "Fråga Screndo",
+    title: "Fråga Screndo, AI-assistent för era resultat | Screndo",
+    description:
+      "Ställ frågor om era medarbetarresultat och få svar utifrån era egna mätningar, med ett konkret förslag. Chefer får svar om sina egna avdelningar.",
+    titleEn: "Ask Screndo, an AI assistant for your results | Screndo",
+    descriptionEn:
+      "Ask questions about your employee results and get answers based on your own surveys, with a concrete suggestion. Managers see only their own departments.",
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
+  "/anonymitet": {
+    name: "Anonymitet",
+    title: "Anonym medarbetarfeedback, så skyddas svaren | Screndo",
+    description:
+      "Så skyddas den som svarar i Screndo: svar sparas utan namn, inga resultat visas för grupper med färre än fem svar och fritext sammanfattas utan citat.",
+    titleEn: "Anonymous employee feedback, how it is protected | Screndo",
+    descriptionEn:
+      "How respondents are protected in Screndo: answers are stored without names, no results for groups with fewer than five answers and no quotes from free text.",
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
+  "/roller-och-behorighet": {
+    name: "Roller och behörighet",
+    title: "Roller och behörighet | Screndo",
+    description:
+      "Vem som ser vad i Screndo. Den ansvarige ser hela organisationen, chefer ser sina egna avdelningar och ingen ser vad en enskild person har svarat.",
+    titleEn: "Roles and access | Screndo",
+    descriptionEn:
+      "Who sees what in Screndo. The person responsible sees the whole organisation, managers see their own departments and no one sees individual answers.",
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
+  "/vanliga-fragor": {
+    name: "Vanliga frågor",
+    title: "Vanliga frågor om pulsmätning och anonymitet | Screndo",
+    description:
+      "Svar på vanliga frågor om Screndo: anonymitet, hur ofta frågorna går ut, vad chefer ser, hur AI används, var datan lagras och hur ni kommer igång.",
+    titleEn: "FAQ about pulse surveys and anonymity | Screndo",
+    descriptionEn:
+      "Answers to common questions about Screndo: anonymity, how often questions go out, what managers see, how AI is used, where data is stored and how to start.",
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
   "/pulsmatning-eller-medarbetarenkat": {
     name: "Puls eller årlig enkät",
     title: "Puls eller årlig enkät | Screndo",
@@ -75,10 +159,10 @@ export const PAGES: Record<PagePath, PageMeta> = {
     name: "Säkerhet och dataskydd",
     title: "Säkerhet och dataskydd | Screndo",
     description:
-      "Så skyddar Screndo anonymiteten och era uppgifter: inga resultat för små grupper, var datan lagras, vem som ser vad och att AI inte tränas på svaren.",
+      "Var Screndo lagrar era uppgifter, hur AI används, hur länge svar sparas och vad som ingår i personuppgiftsbiträdesavtalet. AI tränas inte på svaren.",
     titleEn: "Security and data protection | Screndo",
     descriptionEn:
-      "How Screndo protects anonymity and your data: no results for small groups, where data is stored, who sees what and that AI is not trained on answers.",
+      "Where Screndo stores your data, how AI is used, how long answers are kept and what the data processing agreement covers. AI is not trained on answers.",
     changeFrequency: "monthly",
     priority: 0.8,
   },

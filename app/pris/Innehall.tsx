@@ -1,5 +1,6 @@
 'use client'
 
+import { TextRows } from "@/components/FeaturePage";
 import { PageHero } from "@/components/PageShell";
 import { useLanguage } from "@/lib/LanguageContext";
 
@@ -14,7 +15,14 @@ import { useLanguage } from "@/lib/LanguageContext";
 // Mål lägger in uppföljningsfrågan i nästa utskick och visar om siffran rör
 // sig. Frågebanken bygger på Karasek & Theorell och AFS (0150, 0152).
 // Uppladdning: Om er, Historik. Personlig uppstart: superadmin/ny-kund.
-const TEXT: Record<"sv" | "en", { title: string; sub: string; label: string; items: string[] }> = {
+const TEXT: Record<"sv" | "en", {
+  title: string;
+  sub: string;
+  label: string;
+  items: string[];
+  rowsHead: string;
+  rows: { head: string; paras: string[] }[];
+}> = {
   sv: {
     title: "Pris",
     sub: "Ett pris per anställd och månad. Allt ingår.",
@@ -32,6 +40,21 @@ const TEXT: Record<"sv" | "en", { title: string; sub: string; label: string; ite
       "Frågor som bygger på forskning om arbetsmiljö",
       "Uppladdning av tidigare undersökningar",
       "Personlig uppstart och support via mejl",
+    ],
+    rowsHead: "Så fungerar priset",
+    rows: [
+      {
+        head: "Alla funktioner från början",
+        paras: ["Priset räknas per anställd och månad, och ni får hela Screndo. Det finns inga olika paket att välja mellan."],
+      },
+      {
+        head: "Uppstarten görs tillsammans",
+        paras: ["Vi hjälper er att lägga in medarbetare och avdelningar, sätter upp de första frågorna med er och ser till att allt fungerar innan första utskicket."],
+      },
+      {
+        head: "Så får ni ett pris",
+        paras: ["Boka ett intro, så visar vi Screndo och går igenom hur många ni är och hur ni vill nå medarbetarna. Sedan får ni ett pris för er organisation."],
+      },
     ],
   },
   en: {
@@ -51,6 +74,21 @@ const TEXT: Record<"sv" | "en", { title: string; sub: string; label: string; ite
       "Questions grounded in workplace research",
       "Upload of previous surveys",
       "Personal onboarding and email support",
+    ],
+    rowsHead: "How pricing works",
+    rows: [
+      {
+        head: "All features from the start",
+        paras: ["The price is per employee and month, and you get all of Screndo. There are no different plans to choose between."],
+      },
+      {
+        head: "We set it up together",
+        paras: ["We help you add employees and departments, set up the first questions with you and make sure everything works before the first send-out."],
+      },
+      {
+        head: "How you get a price",
+        paras: ["Book an intro and we will show you Screndo and go through how many you are and how you want to reach employees. Then you get a price for your organisation."],
+      },
     ],
   },
 };
@@ -81,6 +119,13 @@ export default function Innehall() {
               {common.bookIntro}
             </a>
           </div>
+        </div>
+      </section>
+
+      <section className="page-section" style={{ paddingTop: 0 }} aria-labelledby="sa-fungerar-priset">
+        <div className="home-wrap">
+          <h2 className="home-big" id="sa-fungerar-priset">{t.rowsHead}</h2>
+          <TextRows rows={t.rows} />
         </div>
       </section>
     </>

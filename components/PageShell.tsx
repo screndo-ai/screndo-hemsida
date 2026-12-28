@@ -17,12 +17,21 @@ export default function PageShell({ path, children }: { path: PagePath; children
 }
 
 // Inledningen på varje undersida, i samma stil som startsidans första vy:
-// centrerad stor rubrik och, om den behövs, en kort underrubrik.
-export function PageHero({ title, sub }: { title: string; sub?: React.ReactNode }) {
+// centrerad stor rubrik och, om de behövs, en kort underrubrik och en knapp.
+export function PageHero({
+  title,
+  sub,
+  action,
+}: {
+  title: string;
+  sub?: React.ReactNode;
+  action?: React.ReactNode;
+}) {
   return (
     <section className="page-hero">
       <h1 className="page-hero-title">{title}</h1>
       {sub && <p className="page-hero-sub">{sub}</p>}
+      {action}
     </section>
   );
 }

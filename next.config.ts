@@ -75,12 +75,9 @@ const nextConfig: NextConfig = {
   // inte kan AVIF. Bildradens foton är startsidans största bilder.
   images: { formats: ["image/avif", "image/webp"] },
 
-  // Vanliga frågor ligger på startsidan sedan 2026-11-29. Den gamla sidan
-  // skickas vidare med 301, och webbläsaren tar med ankaret.
   async redirects() {
     // /product var en gammal produktsida; Så fungerar det har ersatt den.
     return [
-      { source: "/vanliga-fragor", destination: "/#vanliga-fragor", statusCode: 301 },
       { source: "/product", destination: "/sa-fungerar-screndo", statusCode: 301 },
     ];
   },

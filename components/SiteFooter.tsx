@@ -4,12 +4,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { EN_ROUTES, useLanguage } from '@/lib/LanguageContext'
 import Reveal from '@/components/Reveal'
-import FaqLink from '@/components/FaqLink'
 import { openCookieSettings } from '@/components/CookieConsent'
 import { LINKEDIN_URL } from '@/lib/seo'
 
 // Sidfoten på alla sidor: först en uppmaning att boka i fullbredd (utom på
-// bokningssidan), sedan Screndo-loggan över hela bredden, länkarna i tre
+// bokningssidan), sedan Screndo-loggan över hela bredden, länkarna i fyra
 // kolumner och sist copyright. Utseendet ligger i globals.css (site-*).
 //
 // logo-marin.png (logo2.png i marinblått, 3000x1000) har transparent marginal runt själva logotypen;
@@ -17,7 +16,6 @@ import { LINKEDIN_URL } from '@/lib/seo'
 
 type FooterLink =
   | { kind: 'page'; href: string; label: string }
-  | { kind: 'faq'; label: string }
   | { kind: 'external'; href: string; label: string }
   | { kind: 'cookies'; label: string }
 
@@ -26,17 +24,29 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
 
   const columns: { title: string; links: FooterLink[] }[] = [
     {
-      title: t.footerProduct,
+      title: t.navGroupHow,
       links: [
         { kind: 'page', href: '/sa-fungerar-screndo', label: t.footerHow },
+        { kind: 'page', href: '/ta-pulsen', label: t.navPulseHead },
+        { kind: 'page', href: '/fran-fraga-till-atgard', label: t.navFlowHead },
+        { kind: 'page', href: '/fragor-som-blir-battre', label: t.navQuestionsHead },
+        { kind: 'page', href: '/fraga-screndo', label: t.navAskHead },
         { kind: 'page', href: '/pulsmatning-eller-medarbetarenkat', label: t.footerCompare },
-        { kind: 'page', href: lang === 'en' ? EN_ROUTES['/pris'] : '/pris', label: t.footerPrice },
-        { kind: 'faq', label: t.footerFaq },
+      ],
+    },
+    {
+      title: t.navGroupTrust,
+      links: [
+        { kind: 'page', href: '/anonymitet', label: t.navAnonHead },
+        { kind: 'page', href: '/sakerhet-och-dataskydd', label: t.footerSecurity },
+        { kind: 'page', href: '/roller-och-behorighet', label: t.navRolesHead },
+        { kind: 'page', href: '/vanliga-fragor', label: t.footerFaq },
       ],
     },
     {
       title: t.footerCompany,
       links: [
+        { kind: 'page', href: lang === 'en' ? EN_ROUTES['/pris'] : '/pris', label: t.footerPrice },
         { kind: 'page', href: '/om-screndo', label: t.footerAbout },
         { kind: 'page', href: '/book-intro', label: t.footerContact },
         { kind: 'page', href: '/book-intro', label: t.footerBook },
@@ -48,7 +58,6 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
       links: [
         { kind: 'page', href: '/privacy', label: t.footerPrivacy },
         { kind: 'cookies', label: t.footerCookies },
-        { kind: 'page', href: '/sakerhet-och-dataskydd', label: t.footerSecurity },
       ],
     },
   ]
@@ -57,8 +66,6 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
     switch (l.kind) {
       case 'page':
         return <Link href={l.href}>{l.label}</Link>
-      case 'faq':
-        return <FaqLink>{l.label}</FaqLink>
       case 'external':
         return (
           <a href={l.href} target="_blank" rel="noopener noreferrer">
