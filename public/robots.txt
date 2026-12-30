@@ -1,5 +1,5 @@
 # Screndo släpper in sökmotorer och AI-sökmotorer på hela webbplatsen.
-# Bara API:t är stängt. Demo- och inloggningssidorna har noindex.
+# Bara API:t är stängt. Demosidorna har noindex.
 
 User-agent: Googlebot
 User-agent: Google-Extended

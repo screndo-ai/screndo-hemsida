@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { PAGES, SITE_URL, type PagePath } from "@/lib/seo";
 
 // sitemap.xml byggs från sidlistan i lib/seo.ts, så en ny sida där kommer
-// med automatiskt. /dashboard, /login och /product är inte med: de är
-// demo- och inloggningssidor och har noindex (next.config.ts).
+// med automatiskt. /dashboard är inte med, för den är en demo
+// och har noindex. /login och /product skickas vidare (next.config.ts).
 export default function sitemap(): MetadataRoute.Sitemap {
   return (Object.keys(PAGES) as PagePath[]).map((path) => ({
     url: `${SITE_URL}${path === "/" ? "" : path}`,

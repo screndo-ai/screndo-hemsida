@@ -10,6 +10,8 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://www.screndo.com";
 export const SITE_NAME = "Screndo";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/screndo";
+// Inloggningen till plattformen: menyn, sidfoten och /login (next.config.ts).
+export const LOGIN_URL = "https://app.screndo.com/logga-in";
 export const OG_IMAGE = { url: "/og-image.png", width: 1200, height: 630, alt: "Screndo. Från insikt till handling" };
 
 export type PagePath =

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { LOGIN_URL } from "./lib/seo";
 
 /**
  * SÄKERHETSHUVUDENA, samma som plattformen (dashboard-v2/next.config.ts).
@@ -79,19 +80,21 @@ const nextConfig: NextConfig = {
     // /product var en gammal produktsida; Så fungerar det har ersatt den.
     return [
       { source: "/product", destination: "/sa-fungerar-screndo", statusCode: 301 },
+      // Den gamla inloggningssidan. Tillfällig vidarebefordran, så att webbläsare
+      // inte sparar adressen om den ändras igen.
+      { source: "/login", destination: LOGIN_URL, permanent: false },
     ];
   },
 
   async headers() {
-    // Demo- och inloggningssidorna ska inte synas i
-    // sökresultat. noindex i huvudet i stället för Disallow i robots.txt,
-    // så att sökmotorerna kan läsa det. De är inte heller med i sitemap.xml.
+    // Demosidorna ska inte synas i sökresultat. noindex i huvudet i stället
+    // för Disallow i robots.txt, så att sökmotorerna kan läsa det. De är inte
+    // heller med i sitemap.xml.
     const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
     return [
       { source: "/:path*", headers: SAKERHETSHUVUDEN },
       { source: "/dashboard", headers: noindex },
       { source: "/dashboard/:path*", headers: noindex },
-      { source: "/login", headers: noindex },
     ];
   },
 };

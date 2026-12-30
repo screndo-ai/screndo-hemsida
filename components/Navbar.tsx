@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { EN_ROUTES, useLanguage } from '@/lib/LanguageContext'
+import { LOGIN_URL } from '@/lib/seo'
 
 // Svävande toppmeny i samma stil som menyn i inloggningsförslaget: en rundad
 // vit rad med logga till vänster, Produkt och Pris (egen sida) i en pill i mitten och
@@ -199,7 +200,7 @@ export default function Navbar() {
 
         <div className="nav-right">
           {langSwitch}
-          <a className="nav-login" href="/login">
+          <a className="nav-login" href={LOGIN_URL}>
             {t.login}
           </a>
           <a className="nav-book" href="/book-intro">
@@ -247,7 +248,7 @@ export default function Navbar() {
           <span className="nav-card-head">{t.navPrice}</span>
         </Link>
         <div className="nav-mobile-foot">
-          <a className="nav-mobile-login" href="/login">
+          <a className="nav-mobile-login" href={LOGIN_URL}>
             {t.login}
           </a>
           {langSwitch}

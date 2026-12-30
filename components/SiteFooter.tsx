@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { EN_ROUTES, useLanguage } from '@/lib/LanguageContext'
 import Reveal from '@/components/Reveal'
 import { openCookieSettings } from '@/components/CookieConsent'
-import { LINKEDIN_URL } from '@/lib/seo'
+import { LINKEDIN_URL, LOGIN_URL } from '@/lib/seo'
 
 // Sidfoten på alla sidor: först en uppmaning att boka i fullbredd (utom på
 // bokningssidan), sedan Screndo-loggan över hela bredden, länkarna i fyra
@@ -50,6 +50,7 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
         { kind: 'page', href: '/om-screndo', label: t.footerAbout },
         { kind: 'page', href: '/book-intro', label: t.footerContact },
         { kind: 'page', href: '/book-intro', label: t.footerBook },
+        { kind: 'page', href: LOGIN_URL, label: t.login },
         { kind: 'external', href: LINKEDIN_URL, label: 'LinkedIn' },
       ],
     },

@@ -197,12 +197,6 @@ const translations = {
     homeReadMoreFaq: 'vanliga frågor',
     footerCopyright: '© 2026 Screndo',
     footerOrigin: 'Svensk plattform, utvecklad i Halmstad',
-    // Login page
-    loginHeadline: 'Logga in',
-    emailLabel: 'E-post',
-    passwordLabel: 'Lösenord',
-    loginButton: 'Logga in',
-    noAccount: 'Har du inget konto? Kontakta oss.',
     // Cookie banner
     cookieText: 'Vi använder cookies för att förbättra din upplevelse och mäta trafik.',
     cookieAccept: 'Acceptera',
@@ -398,12 +392,6 @@ const translations = {
     homeReadMoreFaq: 'FAQ',
     footerCopyright: '© 2026 Screndo',
     footerOrigin: 'Swedish platform, developed in Halmstad',
-    // Login page
-    loginHeadline: 'Log in',
-    emailLabel: 'Email',
-    passwordLabel: 'Password',
-    loginButton: 'Log in',
-    noAccount: 'No account? Get in touch.',
     // Cookie banner
     cookieText: 'We use cookies to improve your experience and measure traffic.',
     cookieAccept: 'Accept',

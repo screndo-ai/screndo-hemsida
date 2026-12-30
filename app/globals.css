@@ -2126,17 +2126,6 @@ html.lenis.lenis-scrolling iframe {
     font-size: 30px !important;
   }
 
-  /* Login */
-  .login-outer {
-    padding: 64px 24px !important;
-  }
-  .login-inner {
-    max-width: 100% !important;
-  }
-  .login-h1 {
-    font-size: 26px !important;
-  }
-
   /* Privacy */
   .privacy-container {
     padding: 64px 24px !important;
